@@ -1,0 +1,19 @@
+{
+  "name": "Карточная академия",
+  "short_name": "Академия",
+  "description": "Обучающие карточные игры: дурак, козёл, тысяча, бура. Тренер, счёт карт, квизы — стань профи.",
+  "id": "/card-academy/",
+  "start_url": "/card-academy/",
+  "scope": "/card-academy/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c3526",
+  "theme_color": "#0c3526",
+  "lang": "ru",
+  "categories": ["games", "education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
