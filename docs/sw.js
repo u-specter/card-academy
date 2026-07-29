@@ -1,5 +1,5 @@
 /* Карточная академия — service worker: офлайн-режим */
-const CACHE = 'card-academy-v4';
+const CACHE = 'card-academy-v5';
 const ASSETS = [
   './src/config.js',
   './src/net.js',
