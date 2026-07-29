@@ -1,0 +1,100 @@
+/* ИИ-тренер: прокси к OpenAI. Ключ живёт только здесь (env OPENAI_API_KEY).
+   Лимиты защищают кошелёк: на IP и глобально в сутки. */
+
+const MODEL = 'gpt-4o-mini';
+const MAX_BODY = 12 * 1024;
+const LIMIT_PER_IP_DAY = 20;
+const LIMIT_GLOBAL_DAY = 400;
+const DAY = 24 * 60 * 60 * 1000;
+
+let globalCnt = { n: 0, resetAt: Date.now() + DAY };
+const ipCnt = new Map();
+
+function allow(ip) {
+  const now = Date.now();
+  if (now > globalCnt.resetAt) globalCnt = { n: 0, resetAt: now + DAY };
+  if (globalCnt.n >= LIMIT_GLOBAL_DAY) return 'Дневной лимит ИИ-тренера исчерпан для всех — возвращайся завтра.';
+  let rec = ipCnt.get(ip);
+  if (!rec || now > rec.resetAt) { rec = { n: 0, resetAt: now + DAY }; ipCnt.set(ip, rec); }
+  if (rec.n >= LIMIT_PER_IP_DAY) return 'Твой дневной лимит ИИ-советов (20) исчерпан — завтра счётчик обнулится.';
+  rec.n++; globalCnt.n++;
+  if (ipCnt.size > 5000) ipCnt.clear();
+  return null;
+}
+
+function readBody(req) {
+  return new Promise((resolve, reject) => {
+    let size = 0; const chunks = [];
+    req.on('data', (c) => {
+      size += c.length;
+      if (size > MAX_BODY) { reject(new Error('too big')); req.destroy(); return; }
+      chunks.push(c);
+    });
+    req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+    req.on('error', reject);
+  });
+}
+
+const SYSTEM_ASK = `Ты — тренер приложения «Карточная академия» по русским карточным играм (дурак подкидной/переводной, козёл, тысяча, бура). Игрок сейчас в партии против бота и задаёт вопрос. Тебе дан точный JSON-контекст партии.
+Правила ответа:
+- отвечай по-русски, кратко (до 120 слов), дружески, на «ты»;
+- называй конкретные карты ТОЛЬКО из контекста, ничего не выдумывай;
+- карты соперника неизвестны, кроме списка knownOpp (игрок их видел);
+- объясняй через принципы академии: слив мусора, экономия козырей, минимальный отбой, счёт карт, пары, слабая масть, перевод, цена взятия, темп, эндшпиль;
+- если просят прямой совет по ходу — дай конкретный ход и одну причину.`;
+
+const SYSTEM_REVIEW = `Ты — тренер приложения «Карточная академия». Партия окончена, тебе дан JSON: игра, результат, статистика решений по принципам (good — верные, warn — ошибки), итоги квизов.
+Сделай разбор по-русски, на «ты», до 160 слов, строго по данным:
+1) назови 2–3 главные слабости (принципы с наибольшим warn) и по одному предложению — почему это дорого стоит в этой игре;
+2) отметь 1 сильную сторону (принцип с good);
+3) дай 1 конкретную тренировочную задачу на следующую партию.
+Без воды и общих фраз, без выдумывания того, чего нет в данных.`;
+
+export async function handleAI(req, res, cors) {
+  const json = (code, obj) => {
+    res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', ...cors });
+    res.end(JSON.stringify(obj));
+  };
+  const key = process.env.OPENAI_API_KEY;
+  if (!key) return json(503, { error: 'ИИ-тренер не настроен на сервере.' });
+
+  const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '?').split(',')[0].trim();
+  const limited = allow(ip);
+  if (limited) return json(429, { error: limited });
+
+  let payload;
+  try { payload = JSON.parse(await readBody(req)); } catch { return json(400, { error: 'Некорректный запрос.' }); }
+
+  const kind = payload.kind === 'review' ? 'review' : 'ask';
+  const context = payload.context || {};
+  const question = String(payload.question || '').slice(0, 300);
+
+  const messages = kind === 'ask'
+    ? [
+        { role: 'system', content: SYSTEM_ASK },
+        { role: 'user', content: `Контекст партии:\n${JSON.stringify(context)}\n\nВопрос игрока: ${question || 'Подскажи лучший ход и объясни почему.'}` },
+      ]
+    : [
+        { role: 'system', content: SYSTEM_REVIEW },
+        { role: 'user', content: `Данные партии:\n${JSON.stringify(context)}` },
+      ];
+
+  try {
+    const r = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
+      body: JSON.stringify({ model: MODEL, messages, max_tokens: 420, temperature: 0.5 }),
+    });
+    const data = await r.json();
+    if (!r.ok) {
+      const msg = (data.error && data.error.message) || 'ошибка ИИ';
+      console.error('openai:', msg);
+      return json(502, { error: 'ИИ-тренер сейчас недоступен, попробуй позже.' });
+    }
+    const text = data.choices && data.choices[0] && data.choices[0].message.content;
+    return json(200, { text: text || 'Тренер задумался и промолчал — спроси ещё раз.' });
+  } catch (e) {
+    console.error('openai fetch:', e.message);
+    return json(502, { error: 'ИИ-тренер недоступен — проблема с сетью на сервере.' });
+  }
+}

@@ -1,5 +1,6 @@
 import {RED,RL} from './cards.js';
-import {S} from './app.js';
+import {S,ENGINES} from './app.js';
+import {aiEnabled} from './ai.js';
 
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 
@@ -23,7 +24,11 @@ function coachPanelHTML(g){
     ${S.ui.coachOpen?`<div class="hist">${hist.map(m=>`
       <div class="c-line"><span class="c-ic ${m.k}">${m.k==='good'?'✓':m.k==='warn'?'✕':'i'}</span>
       <span class="c-tx"><b>${esc(m.tag)} · </b>${esc(m.tx)}</span></div>`).join('')}</div>`:''}
-    <div class="c-more">${S.ui.coachOpen?'свернуть':'история разбора'}</div>
+    <div class="c-more" style="display:flex;justify-content:space-between;align-items:center">
+      <span>${S.ui.coachOpen?'свернуть':'история разбора'}</span>
+      ${aiEnabled()&&ENGINES[S.activeGame]&&ENGINES[S.activeGame].aiContext
+        ?'<span data-act="aiAsk" style="color:var(--gold-2);font-size:11px;padding:4px 8px;border:1px solid rgba(217,171,48,.4);border-radius:99px">✦ спросить ИИ</span>':''}
+    </div>
   </button>`;
 }
 function gameTopHTML(title,sub,score){

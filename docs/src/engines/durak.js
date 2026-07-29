@@ -631,6 +631,25 @@ function onAction(act,arg){
   }
   return false;
 }
-return {start,html,modalHTML,onAction,isBotTurn,botStep,botDelay:560};
+/* контекст текущей партии для ИИ-тренера */
+function aiContext(){
+  const g=S.game;
+  return {
+    game:'дурак '+(g.perevod?'переводной':'подкидной'),
+    trump:g.trump,
+    deckLeft:g.deck.length,
+    discardCount:g.discard.length,
+    myHand:sortHand(g.p,g.trump).map(lb),
+    oppCardCount:g.b.length,
+    table:g.table.map(p=>({attack:lb(p.a),cover:p.d?lb(p.d):null})),
+    iAmAttacker:g.attacker==='p',
+    oppIsTaking:g.taking,
+    knownOpp:g.knownB.map(lb),
+    oppWeakSuits:[...g.weakB],
+    trumpCardOpen:g.deck.length?lb(g.trumpCard):null,
+    recentCoach:g.coach.slice(0,3).map(m=>`${m.k==='warn'?'ошибка':m.k==='good'?'верно':'инфо'} (${m.tag}): ${m.tx}`),
+  };
+}
+return {start,html,modalHTML,onAction,isBotTurn,botStep,botDelay:560,aiContext};
 })();
 

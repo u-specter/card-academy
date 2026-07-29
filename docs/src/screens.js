@@ -2,6 +2,9 @@ import {S,ENGINES,avgMastery,gameMastery,titleFor,nextTitleAt} from './app.js';
 import {GAMES,GAME_IDS,findPrin} from './curriculum.js';
 import {esc} from './ui.js';
 import {cloud} from './cloud.js';
+import {aiEnabled} from './ai.js';
+
+const AI_QUICK=['Что мне сыграть сейчас?','Почему мой последний ход слабый?','Оцени мою руку'];
 
 function accountRowHTML(){
   if(!cloud.enabled)return '';
@@ -164,6 +167,25 @@ function modalHTML(){
       <button class="btn btn-ghost" style="width:100%;margin-top:8px" data-act="closeModal">Закрыть</button>
     </div></div>`;
   }
+  if(m.type==='ai'){
+    return `<div class="ovl" data-act="closeModalBg"><div class="sheet pop">
+      <div class="sh-t">✦ ИИ-тренер</div>
+      <div class="sh-s">${m.mode==='review'?'Разбор завершённой партии.':'Видит твою партию. Спроси о ходе, руке или ошибке.'}</div>
+      ${m.mode==='ask'?`
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">
+          ${AI_QUICK.map(q=>`<button class="chip" data-act="aiSend" data-arg="${esc(q)}" ${m.busy?'disabled':''}>${esc(q)}</button>`).join('')}
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:10px">
+          <input id="aiQ" maxlength="300" placeholder="свой вопрос…" value="${esc(m.question||'')}"
+            style="flex:1;min-width:0;background:#0a241a;border:1.5px solid var(--line-2);border-radius:12px;color:var(--ink);font-size:14px;padding:12px">
+          <button class="btn btn-gold btn-sm" style="min-height:46px" data-act="aiSend" ${m.busy?'disabled':''}>→</button>
+        </div>`:''}
+      ${m.busy?'<div class="think" style="text-align:center;padding:16px 0">тренер думает…</div>':''}
+      ${m.err?`<div style="font-size:13px;color:var(--warn);line-height:1.45;margin-bottom:8px">${esc(m.err)}</div>`:''}
+      ${m.answer?`<div style="font-size:14px;line-height:1.55;color:#e6eee2;white-space:pre-wrap;background:rgba(217,171,48,.08);border:1px solid rgba(217,171,48,.25);border-radius:12px;padding:12px 14px">${esc(m.answer)}</div>`:''}
+      <button class="btn btn-ghost" style="width:100%;margin-top:12px" data-act="closeModal">Закрыть</button>
+    </div></div>`;
+  }
   if(m.type==='auth'){
     const isUp=m.mode==='up';
     return `<div class="ovl" data-act="closeModalBg"><div class="sheet pop">
@@ -222,6 +244,7 @@ function modalHTML(){
       ${worst.length?`<div style="font-size:13px;line-height:1.5;color:#cfdccf;margin-top:12px">
         <b style="color:var(--gold-2)">Что подтянуть:</b> ${worst.map(r=>findPrin(r.pid).name.toLowerCase()).join(', ')}. Открой урок в академии.</div>`:''}
       <button class="btn btn-gold" style="width:100%;margin-top:16px" data-act="restartGame">${m.nextLabel||'Ещё партию'}</button>
+      ${aiEnabled()?'<button class="btn btn-green btn-sm" style="width:100%;margin-top:8px" data-act="aiReview">✦ Разбор партии от ИИ-тренера</button>':''}
       <div style="display:flex;gap:8px;margin-top:8px">
         <button class="btn btn-ghost btn-sm" style="flex:1" data-act="goAcademyFromGame">Академия</button>
         <button class="btn btn-ghost btn-sm" style="flex:1" data-act="exitGame">Меню</button>

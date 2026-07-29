@@ -1,6 +1,16 @@
 import {S,ENGINES,resetUI,saveProfile,profileData,bumpMastery} from './app.js';
 import {render} from './render.js';
 import {cloud} from './cloud.js';
+import {askAI} from './ai.js';
+import {GAMES,findPrin} from './curriculum.js';
+
+function aiGo(modal,payload){
+  modal.busy=true;modal.err=null;render();
+  askAI(payload)
+    .then(text=>{modal.busy=false;modal.answer=text;})
+    .catch(e=>{modal.busy=false;modal.err=e.message;})
+    .finally(()=>{if(S.ui.modal===modal)render();});
+}
 import './engines/durak.js';
 import './engines/bura.js';
 import './engines/kozel.js';
@@ -54,6 +64,35 @@ app.addEventListener('click',e=>{
       saveProfile();
       break;
     }
+    case 'aiAsk':S.ui.modal={type:'ai',mode:'ask',question:'',answer:null,err:null,busy:false};break;
+    case 'aiSend':{
+      const m=S.ui.modal;
+      if(m.busy)break;
+      const q=arg||((document.getElementById('aiQ')||{}).value||'').trim();
+      if(!q){m.err='Напиши вопрос или выбери готовый.';break;}
+      m.question=arg?'':q;
+      const eng=ENGINES[S.activeGame];
+      aiGo(m,{kind:'ask',question:q,context:eng&&eng.aiContext?eng.aiContext():{}});
+      return;
+    }
+    case 'aiReview':{
+      const em=S.ui.modal; // модалка итога
+      const gid=S.activeGame==='durakOnline'?'durak':S.activeGame;
+      const context={
+        game:GAMES[gid]?GAMES[gid].name:gid,
+        result:em.title,
+        details:em.sub||'',
+        principles:(em.report||[]).map(r=>{
+          const p=findPrin(r.pid);
+          return {principle:p?p.name:r.pid,good:r.good,warn:r.warn};
+        }),
+        quiz:em.quizLine||'квизов не было',
+      };
+      const m={type:'ai',mode:'review',answer:null,err:null,busy:false,backTo:em};
+      S.ui.modal=m;
+      aiGo(m,{kind:'review',context});
+      return;
+    }
     case 'authOpen':S.ui.modal={type:'auth',mode:'in',err:null,info:null,busy:false};break;
     case 'accountOpen':S.ui.modal={type:'account'};break;
     case 'authMode':{
@@ -95,8 +134,11 @@ app.addEventListener('click',e=>{
     }
     case 'authLogout':cloud.signOut();S.ui.modal=null;break;
     case 'quizSkip':S.ui.modal=null;break;
-    case 'closeModal':S.ui.modal=null;break;
-    case 'closeModalBg':if(e.target===el)S.ui.modal=null;else return;break;
+    case 'closeModal':S.ui.modal=S.ui.modal&&S.ui.modal.backTo?S.ui.modal.backTo:null;break;
+    case 'closeModalBg':
+      if(e.target===el)S.ui.modal=S.ui.modal&&S.ui.modal.backTo?S.ui.modal.backTo:null;
+      else return;
+      break;
     default:return;
   }
   render();

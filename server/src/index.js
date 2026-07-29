@@ -3,6 +3,7 @@
 import http from 'node:http';
 import { WebSocketServer } from 'ws';
 import { DurakGame } from './durak.js';
+import { handleAI } from './ai.js';
 
 const PORT = process.env.PORT || 8787;
 
@@ -35,7 +36,16 @@ function leaveRoom(ws) {
 
 /* ─── сервер ─── */
 const server = http.createServer((req, res) => {
-  res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+  const origin = req.headers.origin || '';
+  const okOrigin = origin === 'https://u-specter.github.io' || origin.startsWith('http://localhost');
+  const cors = {
+    'Access-Control-Allow-Origin': okOrigin ? origin : 'https://u-specter.github.io',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+  };
+  if (req.method === 'OPTIONS') { res.writeHead(204, cors); res.end(); return; }
+  if (req.url === '/ai' && req.method === 'POST') { handleAI(req, res, cors); return; }
+  res.writeHead(200, { 'Content-Type': 'application/json', ...cors });
   res.end(JSON.stringify({ ok: true, rooms: rooms.size }));
 });
 const wss = new WebSocketServer({ server });
