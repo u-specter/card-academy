@@ -10,5 +10,5 @@ export const SERVER_URL =
 
 /* Supabase (аккаунты + синхронизация прогресса).
    Оба значения публичные — заполняются после создания проекта на supabase.com */
-export const SUPABASE_URL = '';  // TODO: 'https://<id>.supabase.co'
-export const SUPABASE_ANON = ''; // TODO: anon public key (Settings → API)
+export const SUPABASE_URL = 'https://qchxwswbpgjxhruwbhce.supabase.co';
+export const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFjaHh3c3dicGdqeGhydXdiaGNlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUzNDA0MTYsImV4cCI6MjEwMDkxNjQxNn0.DXZ1JTN9t89M_BGDtTKt8qnznj96U0EXaReo5xEy9lc';
