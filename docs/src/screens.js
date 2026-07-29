@@ -1,6 +1,27 @@
 import {S,ENGINES,avgMastery,gameMastery,titleFor,nextTitleAt} from './app.js';
 import {GAMES,GAME_IDS,findPrin} from './curriculum.js';
 import {esc} from './ui.js';
+import {cloud} from './cloud.js';
+
+function accountRowHTML(){
+  if(!cloud.enabled)return '';
+  if(!cloud.user)return `
+  <button class="panel fi" data-act="authOpen" style="display:flex;align-items:center;gap:12px;padding:12px 16px;margin-bottom:14px;width:100%;text-align:left">
+    <span style="font-size:20px">☁</span>
+    <span style="flex:1;font-size:13.5px;color:var(--mut)">Войди, чтобы прогресс сохранялся на всех устройствах</span>
+    <span class="tag on">Войти</span>
+  </button>`;
+  const st={idle:'',saving:'сохраняем…',saved:'синхронизировано ✓',error:'ошибка синка — проверь сеть'}[cloud.syncState];
+  return `
+  <button class="panel fi" data-act="accountOpen" style="display:flex;align-items:center;gap:12px;padding:12px 16px;margin-bottom:14px;width:100%;text-align:left">
+    <span style="font-size:20px">☁</span>
+    <span style="flex:1;min-width:0">
+      <span style="display:block;font-size:13.5px;overflow:hidden;text-overflow:ellipsis">${esc(cloud.user.email)}</span>
+      ${st?`<span style="font-size:11px;color:${cloud.syncState==='error'?'var(--warn)':'var(--dim)'}">${st}</span>`:''}
+    </span>
+    <span class="tag">аккаунт</span>
+  </button>`;
+}
 
 /* ---- хаб ---- */
 function hubHTML(){
@@ -28,6 +49,7 @@ function hubHTML(){
     </div>
     <button class="tag on" data-act="openAcademy" style="align-self:flex-start">Академия</button>
   </div>
+  ${accountRowHTML()}
   <div class="eyebrow" style="margin:6px 2px 8px">Игры</div>
   ${GAME_IDS.map(gid=>{
     const G=GAMES[gid],st=S.stats[gid],m=Math.round(gameMastery(gid));
@@ -139,6 +161,37 @@ function modalHTML(){
         <button class="opt ${!s.quizzes?'on':''}" data-act="setQuiz" data-arg="0">Выключены</button>
       </div>
       <button class="btn btn-red" style="width:100%;margin-top:6px" data-act="restartGame">Новая партия сейчас</button>
+      <button class="btn btn-ghost" style="width:100%;margin-top:8px" data-act="closeModal">Закрыть</button>
+    </div></div>`;
+  }
+  if(m.type==='auth'){
+    const isUp=m.mode==='up';
+    return `<div class="ovl" data-act="closeModalBg"><div class="sheet pop">
+      <div class="sh-t">${isUp?'Регистрация':'Вход'}</div>
+      <div class="sh-s">Прогресс академии привяжется к аккаунту и будет на всех твоих устройствах.</div>
+      <div class="settrow">
+        <button class="opt ${!isUp?'on':''}" data-act="authMode" data-arg="in">Вход</button>
+        <button class="opt ${isUp?'on':''}" data-act="authMode" data-arg="up">Регистрация</button>
+      </div>
+      <input id="authEmail" type="email" inputmode="email" autocomplete="email" placeholder="почта"
+        value="${esc(m.email||'')}"
+        style="width:100%;background:#0a241a;border:1.5px solid var(--line-2);border-radius:12px;color:var(--ink);font-size:15px;padding:13px 14px;margin-bottom:8px">
+      <input id="authPass" type="password" autocomplete="${isUp?'new-password':'current-password'}" placeholder="пароль (от 6 символов)"
+        style="width:100%;background:#0a241a;border:1.5px solid var(--line-2);border-radius:12px;color:var(--ink);font-size:15px;padding:13px 14px;margin-bottom:10px">
+      ${m.err?`<div style="font-size:13px;color:var(--warn);margin-bottom:10px;line-height:1.4">${esc(m.err)}</div>`:''}
+      ${m.info?`<div style="font-size:13px;color:var(--good);margin-bottom:10px;line-height:1.4">${esc(m.info)}</div>`:''}
+      <button class="btn btn-gold" style="width:100%" data-act="authSubmit" ${m.busy?'disabled':''}>${m.busy?'Секунду…':isUp?'Создать аккаунт':'Войти'}</button>
+      <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px" data-act="closeModal">Позже</button>
+    </div></div>`;
+  }
+  if(m.type==='account'){
+    return `<div class="ovl" data-act="closeModalBg"><div class="sheet pop">
+      <div class="sh-t">Аккаунт</div>
+      <div class="sh-s">${esc(cloud.user?cloud.user.email:'')}</div>
+      <div style="font-size:13px;color:var(--mut);line-height:1.5;margin-bottom:14px">
+        Прогресс синхронизируется автоматически после каждой партии. При входе на новом устройстве академия сольёт лучшее из локального и облачного прогресса.
+      </div>
+      <button class="btn btn-red" style="width:100%" data-act="authLogout">Выйти из аккаунта</button>
       <button class="btn btn-ghost" style="width:100%;margin-top:8px" data-act="closeModal">Закрыть</button>
     </div></div>`;
   }

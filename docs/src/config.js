@@ -7,3 +7,8 @@ export const SERVER_URL =
   location.hostname === 'localhost' || location.hostname === '127.0.0.1'
     ? 'ws://localhost:8787'
     : (localStorage.getItem('academyServerUrl') || PROD_SERVER);
+
+/* Supabase (аккаунты + синхронизация прогресса).
+   Оба значения публичные — заполняются после создания проекта на supabase.com */
+export const SUPABASE_URL = '';  // TODO: 'https://<id>.supabase.co'
+export const SUPABASE_ANON = ''; // TODO: anon public key (Settings → API)

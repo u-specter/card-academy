@@ -1,5 +1,6 @@
-import {S,ENGINES,resetUI,saveProfile,bumpMastery} from './app.js';
+import {S,ENGINES,resetUI,saveProfile,profileData,bumpMastery} from './app.js';
 import {render} from './render.js';
+import {cloud} from './cloud.js';
 import './engines/durak.js';
 import './engines/bura.js';
 import './engines/kozel.js';
@@ -53,6 +54,46 @@ app.addEventListener('click',e=>{
       saveProfile();
       break;
     }
+    case 'authOpen':S.ui.modal={type:'auth',mode:'in',err:null,info:null,busy:false};break;
+    case 'accountOpen':S.ui.modal={type:'account'};break;
+    case 'authMode':{
+      const m=S.ui.modal;
+      m.mode=arg;m.err=null;m.info=null;
+      m.email=(document.getElementById('authEmail')||{}).value||m.email;
+      break;
+    }
+    case 'authSubmit':{
+      const m=S.ui.modal;
+      if(m.busy)break;
+      const email=((document.getElementById('authEmail')||{}).value||'').trim();
+      const pass=(document.getElementById('authPass')||{}).value||'';
+      m.email=email;m.err=null;m.info=null;
+      if(!email||!pass){m.err='Заполни почту и пароль';break;}
+      m.busy=true;render();
+      (async()=>{
+        try{
+          if(m.mode==='up'){
+            const r=await cloud.signUp(email,pass);
+            if(r.needConfirm){
+              m.info='Письмо отправлено — подтверди почту и войди.';
+              m.mode='in';m.busy=false;render();return;
+            }
+          }else{
+            await cloud.signIn(email,pass);
+          }
+          const merged=await cloud.pullMerge(profileData());
+          S.mastery=merged.mastery;S.stats=merged.stats;S.settings=merged.settings;
+          saveProfile();
+          await cloud.pushNow(profileData());
+          S.ui.modal=null;
+        }catch(e){
+          m.err=e.message;m.busy=false;
+        }
+        render();
+      })();
+      return;
+    }
+    case 'authLogout':cloud.signOut();S.ui.modal=null;break;
     case 'quizSkip':S.ui.modal=null;break;
     case 'closeModal':S.ui.modal=null;break;
     case 'closeModalBg':if(e.target===el)S.ui.modal=null;else return;break;
@@ -62,6 +103,18 @@ app.addEventListener('click',e=>{
 });
 
 render();
+
+/* облако: индикатор синка + подтяжка прогресса при старте */
+cloud.setOnChange(()=>{if(S.screen==='hub')render();});
+if(cloud.enabled&&cloud.user){
+  cloud.pullMerge(profileData())
+    .then(merged=>{
+      S.mastery=merged.mastery;S.stats=merged.stats;S.settings=merged.settings;
+      saveProfile();
+      if(S.screen==='hub')render();
+    })
+    .catch(()=>{});
+}
 
 /* ═══════════════ PWA: офлайн-режим ═══════════════ */
 if('serviceWorker' in navigator&&location.protocol==='https:'){

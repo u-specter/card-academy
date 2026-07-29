@@ -1,4 +1,5 @@
 import {GAMES,GAME_IDS,ALL_PIDS} from './curriculum.js';
+import {cloud} from './cloud.js';
 
 /* ═══════════════════════ ХРАНИЛИЩЕ / ПРОФИЛЬ ═══════════════════════ */
 const DEFAULTS={
@@ -29,8 +30,10 @@ function loadProfile(){
   }catch(e){}
   return structuredClone(DEFAULTS);
 }
+function profileData(){return {mastery:S.mastery,stats:S.stats,settings:S.settings};}
 function saveProfile(){
-  try{localStorage.setItem('cardAcademyV2',JSON.stringify({mastery:S.mastery,stats:S.stats,settings:S.settings}));}catch(e){}
+  try{localStorage.setItem('cardAcademyV2',JSON.stringify(profileData()));}catch(e){}
+  cloud.schedulePush(profileData());
 }
 function avgOf(pids){const v=pids.map(id=>S.mastery[id]);return v.reduce((a,b)=>a+b,0)/v.length;}
 function avgMastery(){return avgOf(ALL_PIDS);}
@@ -87,4 +90,4 @@ function showEnd(opts){
 const ENGINES={};
 
 
-export {S,ENGINES,saveProfile,avgMastery,gameMastery,titleFor,nextTitleAt,bumpMastery,resetUI,newDeltas,coachSay,applyDeltasReport,showEnd};
+export {S,ENGINES,saveProfile,profileData,avgMastery,gameMastery,titleFor,nextTitleAt,bumpMastery,resetUI,newDeltas,coachSay,applyDeltasReport,showEnd};
