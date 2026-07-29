@@ -1,0 +1,10 @@
+# Render.com: создать Web Service из этого репозитория
+# Root Directory: server · Build: npm install · Start: npm start
+services:
+  - type: web
+    name: card-academy-server
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    plan: free

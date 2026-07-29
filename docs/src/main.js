@@ -4,6 +4,9 @@ import './engines/durak.js';
 import './engines/bura.js';
 import './engines/kozel.js';
 import './engines/tysiacha.js';
+import './engines/durak-online.js';
+
+const disposeActive=()=>{const e=S.activeGame&&ENGINES[S.activeGame];if(e&&e.dispose)e.dispose();};
 
 const app=document.getElementById('app');
 
@@ -19,6 +22,7 @@ app.addEventListener('click',e=>{
   }
   switch(act){
     case 'openGame':
+      disposeActive();
       S.activeGame=arg;resetUI();S.ui.openPrin=null;
       ENGINES[arg].start();
       S.screen='game';break;
@@ -29,9 +33,11 @@ app.addEventListener('click',e=>{
     case 'toggleCoach':S.ui.coachOpen=!S.ui.coachOpen;break;
     case 'openSettings':S.ui.modal={type:'settings'};break;
     case 'confirmExit':S.ui.modal={type:'exit'};break;
-    case 'exitGame':S.game=null;S.ui.modal=null;S.screen='hub';break;
+    case 'exitGame':disposeActive();S.game=null;S.ui.modal=null;S.screen='hub';break;
     case 'goAcademyFromGame':
-      S.ui.academyGame=S.activeGame;S.game=null;S.ui.modal=null;S.screen='academy';break;
+      disposeActive();
+      S.ui.academyGame=S.activeGame==='durakOnline'?'durak':S.activeGame;
+      S.game=null;S.ui.modal=null;S.screen='academy';break;
     case 'restartGame':
       resetUI();ENGINES[S.activeGame].start();S.screen='game';break;
     case 'setLevel':S.settings.level=arg;saveProfile();break;

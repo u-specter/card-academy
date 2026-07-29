@@ -1,6 +1,9 @@
 /* Карточная академия — service worker: офлайн-режим */
-const CACHE = 'card-academy-v3';
+const CACHE = 'card-academy-v4';
 const ASSETS = [
+  './src/config.js',
+  './src/net.js',
+  './src/engines/durak-online.js',
   './',
   './index.html',
   './manifest.webmanifest',

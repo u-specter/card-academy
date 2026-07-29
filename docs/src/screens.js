@@ -40,6 +40,15 @@ function hubHTML(){
     </div>
     <span class="tag on">Играть</span>
   </button>`;}).join('')}
+  <div class="eyebrow" style="margin:14px 2px 8px">Онлайн</div>
+  <button class="panel gamecard fi" data-act="openGame" data-arg="durakOnline">
+    <div class="ico" style="background:linear-gradient(160deg,#2e6b8a,#173d52);color:#f0cd6b">⚔</div>
+    <div style="flex:1">
+      <div class="nm">Дурак с другом</div>
+      <div class="ds">Комната на двоих · создай код или введи чужой · переводной</div>
+    </div>
+    <span class="tag on">Онлайн</span>
+  </button>
   <div style="font-size:11px;color:var(--dim);text-align:center;margin-top:14px;line-height:1.5">
     Программы обучения собраны из разборов стратегий:<br>durak.ru · beltion-game · playnet.club · zmax.work · lifehacker · gamerules · igrafan · kommersant
   </div>`;
