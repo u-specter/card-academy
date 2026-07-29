@@ -1,9 +1,21 @@
 /* Карточная академия — service worker: офлайн-режим */
-const CACHE = 'card-academy-v2';
+const CACHE = 'card-academy-v3';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './src/styles.css',
+  './src/main.js',
+  './src/app.js',
+  './src/cards.js',
+  './src/curriculum.js',
+  './src/ui.js',
+  './src/screens.js',
+  './src/render.js',
+  './src/engines/durak.js',
+  './src/engines/bura.js',
+  './src/engines/kozel.js',
+  './src/engines/tysiacha.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',

@@ -1,0 +1,173 @@
+import {S,ENGINES,avgMastery,gameMastery,titleFor,nextTitleAt} from './app.js';
+import {GAMES,GAME_IDS,findPrin} from './curriculum.js';
+import {esc} from './ui.js';
+
+/* ---- хаб ---- */
+function hubHTML(){
+  const a=avgMastery(),t=titleFor(a),next=nextTitleAt(a);
+  const circ=2*Math.PI*26;
+  const totalGames=GAME_IDS.reduce((n,gid)=>n+S.stats[gid].games,0);
+  return `
+  <div class="hub-hero fi">
+    <div class="t h-display">Карточная <span class="g">академия</span></div>
+    <div class="s">Не просто играй — становись профи</div>
+  </div>
+  <div class="panel rankcard fi">
+    <div class="ring">
+      <svg width="64" height="64"><circle cx="32" cy="32" r="26" fill="none" stroke="#0a241a" stroke-width="7"/>
+      <circle cx="32" cy="32" r="26" fill="none" stroke="url(#gr)" stroke-width="7" stroke-linecap="round"
+        stroke-dasharray="${circ}" stroke-dashoffset="${circ*(1-a/100)}"/>
+      <defs><linearGradient id="gr"><stop offset="0" stop-color="#d9ab30"/><stop offset="1" stop-color="#f0cd6b"/></linearGradient></defs></svg>
+      <span class="pct">${Math.round(a)}</span>
+    </div>
+    <div style="flex:1">
+      <div class="h-display" style="font-size:19px">${t}</div>
+      <div style="font-size:12px;color:var(--mut);margin-top:3px">
+        ${a>=100?'Максимум. Ты — профи.':`До звания «${titleFor(next)}» — ${Math.ceil(next-a)} п. мастерства`}</div>
+      <div style="font-size:11.5px;color:var(--dim);margin-top:3px">Всего партий: ${totalGames}</div>
+    </div>
+    <button class="tag on" data-act="openAcademy" style="align-self:flex-start">Академия</button>
+  </div>
+  <div class="eyebrow" style="margin:6px 2px 8px">Игры</div>
+  ${GAME_IDS.map(gid=>{
+    const G=GAMES[gid],st=S.stats[gid],m=Math.round(gameMastery(gid));
+    return `
+  <button class="panel gamecard fi" data-act="openGame" data-arg="${gid}">
+    <div class="ico" style="background:${G.iconBg};color:#f0cd6b">${G.icon}</div>
+    <div style="flex:1">
+      <div class="nm">${G.name}</div>
+      <div class="ds">${G.sub} · мастерство ${m}/100${st.games?` · ${st.w}П ${st.l}Н`:''}</div>
+    </div>
+    <span class="tag on">Играть</span>
+  </button>`;}).join('')}
+  <div style="font-size:11px;color:var(--dim);text-align:center;margin-top:14px;line-height:1.5">
+    Программы обучения собраны из разборов стратегий:<br>durak.ru · beltion-game · playnet.club · zmax.work · lifehacker · gamerules · igrafan · kommersant
+  </div>`;
+}
+
+/* ---- академия ---- */
+function academyHTML(){
+  const gid=S.ui.academyGame,G=GAMES[gid];
+  return `
+  <div class="top">
+    <button class="bk" data-act="goHub">←</button>
+    <div style="flex:1">
+      <div class="tt">Академия</div>
+      <div class="sub">общее звание: ${titleFor(avgMastery())} · ${Math.round(avgMastery())}/100</div>
+    </div>
+  </div>
+  <div class="chips ns">
+    ${GAME_IDS.map(g2=>`<button class="chip ${g2===gid?'on':''}" data-act="academyTab" data-arg="${g2}">${GAMES[g2].name} · ${Math.round(gameMastery(g2))}</button>`).join('')}
+  </div>
+  <div style="font-size:13px;color:var(--mut);line-height:1.5;margin-bottom:4px">
+    ${G.name}: ${G.principles.length} принципов, найденных в разборах сильных игроков. Тренер отслеживает каждый в игре. Тапни принцип — прочитай урок.
+  </div>
+  ${G.modules.map(m=>`
+    <div class="mod-h">
+      <div class="n">Модуль ${m.id} · ${m.name}</div>
+      <div class="d">${m.desc}</div>
+    </div>
+    ${G.principles.filter(p=>p.mod===m.id).map(p=>{
+      const v=Math.round(S.mastery[p.id]);
+      const open=S.ui.openPrin===p.id;
+      return `
+      <button class="panel prin ${open?'open':''}" data-act="togglePrin" data-arg="${p.id}">
+        <div class="row1">
+          <span class="nm">${p.name}</span>
+          <span class="lvl">${v}/100</span>
+        </div>
+        <div class="bar ${v<30?'low':''}"><i style="width:${Math.max(2,v)}%"></i></div>
+        <div class="lesson">${p.lesson}</div>
+        <div class="src">${p.src}</div>
+      </button>`;}).join('')}`).join('')}
+  <button class="btn btn-gold" style="margin-top:14px" data-act="openGame" data-arg="${gid}">Играть в «${G.name}»</button>`;
+}
+
+/* ---- модалки (общие) ---- */
+function modalHTML(){
+  const m=S.ui.modal;
+  if(!m)return '';
+  if(m.type.includes(':')){
+    const eng=ENGINES[S.activeGame];
+    return eng&&eng.modalHTML?eng.modalHTML(m):'';
+  }
+  if(m.type==='quiz'){
+    const q=m.q;
+    const prin=findPrin(q.pid);
+    return `<div class="ovl center"><div class="sheet pop">
+      <div class="eyebrow" style="margin-bottom:6px">Проверка памяти · ${prin?prin.name:''}</div>
+      <div class="sh-t" style="font-size:18px">${esc(q.q)}</div>
+      <div style="height:10px"></div>
+      ${q.opts.map(o=>{
+        let cls='';
+        if(m.answered){if(o===q.ans)cls='ok';else if(o===m.answered)cls='no';}
+        return `<button class="qopt ${cls}" data-act="quizAnswer" data-arg="${esc(o)}" ${m.answered?'disabled':''}>${esc(o)}</button>`;
+      }).join('')}
+      ${m.answered?`
+        <div style="font-size:13.5px;line-height:1.5;color:#cfdccf;margin:6px 0 12px">${esc(q.why)}</div>
+        <button class="btn btn-gold" style="width:100%" data-act="closeModal">Дальше</button>`
+        :`<button class="btn btn-ghost btn-sm" style="width:100%" data-act="quizSkip">Пропустить</button>`}
+    </div></div>`;
+  }
+  if(m.type==='settings'){
+    const s=S.settings;
+    return `<div class="ovl" data-act="closeModalBg"><div class="sheet pop">
+      <div class="sh-t">Настройки дурака</div>
+      <div class="sh-s">Применятся к следующей партии — текущая доигрывается как начата.</div>
+      <div class="eyebrow" style="margin-bottom:6px">Уровень бота</div>
+      <div class="settrow">
+        ${[['novice','Новичок'],['normal','Норма'],['pro','Профи']].map(([k,n])=>
+          `<button class="opt ${s.level===k?'on':''}" data-act="setLevel" data-arg="${k}">${n}</button>`).join('')}
+      </div>
+      <div class="eyebrow" style="margin-bottom:6px">Правила</div>
+      <div class="settrow">
+        <button class="opt ${s.perevod?'on':''}" data-act="setPerevod" data-arg="1">Переводной</button>
+        <button class="opt ${!s.perevod?'on':''}" data-act="setPerevod" data-arg="0">Подкидной</button>
+      </div>
+      <div class="eyebrow" style="margin-bottom:6px">Квизы на счёт карт (все игры)</div>
+      <div class="settrow">
+        <button class="opt ${s.quizzes?'on':''}" data-act="setQuiz" data-arg="1">Включены</button>
+        <button class="opt ${!s.quizzes?'on':''}" data-act="setQuiz" data-arg="0">Выключены</button>
+      </div>
+      <button class="btn btn-red" style="width:100%;margin-top:6px" data-act="restartGame">Новая партия сейчас</button>
+      <button class="btn btn-ghost" style="width:100%;margin-top:8px" data-act="closeModal">Закрыть</button>
+    </div></div>`;
+  }
+  if(m.type==='exit'){
+    return `<div class="ovl center"><div class="sheet pop">
+      <div class="sh-t">Выйти из партии?</div>
+      <div class="sh-s">Партия не сохранится, прогресс мастерства за неё не начислится.</div>
+      <button class="btn btn-red" style="width:100%;margin-bottom:8px" data-act="exitGame">Выйти</button>
+      <button class="btn btn-ghost" style="width:100%" data-act="closeModal">Доиграть</button>
+    </div></div>`;
+  }
+  if(m.type==='end'){
+    const rep=m.report;
+    const worst=rep.filter(r=>r.delta<0).slice(0,2);
+    return `<div class="ovl center"><div class="sheet pop">
+      <div class="res-title" style="color:${m.color}">${m.title}</div>
+      <div class="res-sub">${titleFor(avgMastery())} · мастерство ${Math.round(avgMastery())}/100${m.sub?' · '+m.sub:''}</div>
+      ${m.quizLine?`<div class="res-sub">${m.quizLine}</div>`:''}
+      <div style="height:12px"></div>
+      ${rep.length?rep.map(r=>{
+        const p=findPrin(r.pid);
+        return `<div class="delta">
+          <span class="dn">${p.name}</span>
+          <span style="font-size:11px;color:var(--dim)">${r.good?'✓'+r.good:''} ${r.warn?'✕'+r.warn:''}</span>
+          <span class="dv ${r.delta>0?'up':r.delta<0?'dn2':'z'}">${r.delta>0?'+':''}${r.delta}</span>
+        </div>`;}).join('')
+        :'<div style="text-align:center;color:var(--mut);font-size:13px">Ни одного отмеченного решения — сыграй активнее.</div>'}
+      ${worst.length?`<div style="font-size:13px;line-height:1.5;color:#cfdccf;margin-top:12px">
+        <b style="color:var(--gold-2)">Что подтянуть:</b> ${worst.map(r=>findPrin(r.pid).name.toLowerCase()).join(', ')}. Открой урок в академии.</div>`:''}
+      <button class="btn btn-gold" style="width:100%;margin-top:16px" data-act="restartGame">${m.nextLabel||'Ещё партию'}</button>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn btn-ghost btn-sm" style="flex:1" data-act="goAcademyFromGame">Академия</button>
+        <button class="btn btn-ghost btn-sm" style="flex:1" data-act="exitGame">Меню</button>
+      </div>
+    </div></div>`;
+  }
+  return '';
+}
+
+
+export {hubHTML,academyHTML,modalHTML};

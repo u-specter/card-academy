@@ -1,0 +1,65 @@
+import {S,ENGINES,resetUI,saveProfile,bumpMastery} from './app.js';
+import {render} from './render.js';
+import './engines/durak.js';
+import './engines/bura.js';
+import './engines/kozel.js';
+import './engines/tysiacha.js';
+
+const app=document.getElementById('app');
+
+/* ═══════════════════════════ СОБЫТИЯ ═══════════════════════════ */
+app.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');
+  if(!el)return;
+  const act=el.dataset.act,arg=el.dataset.arg;
+  /* игровые действия — движку */
+  if(act.includes(':')){
+    const eng=ENGINES[S.activeGame];
+    if(eng&&eng.onAction(act,arg))return;
+  }
+  switch(act){
+    case 'openGame':
+      S.activeGame=arg;resetUI();S.ui.openPrin=null;
+      ENGINES[arg].start();
+      S.screen='game';break;
+    case 'openAcademy':S.screen='academy';break;
+    case 'academyTab':S.ui.academyGame=arg;S.ui.openPrin=null;break;
+    case 'goHub':S.screen='hub';break;
+    case 'togglePrin':S.ui.openPrin=S.ui.openPrin===arg?null:arg;break;
+    case 'toggleCoach':S.ui.coachOpen=!S.ui.coachOpen;break;
+    case 'openSettings':S.ui.modal={type:'settings'};break;
+    case 'confirmExit':S.ui.modal={type:'exit'};break;
+    case 'exitGame':S.game=null;S.ui.modal=null;S.screen='hub';break;
+    case 'goAcademyFromGame':
+      S.ui.academyGame=S.activeGame;S.game=null;S.ui.modal=null;S.screen='academy';break;
+    case 'restartGame':
+      resetUI();ENGINES[S.activeGame].start();S.screen='game';break;
+    case 'setLevel':S.settings.level=arg;saveProfile();break;
+    case 'setPerevod':S.settings.perevod=arg==='1';saveProfile();break;
+    case 'setQuiz':S.settings.quizzes=arg==='1';saveProfile();break;
+    case 'quizAnswer':{
+      const m=S.ui.modal;
+      if(m.answered)break;
+      m.answered=arg;
+      const ok=arg===m.q.ans;
+      if(S.game&&S.game.quiz&&ok)S.game.quiz.correct++;
+      bumpMastery(m.q.pid,ok?8:-4);
+      saveProfile();
+      break;
+    }
+    case 'quizSkip':S.ui.modal=null;break;
+    case 'closeModal':S.ui.modal=null;break;
+    case 'closeModalBg':if(e.target===el)S.ui.modal=null;else return;break;
+    default:return;
+  }
+  render();
+});
+
+render();
+
+/* ═══════════════ PWA: офлайн-режим ═══════════════ */
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  });
+}
