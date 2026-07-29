@@ -48,16 +48,21 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
 }
 .card:active{transform:scale(.94)}
 .card.sm{width:46px;height:66px;border-radius:7px}
+.card.xs{width:38px;height:54px;border-radius:6px}
 .card.red{color:var(--red)}.card.blk{color:var(--black)}
 .card.trump{box-shadow:0 0 0 2px var(--gold),0 3px 10px rgba(0,0,0,.5)}
 .card.glow{box-shadow:0 0 0 3px var(--gold-2),0 0 18px rgba(240,205,107,.45),0 4px 12px rgba(0,0,0,.5)}
+.card.sel{transform:translateY(-8px);box-shadow:0 0 0 3px var(--gold-2),0 8px 16px rgba(0,0,0,.5)}
+.card.sel:active{transform:translateY(-8px) scale(.96)}
 .card.dis{opacity:.35}
 .card .rk{font-size:26px;font-weight:700;line-height:1}
 .card.sm .rk{font-size:19px}
+.card.xs .rk{font-size:15px}
 .card .st{font-size:22px;line-height:1.15}
 .card.sm .st{font-size:16px}
+.card.xs .st{font-size:13px}
 .card .cor{position:absolute;top:4px;left:5px;font-size:11px;font-weight:700;line-height:1.05;text-align:center}
-.card.sm .cor{display:none}
+.card.sm .cor,.card.xs .cor{display:none}
 .back{
   flex-shrink:0;width:38px;height:54px;border-radius:6px;
   background:
@@ -66,6 +71,7 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
   border:2px solid #e8dfc7;box-shadow:0 2px 6px rgba(0,0,0,.4);
 }
 .back.sm{width:30px;height:43px;border-width:1.5px}
+.back.xs{width:24px;height:34px;border-width:1px;border-radius:4px}
 
 /* ============================= ОБЩЕЕ UI ========================== */
 .h-display{font-family:var(--fd);font-weight:700}
@@ -82,6 +88,7 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
 .btn-green{background:linear-gradient(180deg,#3a8a63,#2b6b4b);color:#eef7ee;box-shadow:0 3px 10px rgba(0,0,0,.35)}
 .btn-ghost{border:1.5px solid var(--line-2);color:var(--mut);min-height:52px}
 .btn-sm{min-height:40px;font-size:14px;border-radius:11px}
+.btn[disabled]{opacity:.4;pointer-events:none}
 
 /* ============================= ХАБ =============================== */
 .hub-hero{text-align:center;padding:26px 0 18px}
@@ -96,7 +103,6 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
 .gamecard .ico{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;font-family:var(--fd)}
 .gamecard .nm{font-family:var(--fd);font-size:18px;font-weight:700}
 .gamecard .ds{font-size:12px;color:var(--mut);margin-top:2px;line-height:1.35}
-.gamecard.locked{opacity:.45}
 .tag{font-size:10px;letter-spacing:.1em;padding:3px 8px;border-radius:99px;border:1px solid var(--line-2);color:var(--mut);white-space:nowrap}
 .tag.on{border-color:var(--gold);color:var(--gold-2)}
 
@@ -105,6 +111,9 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
 .top .bk{width:42px;height:42px;border-radius:12px;border:1.5px solid var(--line-2);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--mut)}
 .top .tt{font-family:var(--fd);font-size:20px;font-weight:700}
 .top .sub{font-size:11px;color:var(--mut)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px}
+.chip{padding:9px 14px;border-radius:99px;border:1.5px solid var(--line-2);font-size:13.5px;color:var(--mut);white-space:nowrap}
+.chip.on{border-color:var(--gold);color:var(--gold-2);background:rgba(217,171,48,.1)}
 .mod-h{margin:16px 2px 8px}
 .mod-h .n{font-family:var(--fd);font-size:16px;font-weight:700;color:var(--gold-2)}
 .mod-h .d{font-size:12px;color:var(--mut);margin-top:2px}
@@ -122,6 +131,7 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
 
 /* ============================= ИГРА ============================== */
 .g-top{display:flex;align-items:center;gap:8px;padding:2px 0 8px}
+.g-top .bk{width:40px;height:40px;border-radius:11px;border:1.5px solid var(--line-2);display:flex;align-items:center;justify-content:center;color:var(--mut)}
 .g-top .mid{flex:1;min-width:0}
 .g-top .t1{font-family:var(--fd);font-size:17px;font-weight:700;line-height:1.1}
 .g-top .t2{font-size:10.5px;color:var(--mut);margin-top:1px}
@@ -133,7 +143,7 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
 .bot-row .inf{font-size:12px;color:var(--mut)}
 .bot-row .think{font-size:12px;color:var(--gold-2)}
 .table-zone{
-  position:relative;flex:1;min-height:196px;border-radius:16px;padding:10px;
+  position:relative;flex:1;min-height:180px;border-radius:16px;padding:10px;
   background:radial-gradient(90% 80% at 50% 30%,#175540 0,#0f3a2a 70%);
   border:1px solid var(--line);
   box-shadow:inset 0 2px 14px rgba(0,0,0,.35);
@@ -151,8 +161,15 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
 .pair .d{position:absolute;left:16px;top:16px}
 .tz-empty{margin:auto;text-align:center;font-size:13px;color:var(--dim);line-height:1.5;padding:0 20px}
 .tz-note{font-size:11px;color:var(--gold-2);text-align:center;padding-top:6px}
+/* стол со взятками (козёл/тысяча) */
+.seat{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px}
+.seat .sn{font-size:10.5px;color:var(--mut)}
+.seat .sn.act{color:var(--gold-2)}
+.seat .pts{font-size:10px;color:var(--dim)}
+.trick-grid{flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr 1fr;align-items:center;justify-items:center;min-height:120px}
+.tg-top{grid-area:1/2}.tg-left{grid-area:2/1}.tg-right{grid-area:2/3}.tg-bottom{grid-area:3/2}.tg-center{grid-area:2/2}
 
-/* трекер козырей — фирменный элемент */
+/* трекер (фирменный элемент) */
 .tracker{margin-top:8px;padding:9px 10px 7px;border-radius:12px;background:rgba(5,20,13,.5);border:1px solid var(--line)}
 .tracker .tr-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .tracker .tr-t{font-size:9.5px;letter-spacing:.14em;color:var(--dim)}
@@ -170,6 +187,7 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
 .pip.open{border-color:var(--gold);color:var(--gold-2)}
 .pip.open::after{content:'★';position:absolute;top:-7px;right:-2px;font-size:8px;color:var(--gold-2)}
 .pip.table{border-color:var(--line-2);color:var(--ink);background:rgba(255,255,255,.06)}
+.pip.sm{height:24px;font-size:10.5px;border-radius:5px}
 
 /* тренер */
 .coach{margin-top:8px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
@@ -186,7 +204,7 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
 .hintbox{margin-top:8px;padding:10px 12px;border-radius:12px;background:rgba(217,171,48,.13);border:1px solid rgba(217,171,48,.4);font-size:13.5px;line-height:1.42;color:#f2e6bd}
 
 /* рука */
-.hand{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 6px;min-height:104px;align-items:flex-start}
+.hand{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 6px;min-height:104px;align-items:flex-end}
 .hand-empty{align-self:center;margin:auto;color:var(--dim);font-size:13px}
 .actions{display:flex;gap:8px;padding-top:8px}
 .actions .btn{flex:1}
@@ -218,109 +236,199 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
 .leg{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px;font-size:11.5px;color:var(--mut)}
 .leg .li{display:flex;align-items:center;gap:5px}
 .leg .sw{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--line)}
+.cardrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script>
 'use strict';
-/* ═══════════════════════════ КОЛОДА ═══════════════════════════ */
+/* ═══════════════════════════ ОБЩЕЕ: КАРТЫ ═══════════════════════════ */
 const SUITS=['♠','♥','♦','♣'];
-const RANKS=[6,7,8,9,10,11,12,13,14];
 const RL={6:'6',7:'7',8:'8',9:'9',10:'10',11:'В',12:'Д',13:'К',14:'Т'};
 const RED=new Set(['♥','♦']);
-const HAND=6;
 const cid=c=>c.r+c.s;
 const lb=c=>RL[c.r]+c.s;
-const beats=(a,d,t)=>d.s===a.s?d.r>a.r:(d.s===t&&a.s!==t);
 const sameC=(a,b)=>a.r===b.r&&a.s===b.s;
 const inList=(arr,c)=>arr.some(x=>sameC(x,c));
 const rmC=(arr,c)=>{const i=arr.findIndex(x=>sameC(x,c));if(i>=0)arr.splice(i,1);};
-
-function makeDeck(){
+function shuffleArr(a){for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
+function buildDeck(ranks){
   const d=[];
-  for(const s of SUITS)for(const r of RANKS)d.push({r,s});
-  for(let i=d.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[d[i],d[j]]=[d[j],d[i]];}
-  return d;
+  for(const s of SUITS)for(const r of ranks)d.push({r,s});
+  return shuffleArr(d);
 }
-const sortHand=(h,t)=>[...h].sort((a,b)=>{
-  const at=a.s===t?1:0,bt=b.s===t?1:0;
-  if(at!==bt)return at-bt;
-  if(a.s!==b.s)return SUITS.indexOf(a.s)-SUITS.indexOf(b.s);
-  return a.r-b.r;
-});
-const openPairs=t=>t.filter(p=>!p.d);
-const ranksOn=t=>{const s=new Set();t.forEach(p=>{s.add(p.a.r);if(p.d)s.add(p.d.r);});return s;};
 
-/* ═══════════════════ УЧЕБНАЯ ПРОГРАММА (12 принципов) ═══════════════════ */
-const MODULES=[
-  {id:1,name:'Основы размена',desc:'Фундамент: что чем бить и когда'},
-  {id:2,name:'Счёт карт',desc:'То, что отличает профи от любителя'},
-  {id:3,name:'Тактика',desc:'Приёмы давления и обмана'},
-  {id:4,name:'Эндшпиль',desc:'Партии выигрываются в концовке'},
-];
-const PRINCIPLES=[
- {id:'p1',mod:1,name:'Слив мусора',
-  lesson:'Пока колода полная, твоя задача — не выиграть кон, а улучшить руку. Атакуй самыми мелкими некозырными картами: каждая ушедшая шестёрка заменится картой из колоды, возможно лучшей. Картинки (В, Д, К, Т) береги для отбоя.',
-  src:'Все источники сходятся: ранняя фаза — сброс мелочи.'},
- {id:'p2',mod:1,name:'Экономия козырей',
-  lesson:'Козырь — валюта игры. При живой колоде не атакуй козырем, не подкидывай козыри и не бей козырем то, что можно побить мастью. Исключение — мелкие козыри (6–8): это расходники, когда масти нет.',
-  src:'«Игрок никогда не подкидывает козырные карты» — durak.ru'},
- {id:'p3',mod:1,name:'Минимальный отбой',
-  lesson:'Бей минимально достаточной картой. На шестёрку не тратят короля: разница между твоей картой и битой — твой проигрыш в размене. Исключение: избавиться от старшей карты пары, чтобы сохранить связку (К+10 одной масти — бей королём, укрепляя десятку).',
-  src:'Приём «отбой королём при К+10» — playnet.club'},
- {id:'p4',mod:2,name:'Счёт козырей',
-  lesson:'В колоде ровно 9 козырей. Профи в любой момент знает, сколько вышло, сколько у него и сколько «в тумане». Трекер под столом делает это за тебя — а квизы проверяют, следишь ли ты сам. Когда все чужие козыри учтены — можно атаковать без страха.',
-  src:'«На дистанции выигрывает тот, кто считает карты» — zmax.work'},
- {id:'p5',mod:2,name:'Память отбоя',
-  lesson:'Запоминай, какие ранги и масти ушли в бито. Метод исключения: всё, чего нет в отбое, на столе и у тебя — либо в колоде, либо у соперника. К концу партии это знание превращается в точный расчёт.',
-  src:'«Запоминать движение карт, метод исключения» — playnet.club'},
- {id:'p6',mod:2,name:'Рука соперника',
-  lesson:'Карты, которые соперник ЗАБРАЛ со стола — открытая информация. Ты их видел! Помни их: не атакуй в масть, где он силён, и дави туда, где он брал. Красные пипсы в трекере — козыри, которые ты точно видел у него.',
-  src:'«Отслеживать, какие карты брал соперник при отбое» — playnet.club'},
- {id:'p7',mod:3,name:'Атака парами',
-  lesson:'Две карты одного ранга — оружие. Атака парой заставляет тратить две карты на отбой, а к концу колоды становится тараном. Не разбивай пару ради одиночной атаки без причины и начинай ход с пары, а не с младшей одиночки.',
-  src:'«Ход лучше делать парными картами» — все источники'},
- {id:'p8',mod:3,name:'Слабая масть',
-  lesson:'Если соперник взял карты, не сумев отбить какую-то масть — она у него слабая. Дави её снова и снова: либо он тратит козыри, либо снова берёт. Так ломают стратегию «копить козыри».',
-  src:'«Выявите слабую масть и заставьте выложить козыри» — beltion-game'},
- {id:'p9',mod:3,name:'Перевод',
-  lesson:'В переводном дураке перевод — лучшая сделка: ты тратишь одну карту, а весь стол переезжает на соперника. Почти всегда выгоднее, чем отбиваться. Но смотри вперёд: не переводи, если у тебя отличный дешёвый отбой, а карта перевода ценная.',
-  src:'Базовая механика переводного дурака.'},
- {id:'p10',mod:3,name:'Взять или биться',
-  lesson:'Брать — не позор, а сделка. Считай цену: отбиться мелочью в масть — почти всегда лучше. Отдать старший козырь за шестёрку при живой колоде — часто хуже, чем взять пару карт. Бери, когда отбой стоит дороже взятых карт.',
-  src:'«Принимать карты без отбоя только осознанно» — playnet.club'},
- {id:'p11',mod:4,name:'Не расти руку',
-  lesson:'После середины колоды каждая лишняя карта в руке — груз, который ты можешь не успеть сбросить. Стремись входить в эндшпиль с шестью сильными картами, а не с десятью случайными.',
-  src:'«После середины игры избегать увеличения карт в руке» — playnet.club'},
- {id:'p12',mod:4,name:'Точный эндшпиль',
-  lesson:'Когда колода пуста, тумана больше нет: отбой + твоя рука = точное знание руки соперника. Дальше это шахматы: козырь-таран (атака козырем, который нечем крыть), сохранение темпа, выход первым. Тренер покажет расчёт — учись делать его сам.',
-  src:'«В эндшпиле — точный просчёт вместо интуиции» — zmax.work'},
-];
-const PIDS=PRINCIPLES.map(p=>p.id);
+/* ═══════════════════ УЧЕБНЫЕ ПРОГРАММЫ (30 принципов) ═══════════════════ */
+const GAMES={
+durak:{
+  name:'Дурак',sub:'подкидной · переводной',icon:'♠',iconBg:'linear-gradient(160deg,#7d1522,#5e0f19)',
+  modules:[
+    {id:1,name:'Основы размена',desc:'Фундамент: что чем бить и когда'},
+    {id:2,name:'Счёт карт',desc:'То, что отличает профи от любителя'},
+    {id:3,name:'Тактика',desc:'Приёмы давления и обмана'},
+    {id:4,name:'Эндшпиль',desc:'Партии выигрываются в концовке'},
+  ],
+  principles:[
+   {id:'p1',mod:1,name:'Слив мусора',
+    lesson:'Пока колода полная, твоя задача — не выиграть кон, а улучшить руку. Атакуй самыми мелкими некозырными картами: каждая ушедшая шестёрка заменится картой из колоды, возможно лучшей. Картинки (В, Д, К, Т) береги для отбоя.',
+    src:'Все источники сходятся: ранняя фаза — сброс мелочи.'},
+   {id:'p2',mod:1,name:'Экономия козырей',
+    lesson:'Козырь — валюта игры. При живой колоде не атакуй козырем, не подкидывай козыри и не бей козырем то, что можно побить мастью. Исключение — мелкие козыри (6–8): это расходники, когда масти нет.',
+    src:'«Игрок никогда не подкидывает козырные карты» — durak.ru'},
+   {id:'p3',mod:1,name:'Минимальный отбой',
+    lesson:'Бей минимально достаточной картой. На шестёрку не тратят короля: разница между твоей картой и битой — твой проигрыш в размене. Исключение: избавиться от старшей карты, чтобы укрепить связку (К+10 одной масти — бей королём).',
+    src:'Приём «отбой королём при К+10» — playnet.club'},
+   {id:'p4',mod:2,name:'Счёт козырей',
+    lesson:'В колоде ровно 9 козырей. Профи в любой момент знает, сколько вышло, сколько у него и сколько «в тумане». Трекер под столом делает это за тебя — а квизы проверяют, следишь ли ты сам. Когда все чужие козыри учтены — можно атаковать без страха.',
+    src:'«На дистанции выигрывает тот, кто считает карты» — zmax.work'},
+   {id:'p5',mod:2,name:'Память отбоя',
+    lesson:'Запоминай, какие ранги и масти ушли в бито. Метод исключения: всё, чего нет в отбое, на столе и у тебя — либо в колоде, либо у соперника. К концу партии это знание превращается в точный расчёт.',
+    src:'«Запоминать движение карт, метод исключения» — playnet.club'},
+   {id:'p6',mod:2,name:'Рука соперника',
+    lesson:'Карты, которые соперник ЗАБРАЛ со стола — открытая информация. Ты их видел! Помни их: не атакуй в масть, где он силён, и дави туда, где он брал. Красные пипсы в трекере — козыри, которые ты точно видел у него.',
+    src:'«Отслеживать, какие карты брал соперник при отбое» — playnet.club'},
+   {id:'p7',mod:3,name:'Атака парами',
+    lesson:'Две карты одного ранга — оружие. Атака парой заставляет тратить две карты на отбой, а к концу колоды становится тараном. Не разбивай пару ради одиночной атаки без причины и начинай ход с пары, а не с младшей одиночки.',
+    src:'«Ход лучше делать парными картами» — все источники'},
+   {id:'p8',mod:3,name:'Слабая масть',
+    lesson:'Если соперник взял карты, не сумев отбить какую-то масть — она у него слабая. Дави её снова и снова: либо он тратит козыри, либо снова берёт. Так ломают стратегию «копить козыри».',
+    src:'«Выявите слабую масть и заставьте выложить козыри» — beltion-game'},
+   {id:'p9',mod:3,name:'Перевод',
+    lesson:'В переводном дураке перевод — лучшая сделка: ты тратишь одну карту, а весь стол переезжает на соперника. Почти всегда выгоднее, чем отбиваться. Но смотри вперёд: не переводи, если у тебя отличный дешёвый отбой, а карта перевода ценная.',
+    src:'Базовая механика переводного дурака.'},
+   {id:'p10',mod:3,name:'Взять или биться',
+    lesson:'Брать — не позор, а сделка. Считай цену: отбиться мелочью в масть — почти всегда лучше. Отдать старший козырь за шестёрку при живой колоде — часто хуже, чем взять пару карт. Бери, когда отбой стоит дороже взятых карт.',
+    src:'«Принимать карты без отбоя только осознанно» — playnet.club'},
+   {id:'p11',mod:4,name:'Не расти руку',
+    lesson:'После середины колоды каждая лишняя карта в руке — груз, который ты можешь не успеть сбросить. Стремись входить в эндшпиль с шестью сильными картами, а не с десятью случайными.',
+    src:'«После середины игры избегать увеличения карт в руке» — playnet.club'},
+   {id:'p12',mod:4,name:'Точный эндшпиль',
+    lesson:'Когда колода пуста, тумана больше нет: отбой + твоя рука = точное знание руки соперника. Дальше это шахматы: козырь-таран (атака козырем, который нечем крыть), сохранение темпа, выход первым. Тренер покажет расчёт — учись делать его сам.',
+    src:'«В эндшпиле — точный просчёт вместо интуиции» — zmax.work'},
+  ],
+},
+kozel:{
+  name:'Козёл',sub:'2×2 · ты с партнёром',icon:'♣',iconBg:'linear-gradient(160deg,#1c5a42,#123828)',
+  modules:[
+    {id:1,name:'Основы козла',desc:'14 козырей и командная игра'},
+    {id:2,name:'Мастерство',desc:'Счёт до 61 и контроль козырей'},
+  ],
+  principles:[
+   {id:'k1',mod:1,name:'Иерархия козырей',
+    lesson:'В козле 14 постоянных козырей: все трефы, все валеты и все дамы. Снизу вверх: 8♣ 9♣ К♣ 10♣ Т♣, потом валеты (В♦ В♥ В♠ В♣), потом дамы (Д♦ Д♥ Д♠ Д♣), и король всего — 7♣ «шамок». Валет бьёт туза треф! Пока не знаешь лестницу наизусть — проигрываешь на ровном месте.',
+    src:'Иерархия козырей — lifehacker.ru, gamerules.ru'},
+   {id:'k2',mod:1,name:'Игра на партнёра',
+    lesson:'Козёл — командная игра: очки твои и партнёра общие. Если взятку уже берёт партнёр — не перебивай его, а «смажь»: сбрось туда туза или десятку. Каждое очко, положенное под партнёра, работает на 61.',
+    src:'«Смазка» очков под партнёра — базовая командная техника.'},
+   {id:'k3',mod:1,name:'Козырная экономия',
+    lesson:'Пустую взятку (7, 8, 9) не бьют дамой. Старшие козыри — дамы и шамок — храни для взяток с тузами и десятками. Мелкие козыри (8♣, 9♣) — расходники для перехвата хода.',
+    src:'Экономия старших козырей — durbetsel.ru'},
+   {id:'k4',mod:2,name:'Счёт до 61',
+    lesson:'В колоде 120 очков: тузы 11, десятки 10, короли 4, дамы 3, валеты 2. Команде нужно 61. Профи после каждой взятки знает счёт обеих команд. Квизы проверят: тренируй счёт в уме, а не на глазок.',
+    src:'120 очков, цель 61 — все источники.'},
+   {id:'k5',mod:2,name:'Прокачка козырей',
+    lesson:'Если у вашей команды козырное превосходство — ходи козырями: соперники обязаны отвечать, их козыри выйдут, и концовка останется за вами. Это «прокачка»: сильный козырный ряд превращается в контроль всех последних взяток.',
+    src:'Выбивание козырей при силе — стандартная тактика взяточных игр.'},
+   {id:'k6',mod:2,name:'Память козырей',
+    lesson:'14 козырей — конечный ресурс. Считай вышедшие: если обе дамы треф и шамок ушли, твоя Д♠ — верхний козырь стола. Трекер показывает вышедшие козыри, но на квизах ты сам.',
+    src:'Счёт козырей — перенос принципа счёта карт на козла.'},
+  ],
+},
+tysiacha:{
+  name:'Тысяча',sub:'торговля · марьяжи',icon:'♦',iconBg:'linear-gradient(160deg,#8a6d1e,#5e4a12)',
+  modules:[
+    {id:1,name:'Торговля',desc:'Партия выигрывается ещё до розыгрыша'},
+    {id:2,name:'Розыгрыш',desc:'Марьяжи, точный счёт и оборона'},
+  ],
+  principles:[
+   {id:'t1',mod:1,name:'Оценка руки',
+    lesson:'Перед торговлей посчитай гарантию: тузы (по 11 + почти верная взятка), десятки с тузом той же масти, марьяжи. Заявляй то, что рука несёт сама, плюс небольшой аванс. Заявка «на удачу» — главный способ уйти в минус: недобор снимает всю заявку.',
+    src:'«Не столько удача, сколько умение анализировать» — 1xgame.com'},
+   {id:'t2',mod:1,name:'Сила марьяжа',
+    lesson:'Марьяж (К+Д одной масти) — это очки (♠40 ♣60 ♦80 ♥100) и власть: объявив его, ты назначаешь козырь. Храни пару до взятой взятки, не разбивай её без крайней нужды, и объявляй, когда козырь принесёт максимум взяток.',
+    src:'Марьяжи и «хвала» — igrafan.ru'},
+   {id:'t3',mod:1,name:'Прикуп — лотерея',
+    lesson:'Три карты прикупа видят все, но до торговли они закрыты. Торгуйся от своей руки, а не от мечты о прикупе: перебор заявки в расчёте на прикуп — классика слива очков. Прикуп должен усиливать план, а не быть планом.',
+    src:'«На прикуп надейся, а руку считай» — фольклор тысячи.'},
+   {id:'t4',mod:2,name:'Умный сброс',
+    lesson:'Выиграв торговлю, ты отдаёшь по карте соперникам. Отдавай девятки и пустые карты — никогда не отдавай тузы, десятки и половинки марьяжей: подаришь сопернику и очки, и козырь.',
+    src:'Правила сброса после прикупа — igrafan.ru'},
+   {id:'t5',mod:2,name:'Игра на понижение',
+    lesson:'Не выиграл торговлю — твоя работа развалить чужую заявку. Забирай козырем его тузов и десятки, выбивай королей и дам до того, как он объявит марьяж. Каждые 5 очков, что ты отнял — минус к его заявке.',
+    src:'Оборонительная игра — стандарт взяточных игр с заявками.'},
+   {id:'t6',mod:2,name:'Точный счёт',
+    lesson:'Заявка обязана сойтись: недобрал — вся заявка в минус. Считай взятые очки в уме по ходу розыгрыша (туз 11, десятка 10, король 4, дама 3, валет 2) и решай в последних взятках: дожимать или страховаться. Квизы проверят твой счёт.',
+    src:'«Недобор — минус заявка» — все источники.'},
+  ],
+},
+bura:{
+  name:'Бура',sub:'дуэль до 31 очка',icon:'♥',iconBg:'linear-gradient(160deg,#7d1522,#4a0d15)',
+  modules:[
+    {id:1,name:'Основы буры',desc:'31 очко и три козыря'},
+    {id:2,name:'Дуэль',desc:'Давление и счёт соперника'},
+  ],
+  principles:[
+   {id:'b1',mod:1,name:'Цель — 31',
+    lesson:'Побеждает не тот, кто взял больше взяток, а тот, кто первым набрал 31 очко (туз 11, десятка 10, король 4, дама 3, валет 2). Считай свои очки после каждой взятки: гонка короткая, зевок на два очка решает сдачу.',
+    src:'31 очко и объявление — kommersant.ru'},
+   {id:'b2',mod:1,name:'Ловля буры',
+    lesson:'Три козыря на руке — «бура», мгновенная победа в сдаче. Держишь два козыря — не сливай их: добор из колоды может принести третий. Но помни: соперник ловит ту же буру — смотри на его добор.',
+    src:'«Имея 1–2 козыря — беречь, ловить третьего» — luckforfree.com'},
+   {id:'b3',mod:1,name:'Мусор вперёд',
+    lesson:'Пока очков мало — ходи пустышками (6–9): они ничего не стоят и вытягивают карты соперника. Тузы и десятки не выбрасывают в атаку без плана: их место — во взятках, которые ты забираешь.',
+    src:'Слив мусора в атаку — перенос базового размена.'},
+   {id:'b4',mod:2,name:'Ход в несколько карт',
+    lesson:'Ход двумя-тремя картами одной масти — главное давление буры: соперник обязан ответить тем же числом карт и побить КАЖДУЮ, иначе взятка твоя. Пара десяток одной масти — почти готовые 20 очков.',
+    src:'Ход 1–3 картами одной масти — правила буры.'},
+   {id:'b5',mod:2,name:'Счёт соперника',
+    lesson:'Считай не только свои очки — считай его. Каждая взятка, что он унёс, видна: сложи её в уме. Когда у него 25+, играй на перехват: бей всё очковое, даже дорогим козырем — иначе следующая взятка станет последней.',
+    src:'Память и счёт — luckforfree.com'},
+   {id:'b6',mod:2,name:'Козырь — на очки',
+    lesson:'Козырь тратят на взятку с очками или на защиту при счёте 25+. Бить козырем пустую взятку из семёрок — сжигать патроны в воздух. Отдай пустую взятку — сохрани козырь для той, что с тузом.',
+    src:'Козырная экономика — перенос принципа экономии.'},
+  ],
+},
+};
+const GAME_IDS=['durak','kozel','tysiacha','bura'];
+const ALL_PIDS=GAME_IDS.flatMap(gid=>GAMES[gid].principles.map(p=>p.id));
+const findPrin=pid=>{for(const gid of GAME_IDS){const p=GAMES[gid].principles.find(x=>x.id===pid);if(p)return p;}return null;};
 
 /* ═══════════════════════ ХРАНИЛИЩЕ / ПРОФИЛЬ ═══════════════════════ */
 const DEFAULTS={
-  mastery:Object.fromEntries(PIDS.map(id=>[id,0])),
-  stats:{w:0,l:0,d:0,games:0},
+  mastery:Object.fromEntries(ALL_PIDS.map(id=>[id,0])),
+  stats:Object.fromEntries(GAME_IDS.map(gid=>[gid,{w:0,l:0,d:0,games:0}])),
   settings:{level:'normal',perevod:true,quizzes:true},
 };
 function loadProfile(){
   try{
-    const raw=localStorage.getItem('cardAcademyV1');
-    if(!raw)return structuredClone(DEFAULTS);
-    const d=JSON.parse(raw);
-    return {
-      mastery:{...DEFAULTS.mastery,...(d.mastery||{})},
-      stats:{...DEFAULTS.stats,...(d.stats||{})},
-      settings:{...DEFAULTS.settings,...(d.settings||{})},
-    };
-  }catch(e){return structuredClone(DEFAULTS);}
+    const v2=localStorage.getItem('cardAcademyV2');
+    if(v2){
+      const d=JSON.parse(v2);
+      return {
+        mastery:{...structuredClone(DEFAULTS.mastery),...(d.mastery||{})},
+        stats:{...structuredClone(DEFAULTS.stats),...(d.stats||{})},
+        settings:{...structuredClone(DEFAULTS.settings),...(d.settings||{})},
+      };
+    }
+    const v1=localStorage.getItem('cardAcademyV1');
+    if(v1){
+      const d=JSON.parse(v1);
+      const out=structuredClone(DEFAULTS);
+      Object.assign(out.mastery,d.mastery||{});
+      if(d.stats)out.stats.durak={...out.stats.durak,...d.stats};
+      Object.assign(out.settings,d.settings||{});
+      return out;
+    }
+  }catch(e){}
+  return structuredClone(DEFAULTS);
 }
 function saveProfile(){
-  try{localStorage.setItem('cardAcademyV1',JSON.stringify({mastery:S.mastery,stats:S.stats,settings:S.settings}));}catch(e){}
+  try{localStorage.setItem('cardAcademyV2',JSON.stringify({mastery:S.mastery,stats:S.stats,settings:S.settings}));}catch(e){}
 }
-function avgMastery(){const v=PIDS.map(id=>S.mastery[id]);return v.reduce((a,b)=>a+b,0)/v.length;}
+function avgOf(pids){const v=pids.map(id=>S.mastery[id]);return v.reduce((a,b)=>a+b,0)/v.length;}
+function avgMastery(){return avgOf(ALL_PIDS);}
+function gameMastery(gid){return avgOf(GAMES[gid].principles.map(p=>p.id));}
 function titleFor(a){
   if(a>=80)return 'Профи';
   if(a>=60)return 'Мастер';
@@ -336,38 +444,110 @@ function bumpMastery(pid,delta){
 /* ═══════════════════════ СОСТОЯНИЕ ПРИЛОЖЕНИЯ ═══════════════════════ */
 const S={
   screen:'hub', // hub | academy | game
+  activeGame:null,
   ...loadProfile(),
   game:null,
-  ui:{target:null,hint:null,coachOpen:false,modal:null,openPrin:null},
+  ui:{target:null,hint:null,coachOpen:false,modal:null,openPrin:null,academyGame:'durak',sel:[]},
 };
+function resetUI(){S.ui={...S.ui,target:null,hint:null,coachOpen:false,modal:null,sel:[]};}
 
-/* ═══════════════════════════ ИГРА: СОСТОЯНИЕ ═══════════════════════ */
-function newGame(){
-  const deck=makeDeck();
+/* ═══════════════════ ОБЩИЕ МЕХАНИКИ ОБУЧЕНИЯ ═══════════════════ */
+function newDeltas(gid){return Object.fromEntries(GAMES[gid].principles.map(p=>[p.id,{good:0,warn:0}]));}
+function coachSay(g,m){
+  g.coach.unshift(m);
+  g.coach=g.coach.slice(0,10);
+  if(m.pid&&g.deltas[m.pid]){
+    if(m.k==='good')g.deltas[m.pid].good++;
+    if(m.k==='warn')g.deltas[m.pid].warn++;
+  }
+}
+function applyDeltasReport(g){
+  const report=[];
+  for(const pid of Object.keys(g.deltas)){
+    const d=g.deltas[pid];
+    const delta=d.good*3-d.warn*5;
+    if(delta!==0){bumpMastery(pid,delta);report.push({pid,delta,good:d.good,warn:d.warn});}
+  }
+  g.deltas=newDeltas(S.activeGame);
+  saveProfile();
+  return report.sort((a,b)=>a.delta-b.delta);
+}
+/* единый экран итога: сдача или матч */
+function showEnd(opts){
+  const report=applyDeltasReport(S.game);
+  S.ui.modal={type:'end',report,...opts};
+}
+function coachPanelHTML(g){
+  const last=g.coach[0];
+  const hist=g.coach.slice(1,S.ui.coachOpen?6:1);
+  return `
+  <button class="coach" data-act="toggleCoach">
+    ${last?`<div class="c-line">
+      <span class="c-ic ${last.k}">${last.k==='good'?'✓':last.k==='warn'?'✕':'i'}</span>
+      <span class="c-tx">${last.tag?`<b>${esc(last.tag)} · </b>`:''}${esc(last.tx)}</span>
+    </div>`:''}
+    ${S.ui.coachOpen?`<div class="hist">${hist.map(m=>`
+      <div class="c-line"><span class="c-ic ${m.k}">${m.k==='good'?'✓':m.k==='warn'?'✕':'i'}</span>
+      <span class="c-tx"><b>${esc(m.tag)} · </b>${esc(m.tx)}</span></div>`).join('')}</div>`:''}
+    <div class="c-more">${S.ui.coachOpen?'свернуть':'история разбора'}</div>
+  </button>`;
+}
+function gameTopHTML(title,sub,score){
+  return `
+  <div class="g-top">
+    <button class="bk" data-act="confirmExit">←</button>
+    <div class="mid">
+      <div class="t1">${title}</div>
+      <div class="t2">${sub}</div>
+    </div>
+    <span class="sc">${score}</span>
+    ${S.activeGame==='durak'?'<button class="bk" data-act="openSettings" style="font-size:15px">⚙</button>':''}
+  </div>`;
+}
+
+/* ═══════════════════════════ РЕЕСТР ДВИЖКОВ ═══════════════════════════ */
+const ENGINES={};
+
+/* ═══════════════════════════ ДВИЖОК: ДУРАК ═══════════════════════════ */
+ENGINES.durak=(()=>{
+const HAND=6;
+const RANKS=[6,7,8,9,10,11,12,13,14];
+const beats=(a,d,t)=>d.s===a.s?d.r>a.r:(d.s===t&&a.s!==t);
+const sortHand=(h,t)=>[...h].sort((a,b)=>{
+  const at=a.s===t?1:0,bt=b.s===t?1:0;
+  if(at!==bt)return at-bt;
+  if(a.s!==b.s)return SUITS.indexOf(a.s)-SUITS.indexOf(b.s);
+  return a.r-b.r;
+});
+const openPairs=t=>t.filter(p=>!p.d);
+const ranksOn=t=>{const s=new Set();t.forEach(p=>{s.add(p.a.r);if(p.d)s.add(p.d.r);});return s;};
+
+function start(){
+  const deck=buildDeck(RANKS);
   const trumpCard=deck[0];
   const trump=trumpCard.s;
   const p=deck.splice(deck.length-HAND,HAND);
   const b=deck.splice(deck.length-HAND,HAND);
   const low=h=>{const t=h.filter(c=>c.s===trump);return t.length?Math.min(...t.map(c=>c.r)):99;};
   const attacker=low(p)<=low(b)?'p':'b';
-  return {
+  S.game={
     deck,trumpCard,trump,
     level:S.settings.level,perevod:S.settings.perevod,
     p,b,table:[],discard:[],
     attacker,phase:'lay',taking:false,
     boutLimit:HAND,
-    knownB:[],   // карты, которые бот забрал у тебя на глазах
-    knownP:[],   // карты, которые забрал ты (память бота-профи)
-    weakB:new Set(), weakP:new Set(), // масти, на которых брали
+    knownB:[],knownP:[],
+    weakB:new Set(),weakP:new Set(),
     over:null,
     coach:[{k:'info',pid:null,tag:'Старт',tx:attacker==='p'
       ?'У тебя младший козырь — ходишь первым. Колода полная: начинай сливать мусор.'
       :'У бота младший козырь — он первый. Смотри, чем открывается: первый ход многое говорит о руке.'}],
-    deltas:Object.fromEntries(PIDS.map(id=>[id,{good:0,warn:0}])),
+    deltas:newDeltas('durak'),
     quiz:{mid:false,end:false,asked:0,correct:0},
     endgameShown:false,
     log:[],
   };
+  resetUI();
 }
 const defKey=g=>g.attacker==='p'?'b':'p';
 const slots=g=>Math.max(0,g.boutLimit-g.table.length);
@@ -391,7 +571,6 @@ function transferOpts(g,hand,newDefHand){
   return hand.filter(c=>c.r===r)
     .sort((a,b)=>(a.s===g.trump?1:0)-(b.s===g.trump?1:0));
 }
-/* жадное покрытие всех открытых карт; null если нельзя */
 function coverAll(g,hand){
   const pool=[...hand],used=[];
   for(const pr of openPairs(g.table)){
@@ -406,9 +585,7 @@ function drawUp(g){
   const order=g.attacker==='p'?['p','b']:['b','p'];
   for(const w of order)while(g[w].length<HAND&&g.deck.length)g[w].push(g.deck.pop());
 }
-function markPlayed(g,who,c){
-  rmC(who==='b'?g.knownB:g.knownP,c);
-}
+function markPlayed(g,who,c){rmC(who==='b'?g.knownB:g.knownP,c);}
 function endBout(g,took){
   const cards=[];
   g.table.forEach(p=>{cards.push(p.a);if(p.d)cards.push(p.d);});
@@ -435,13 +612,9 @@ function endBout(g,took){
     else if(bo)g.over='lose';
   }
 }
-
-/* ═══════════════════════════ БОТ ═══════════════════════════ */
-/* Профи-бот: смотрит вперёд (coverAll), помнит взятое игроком,
-   в эндшпиле считает руку игрока методом исключения. */
+/* ---- бот ---- */
 function botKnownPlayerHand(g){
   if(!g.deck.length){
-    // колода пуста: рука игрока = всё минус отбой, минус рука бота, минус стол
     const seen=new Set([...g.discard,...g.b].map(cid));
     g.table.forEach(p=>{seen.add(cid(p.a));if(p.d)seen.add(cid(p.d));});
     const rest=[];
@@ -454,7 +627,6 @@ function botDefend(g){
   const lvl=g.level,deck=g.deck.length;
   const open=openPairs(g.table);
   const first=open[0];
-  // перевод
   const trs=transferOpts(g,g.b,g.p);
   if(trs.length){
     const t=trs[0];
@@ -462,7 +634,6 @@ function botDefend(g){
     const precious=t.s===g.trump&&t.r>=11&&deck>4;
     if(wantTr&&!precious)return{transfer:t};
   }
-  // новичок: без плана, кроет пока кроется
   if(lvl==='novice'){
     const opts=g.b.filter(c=>beats(first.a,c,g.trump))
       .sort((a,b)=>(a.s===g.trump?1:0)-(b.s===g.trump?1:0)||a.r-b.r);
@@ -470,10 +641,8 @@ function botDefend(g){
     const pick=Math.random()<0.3?opts[(Math.random()*opts.length)|0]:opts[0];
     return{cover:pick};
   }
-  // норма/профи: смотрим, кроется ли всё
   const plan=coverAll(g,g.b);
   if(!plan)return{take:true};
-  // оценка цены: не отдавать дорогие козыри за мелочь при живой колоде
   const cost=plan.filter(c=>c.s===g.trump&&c.r>=(lvl==='pro'?11:12)).length;
   const cheapAtt=open.every(p=>p.a.s!==g.trump&&p.a.r<=10);
   if(deck>6&&cost>0&&cheapAtt&&g.b.length<=7)return{take:true};
@@ -485,11 +654,10 @@ function botAttack(g){
     if(slots(g)<=0)return null;
     const rs=ranksOn(g.table);
     let cand=hand.filter(c=>rs.has(c.r));
-    // FIX: когда игрок берёт — не дарить козыри и картинки
     if(g.taking)cand=cand.filter(c=>c.s!==g.trump&&c.r<=10);
     cand.sort((a,b)=>(a.s===g.trump?1:0)-(b.s===g.trump?1:0)||a.r-b.r);
     if(!cand.length)return null;
-    if(cand[0].s===g.trump&&deck>4)return null; // козырь в подкид — нет
+    if(cand[0].s===g.trump&&deck>4)return null;
     if(lvl==='novice'&&Math.random()<0.3)return null;
     return cand[0];
   }
@@ -499,27 +667,22 @@ function botAttack(g){
     const pool=nonT.length?nonT:trumps;
     return pool[(Math.random()*Math.min(3,pool.length))|0]||null;
   }
-  // пары
   const cnt={};hand.forEach(c=>cnt[c.r]=(cnt[c.r]||0)+1);
   const pairRanks=Object.keys(cnt).filter(r=>cnt[r]>=2).map(Number).sort((a,b)=>a-b);
   if(lvl==='pro'){
     const known=botKnownPlayerHand(g);
     if(!deck&&known.length){
-      // эндшпиль: искать карту, которую игроку нечем бить
       const unbeatable=hand.filter(c=>!known.some(k=>beats(c,k,g.trump)))
         .sort((a,b)=>(a.s===g.trump?1:0)-(b.s===g.trump?1:0)||a.r-b.r);
       if(unbeatable.length)return unbeatable[0];
-      // иначе — атака парой
       if(pairRanks.length)return hand.filter(c=>c.r===pairRanks[0])
         .sort((a,b)=>(a.s===g.trump?1:0)-(b.s===g.trump?1:0))[0];
       return nonT[0]||trumps[0]||null;
     }
-    // слабая масть игрока
     if(g.weakP.size&&nonT.length){
       const weak=nonT.filter(c=>g.weakP.has(c.s));
       if(weak.length)return weak[0];
     }
-    // не кормить: игрок недавно брал эти масти? уже учтено; избегать мастей, где игрок показал силу
   }
   if(deck<=8&&pairRanks.length){
     const nonTrumpPair=pairRanks.find(r=>hand.filter(c=>c.r===r&&c.s!==g.trump).length>=2);
@@ -529,7 +692,12 @@ function botAttack(g){
   if(!deck&&g.p.length===1)return trumps[trumps.length-1]||nonT[nonT.length-1]||null;
   return nonT[0]||trumps[0]||null;
 }
-function botStep(g){
+function isBotTurn(){
+  const g=S.game;
+  return g&&!g.over&&((g.phase==='lay'&&g.attacker==='b')||(g.phase==='cover'&&g.attacker==='p'));
+}
+function botStep(){
+  const g=S.game;
   if(g.phase==='cover'&&g.attacker==='p'){
     const mv=botDefend(g);
     if(mv.transfer){
@@ -549,9 +717,7 @@ function botStep(g){
       g.log.unshift(`Бот отбил ${lb(mv.cover)}`);
       if(!openPairs(g.table).length)g.phase='lay';
     }
-    return;
-  }
-  if(g.phase==='lay'&&g.attacker==='b'){
+  }else if(g.phase==='lay'&&g.attacker==='b'){
     const c=botAttack(g);
     if(c){
       rmC(g.b,c);markPlayed(g,'b',c);
@@ -565,21 +731,14 @@ function botStep(g){
       endBout(g,false);
     }
   }
+  afterMove();
 }
-
-/* ═══════════════════════════ ТРЕНЕР ═══════════════════════════ */
-function coachSay(g,m){
-  g.coach.unshift(m);
-  g.coach=g.coach.slice(0,10);
-  if(m.pid&&m.k==='good')g.deltas[m.pid].good++;
-  if(m.pid&&m.k==='warn')g.deltas[m.pid].warn++;
-}
+/* ---- тренер ---- */
 function coachAttack(g,c){
   const hand=g.p,deck=g.deck.length;
   const nonT=hand.filter(x=>x.s!==g.trump);
   const cnt={};hand.forEach(x=>cnt[x.r]=(cnt[x.r]||0)+1);
   const pairs=Object.keys(cnt).filter(r=>cnt[r]>=2).map(Number);
-  // подкидка
   if(g.table.length>0){
     if(c.s===g.trump&&deck>6)
       return{k:'warn',pid:'p2',tag:'Козыри',tx:'Козырь в подкидку при живой колоде — растрата валюты. Подкидывай мусор, козыри — для отбоя.'};
@@ -587,7 +746,6 @@ function coachAttack(g,c){
       return{k:'warn',pid:'p10',tag:'Подарок',tx:`Соперник берёт — а ты даришь ему ${lb(c)}! В кучу берущему подкидывают только мусор.`};
     return{k:'good',pid:'p1',tag:'Подкидка',tx:'Верно: каждая подкинутая карта уходит с руки бесплатно.'};
   }
-  // свежая атака
   if(g.weakB.has(c.s)&&c.s!==g.trump)
     return{k:'good',pid:'p8',tag:'Слабая масть',tx:`Бот уже брал на ${c.s} — дави эту масть, пока он не потратит козыри.`};
   if(cnt[c.r]>=2&&deck<=8)
@@ -613,7 +771,6 @@ function coachCover(g,c,att){
   if(c.s===g.trump&&att.s!==g.trump&&inSuit.length)
     return{k:'warn',pid:'p2',tag:'Козыри',tx:`Была ${lb(inSuit[0])} в масть — козырь тратить рано.`};
   if(c.s===att.s&&inSuit.length&&c.r>inSuit[0].r){
-    // исключение: укрепление связки (бьём старшей, оставляя младшую пары той же масти)
     const keepsPair=hand.some(x=>x.s===c.s&&x.r<c.r&&x.r>att.r&&hand.filter(y=>y.r===x.r).length>=2);
     if(!keepsPair)
       return{k:'warn',pid:'p3',tag:'Размен',tx:`Хватило бы ${lb(inSuit[0])}. Бей минимально достаточной — разница остаётся сопернику.`};
@@ -659,7 +816,6 @@ function coachTransfer(g,c){
     return{k:'warn',pid:'p9',tag:'Перевод',tx:'Отбой был дешёвым, а ты отдал козырь за перевод. Перевод хорош, но не любой ценой.'};
   return{k:'good',pid:'p9',tag:'Перевод',tx:'Лучшая сделка в игре: одна карта — и весь стол переехал к боту.'};
 }
-/* эндшпиль: метод исключения — показать руку бота */
 function endgameReveal(g){
   if(g.deck.length||g.endgameShown||g.over)return;
   g.endgameShown=true;
@@ -670,10 +826,8 @@ function endgameReveal(g){
   coachSay(g,{k:'info',pid:'p12',tag:'Метод исключения',
     tx:`Колода пуста — тумана нет. Отбой + твоя рука = у бота точно: ${sortHand(rest,g.trump).map(lb).join(', ')}. Профи делает этот расчёт в уме — сверяйся с трекером.`});
 }
-
-/* ═══════════════════════════ КВИЗЫ ═══════════════════════════ */
-function shuffleArr(a){for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
-function makeQuiz(g,stage){
+/* ---- квизы ---- */
+function makeQuiz(g){
   const qs=[];
   const discT=g.discard.filter(c=>c.s===g.trump).length;
   if(g.discard.length>=4){
@@ -707,21 +861,16 @@ function makeQuiz(g,stage){
 function maybeQuiz(g){
   if(!S.settings.quizzes||g.over)return;
   if(!g.quiz.mid&&g.deck.length>0&&g.deck.length<=8&&g.discard.length>=4){
-    const q=makeQuiz(g,'mid');
+    const q=makeQuiz(g);
     if(q){g.quiz.mid=true;g.quiz.asked++;S.ui.modal={type:'quiz',q,answered:null};}
     return;
   }
   if(!g.quiz.end&&!g.deck.length&&g.discard.length>=8){
-    const q=makeQuiz(g,'end');
+    const q=makeQuiz(g);
     if(q){g.quiz.end=true;g.quiz.asked++;S.ui.modal={type:'quiz',q,answered:null};}
   }
 }
-
-/* ═══════════════════════ ХОДЫ ИГРОКА ═══════════════════════ */
-function isBotTurn(){
-  const g=S.game;
-  return g&&!g.over&&((g.phase==='lay'&&g.attacker==='b')||(g.phase==='cover'&&g.attacker==='p'));
-}
+/* ---- ходы игрока ---- */
 function targetFor(g,c){
   const t=S.ui.target;
   if(t!==null&&g.table[t]&&!g.table[t].d&&beats(g.table[t].a,c,g.trump))return t;
@@ -743,7 +892,7 @@ function doLay(c){
   g.table.push({a:c,d:null});
   g.log.unshift(`Ты пошёл ${lb(c)}`);
   if(g.taking&&slots(g)<=0)endBout(g,true);
-  afterPlayerMove();
+  afterMove();
 }
 function doCover(c,idx){
   const g=S.game;
@@ -753,7 +902,7 @@ function doCover(c,idx){
   g.log.unshift(`Ты отбил: ${lb(g.table[idx].a)} → ${lb(c)}`);
   S.ui.target=null;
   if(!openPairs(g.table).length)g.phase='lay';
-  afterPlayerMove();
+  afterMove();
 }
 function doTransfer(c){
   const g=S.game;
@@ -763,7 +912,7 @@ function doTransfer(c){
   g.attacker='p';startBout(g);g.phase='cover';
   S.ui.target=null;
   g.log.unshift(`Ты перевёл ${lb(c)}`);
-  afterPlayerMove();
+  afterMove();
 }
 function tapHandCard(c){
   const g=S.game;
@@ -773,9 +922,7 @@ function tapHandCard(c){
   if(g.attacker==='b'&&g.phase==='cover'){
     const canTr=transferOpts(g,g.p,g.b).some(x=>sameC(x,c));
     const idx=targetFor(g,c);
-    if(canTr&&idx>=0){
-      S.ui.modal={type:'choice',card:c,idx};render();return;
-    }
+    if(canTr&&idx>=0){S.ui.modal={type:'dk:choice',card:c,idx};render();return;}
     if(canTr){doTransfer(c);return;}
     if(idx>=0){doCover(c,idx);return;}
   }
@@ -796,7 +943,7 @@ function primaryAction(){
     g.log.unshift('Ты берёшь');
     if(slots(g)<=0)endBout(g,true);
   }
-  afterPlayerMove();
+  afterMove();
 }
 function askHint(){
   const g=S.game;
@@ -829,149 +976,25 @@ function askHint(){
   }
   render();
 }
-function afterPlayerMove(){
+function afterMove(){
   const g=S.game;
   endgameReveal(g);
-  if(g.over)finishGame();
+  if(g.over){
+    S.stats.durak.games++;
+    S.stats.durak[g.over==='win'?'w':g.over==='lose'?'l':'d']++;
+    const t={win:'Ты вышел первым!',lose:'Ты дурак',draw:'Ничья'}[g.over];
+    showEnd({
+      title:t,
+      color:g.over==='win'?'var(--gold-2)':g.over==='lose'?'var(--warn)':'var(--mut)',
+      sub:`счёт ${S.stats.durak.w}:${S.stats.durak.l}${S.stats.durak.d?' ('+S.stats.durak.d+' ничьих)':''}`,
+      quizLine:g.quiz.asked?`Квизы: ${g.quiz.correct}/${g.quiz.asked}`:null,
+      nextLabel:'Ещё партию',
+    });
+  }
   else maybeQuiz(g);
   render();
 }
-
-/* ═══════════════ ЦИКЛ БОТА ═══════════════ */
-let botTimer=null;
-function scheduleBot(){
-  clearTimeout(botTimer);
-  if(!S.game||S.game.over||S.ui.modal)return;
-  if(!isBotTurn())return;
-  botTimer=setTimeout(()=>{
-    const g=S.game;
-    if(!g||g.over||S.ui.modal||!isBotTurn())return;
-    botStep(g);
-    endgameReveal(g);
-    if(g.over)finishGame();
-    else maybeQuiz(g);
-    render();
-  },560);
-}
-
-/* ═══════════════ КОНЕЦ ПАРТИИ ═══════════════ */
-function finishGame(){
-  const g=S.game;
-  S.stats.games++;
-  S.stats[g.over==='win'?'w':g.over==='lose'?'l':'d']++;
-  // мастерство: +3 за good, −5 за warn
-  const report=[];
-  for(const pid of PIDS){
-    const d=g.deltas[pid];
-    const delta=d.good*3-d.warn*5;
-    if(delta!==0){bumpMastery(pid,delta);report.push({pid,delta,good:d.good,warn:d.warn});}
-  }
-  saveProfile();
-  S.ui.modal={type:'end',report};
-}
-
-/* ═══════════════════════════ РЕНДЕР ═══════════════════════════ */
-const app=document.getElementById('app');
-const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-
-function cardHTML(c,g,{small=false,click=null,dim=false,glow=false}={}){
-  const cls=['card',small?'sm':'',RED.has(c.s)?'red':'blk',
-    g&&c.s===g.trump?'trump':'',dim?'dis':'',glow?'glow':''].filter(Boolean).join(' ');
-  const inner=`<span class="cor">${RL[c.r]}<br>${c.s}</span><span class="rk">${RL[c.r]}</span><span class="st">${c.s}</span>`;
-  if(click)return `<button class="${cls}" data-act="${click.act}" data-arg="${click.arg}">${inner}</button>`;
-  return `<div class="${cls}">${inner}</div>`;
-}
-
-/* ---- хаб ---- */
-function hubHTML(){
-  const a=avgMastery(),t=titleFor(a),next=nextTitleAt(a);
-  const pct=Math.round(a);
-  const circ=2*Math.PI*26;
-  return `
-  <div class="hub-hero fi">
-    <div class="t h-display">Карточная <span class="g">академия</span></div>
-    <div class="s">Не просто играй — становись профи</div>
-  </div>
-  <div class="panel rankcard fi">
-    <div class="ring">
-      <svg width="64" height="64"><circle cx="32" cy="32" r="26" fill="none" stroke="#0a241a" stroke-width="7"/>
-      <circle cx="32" cy="32" r="26" fill="none" stroke="url(#gr)" stroke-width="7" stroke-linecap="round"
-        stroke-dasharray="${circ}" stroke-dashoffset="${circ*(1-a/100)}"/>
-      <defs><linearGradient id="gr"><stop offset="0" stop-color="#d9ab30"/><stop offset="1" stop-color="#f0cd6b"/></linearGradient></defs></svg>
-      <span class="pct">${pct}</span>
-    </div>
-    <div style="flex:1">
-      <div class="h-display" style="font-size:19px">${t}</div>
-      <div style="font-size:12px;color:var(--mut);margin-top:3px">
-        ${a>=100?'Максимум. Ты — профи.':`До звания «${titleFor(next)}» — ${Math.ceil(next-a)} п. мастерства`}</div>
-      <div style="font-size:11.5px;color:var(--dim);margin-top:3px">Партии: ${S.stats.games} · ${S.stats.w}П ${S.stats.l}Н ${S.stats.d}=</div>
-    </div>
-  </div>
-  <div class="eyebrow" style="margin:6px 2px 8px">Игры</div>
-  <button class="panel gamecard fi" data-act="openDurak">
-    <div class="ico" style="background:linear-gradient(160deg,#7d1522,#5e0f19);color:#f0cd6b">♠</div>
-    <div style="flex:1">
-      <div class="nm">Дурак</div>
-      <div class="ds">Подкидной и переводной · тренер · счёт карт · квизы</div>
-    </div>
-    <span class="tag on">Играть</span>
-  </button>
-  <button class="panel gamecard fi" data-act="openAcademy">
-    <div class="ico" style="background:linear-gradient(160deg,#1c5a42,#123828);color:#f0cd6b">✎</div>
-    <div style="flex:1">
-      <div class="nm">Академия дурака</div>
-      <div class="ds">12 принципов профи · твой прогресс по каждому</div>
-    </div>
-    <span class="tag on">Учиться</span>
-  </button>
-  ${[['Козёл','Командная игра со взятками'],['Тысяча','Марьяж, прикуп и точный счёт'],['Бура','Быстрая козырная дуэль']]
-    .map(([n,d])=>`
-  <div class="panel gamecard locked">
-    <div class="ico" style="background:#0a241a;color:#537e67">♦</div>
-    <div style="flex:1"><div class="nm">${n}</div><div class="ds">${d}</div></div>
-    <span class="tag">Скоро</span>
-  </div>`).join('')}
-  <div style="font-size:11px;color:var(--dim);text-align:center;margin-top:14px;line-height:1.5">
-    Программа обучения собрана из разборов стратегии дурака:<br>durak.ru · beltion-game · playnet.club · zmax.work
-  </div>`;
-}
-
-/* ---- академия ---- */
-function academyHTML(){
-  const a=avgMastery();
-  return `
-  <div class="top">
-    <button class="bk" data-act="goHub">←</button>
-    <div style="flex:1">
-      <div class="tt">Академия дурака</div>
-      <div class="sub">${titleFor(a)} · среднее мастерство ${Math.round(a)}/100</div>
-    </div>
-  </div>
-  <div style="font-size:13px;color:var(--mut);line-height:1.5;margin-bottom:4px">
-    12 принципов, найденных в разборах сильных игроков. Тренер отслеживает каждый в игре: верные ходы прокачивают принцип, ошибки — откатывают. Тапни принцип, чтобы прочитать урок.
-  </div>
-  ${MODULES.map(m=>`
-    <div class="mod-h">
-      <div class="n">Модуль ${m.id} · ${m.name}</div>
-      <div class="d">${m.desc}</div>
-    </div>
-    ${PRINCIPLES.filter(p=>p.mod===m.id).map(p=>{
-      const v=Math.round(S.mastery[p.id]);
-      const open=S.ui.openPrin===p.id;
-      return `
-      <button class="panel prin ${open?'open':''}" data-act="togglePrin" data-arg="${p.id}">
-        <div class="row1">
-          <span class="nm">${p.name}</span>
-          <span class="lvl">${v}/100</span>
-        </div>
-        <div class="bar ${v<30?'low':''}"><i style="width:${Math.max(2,v)}%"></i></div>
-        <div class="lesson">${p.lesson}</div>
-        <div class="src">${p.src}</div>
-      </button>`;}).join('')}`).join('')}
-  <button class="btn btn-gold" style="margin-top:14px" data-act="openDurak">Играть и прокачивать</button>`;
-}
-
-/* ---- трекер козырей ---- */
+/* ---- вид ---- */
 function trumpState(g,r){
   const c={r,s:g.trump};
   if(inList(g.discard,c))return 'out';
@@ -985,7 +1008,7 @@ function trackerHTML(g){
   const states=RANKS.map(r=>({r,st:trumpState(g,r)}));
   const fog=states.filter(x=>x.st==='unk').length;
   return `
-  <button class="tracker" data-act="trackerInfo" style="width:100%;text-align:left">
+  <button class="tracker" data-act="dk:trackerInfo" style="width:100%;text-align:left">
     <div class="tr-h">
       <span class="tr-t">КОЗЫРИ ${g.trump} — ВСЕ ДЕВЯТЬ</span>
       <span class="tr-n">в тумане: ${fog}</span>
@@ -993,9 +1016,7 @@ function trackerHTML(g){
     <div class="pips">${states.map(x=>`<span class="pip ${x.st}">${RL[x.r]}</span>`).join('')}</div>
   </button>`;
 }
-
-/* ---- игра ---- */
-function gameHTML(){
+function html(){
   const g=S.game;
   const botTurn=isBotTurn();
   const open=openPairs(g.table);
@@ -1009,18 +1030,9 @@ function gameHTML(){
       else if(g.table.length){pLabel='Бито';}
     }else if(g.attacker==='b'&&g.phase==='cover'){pLabel='Взять';pClass='btn-red';}
   }
-  const last=g.coach[0];
-  const hist=g.coach.slice(1,S.ui.coachOpen?6:1);
   return `
-  <div class="g-top">
-    <button class="bk" data-act="confirmExit" style="width:40px;height:40px;border-radius:11px;border:1.5px solid var(--line-2);display:flex;align-items:center;justify-content:center;color:var(--mut)">←</button>
-    <div class="mid">
-      <div class="t1">Дурак</div>
-      <div class="t2">${lvlName}${g.perevod?' · переводной':' · подкидной'}</div>
-    </div>
-    <span class="sc"><b>${S.stats.w}</b> : <b>${S.stats.l}</b>${S.stats.d?` : ${S.stats.d}=`:''}</span>
-    <button class="bk" data-act="openSettings" style="width:40px;height:40px;border-radius:11px;border:1.5px solid var(--line-2);display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:15px">⚙</button>
-  </div>
+  ${gameTopHTML('Дурак',`${lvlName}${g.perevod?' · переводной':' · подкидной'}`,
+    `<b>${S.stats.durak.w}</b> : <b>${S.stats.durak.l}</b>`)}
 
   <div class="bot-row">
     <div class="stack">${g.b.map(()=>'<div><div class="back sm"></div></div>').join('')}</div>
@@ -1035,7 +1047,7 @@ function gameHTML(){
       <div class="m"><span class="k">ОТБОЙ</span><span class="v">${g.discard.length}</span></div>
       <div class="m"><span class="k">КОЗЫРЬ</span><span class="v" style="color:var(--gold-2)">${g.trump}</span></div>
       <div class="deckview">
-        ${g.deck.length?`<div class="tc">${cardHTML(g.trumpCard,g,{small:true})}</div><div class="back" style="margin-left:-10px"></div>`:''}
+        ${g.deck.length?`<div class="tc">${cardHTML(g.trumpCard,{small:true,trump:true})}</div><div class="back" style="margin-left:-10px"></div>`:''}
       </div>
     </div>
     <div class="pairs">
@@ -1043,8 +1055,8 @@ function gameHTML(){
       ${g.table.map((pr,i)=>{
         const pick=!pr.d&&g.attacker==='b'&&g.phase==='cover'&&!botTurn&&!g.over;
         return `<div class="pair fi">
-          <div class="a">${cardHTML(pr.a,g,{click:pick?{act:'pickTarget',arg:i}:null,glow:pick&&(S.ui.target===null||S.ui.target===i)})}</div>
-          ${pr.d?`<div class="d">${cardHTML(pr.d,g,{})}</div>`:''}
+          <div class="a">${cardHTML(pr.a,{trump:pr.a.s===g.trump,click:pick?{act:'dk:pickTarget',arg:i}:null,glow:pick&&(S.ui.target===null||S.ui.target===i)})}</div>
+          ${pr.d?`<div class="d">${cardHTML(pr.d,{trump:pr.d.s===g.trump})}</div>`:''}
         </div>`;}).join('')}
     </div>
     ${open.length>1&&g.attacker==='b'&&g.phase==='cover'&&!botTurn&&!g.over
@@ -1055,50 +1067,1563 @@ function gameHTML(){
 
   ${S.ui.hint?`<div class="hintbox fi">${esc(S.ui.hint)}</div>`:''}
 
-  <button class="coach" data-act="toggleCoach">
-    ${last?`<div class="c-line">
-      <span class="c-ic ${last.k}">${last.k==='good'?'✓':last.k==='warn'?'✕':'i'}</span>
-      <span class="c-tx">${last.tag?`<b>${esc(last.tag)} · </b>`:''}${esc(last.tx)}</span>
-    </div>`:''}
-    ${S.ui.coachOpen?`<div class="hist">${hist.map(m=>`
-      <div class="c-line"><span class="c-ic ${m.k}">${m.k==='good'?'✓':m.k==='warn'?'✕':'i'}</span>
-      <span class="c-tx"><b>${esc(m.tag)} · </b>${esc(m.tx)}</span></div>`).join('')}</div>`:''}
-    <div class="c-more">${S.ui.coachOpen?'свернуть':'история разбора'}</div>
-  </button>
+  ${coachPanelHTML(g)}
 
   <div class="hand ns">
     ${g.p.length?sortHand(g.p,g.trump).map(c=>{
       const ok=playable(g,c);
-      return cardHTML(c,g,{click:ok?{act:'tapCard',arg:cid(c)}:null,dim:!ok&&!g.over});
+      return cardHTML(c,{trump:c.s===g.trump,click:ok?{act:'dk:tapCard',arg:cid(c)}:null,dim:!ok&&!g.over});
     }).join(''):'<span class="hand-empty">рука пуста</span>'}
   </div>
 
   <div class="actions">
-    ${trAvail.length?`<button class="btn btn-green" data-act="tapTransferBtn">Перевести ${lb(trAvail[0])}</button>`:''}
-    ${pLabel?`<button class="btn ${pClass}" data-act="primary">${pLabel}</button>`:''}
-    ${!g.over&&!botTurn?'<button class="btn btn-ghost sq" data-act="hint">?</button>':''}
-    ${!pLabel&&!trAvail.length&&(botTurn||g.over)?'<button class="btn btn-ghost" disabled style="opacity:.4">'+(g.over?'Партия окончена':'Ход бота…')+'</button>':''}
+    ${trAvail.length?`<button class="btn btn-green" data-act="dk:transferBtn">Перевести ${lb(trAvail[0])}</button>`:''}
+    ${pLabel?`<button class="btn ${pClass}" data-act="dk:primary">${pLabel}</button>`:''}
+    ${!g.over&&!botTurn?'<button class="btn btn-ghost sq" data-act="dk:hint">?</button>':''}
+    ${!pLabel&&!trAvail.length&&(botTurn||g.over)?'<button class="btn btn-ghost" disabled>'+(g.over?'Партия окончена':'Ход бота…')+'</button>':''}
   </div>`;
 }
-
-/* ---- модалки ---- */
-function modalHTML(){
-  const m=S.ui.modal;
-  if(!m)return '';
-  if(m.type==='choice'){
-    const g=S.game;
-    return `<div class="ovl center" data-act="noop"><div class="sheet pop">
+function modalHTML(m){
+  if(m.type==='dk:choice'){
+    return `<div class="ovl center"><div class="sheet pop">
       <div class="sh-t">${lb(m.card)} — что делаем?</div>
       <div class="sh-s">Эта карта может и побить, и перевести стол на бота.</div>
-      <button class="btn btn-green" style="width:100%;margin-bottom:8px" data-act="choiceTransfer">Перевести — пусть отбивается он</button>
-      <button class="btn btn-gold" style="width:100%;margin-bottom:8px" data-act="choiceCover">Побить</button>
+      <button class="btn btn-green" style="width:100%;margin-bottom:8px" data-act="dk:choiceTransfer">Перевести — пусть отбивается он</button>
+      <button class="btn btn-gold" style="width:100%;margin-bottom:8px" data-act="dk:choiceCover">Побить</button>
       <button class="btn btn-ghost" style="width:100%" data-act="closeModal">Отмена</button>
     </div></div>`;
   }
+  if(m.type==='dk:tracker'){
+    return `<div class="ovl" data-act="closeModalBg"><div class="sheet pop">
+      <div class="sh-t">Трекер козырей</div>
+      <div class="sh-s">Всего козырей — 9. Профи всегда знает, где каждый. Трекер показывает только то, что ты и так видел — учись держать это в голове (принципы 4–6).</div>
+      <div class="leg">
+        <span class="li"><span class="sw" style="background:linear-gradient(180deg,var(--gold-2),var(--gold))"></span> у тебя</span>
+        <span class="li"><span class="sw" style="border-color:#c05a63;background:rgba(176,30,46,.18)"></span> видел у бота</span>
+        <span class="li"><span class="sw" style="background:#071a11"></span> в отбое</span>
+        <span class="li"><span class="sw" style="border-color:var(--gold)"></span> ★ открытый под колодой</span>
+        <span class="li"><span class="sw" style="border-style:dashed"></span> в тумане (колода или бот)</span>
+        <span class="li"><span class="sw" style="border-color:var(--line-2);background:rgba(255,255,255,.06)"></span> на столе</span>
+      </div>
+      <button class="btn btn-gold" style="width:100%;margin-top:16px" data-act="closeModal">Понятно</button>
+    </div></div>`;
+  }
+  return '';
+}
+function onAction(act,arg){
+  const g=S.game;
+  switch(act){
+    case 'dk:tapCard':{
+      const c=g.p.find(x=>cid(x)===arg);
+      if(c)tapHandCard(c);
+      return true;
+    }
+    case 'dk:pickTarget':S.ui.target=Number(arg);render();return true;
+    case 'dk:primary':primaryAction();return true;
+    case 'dk:hint':askHint();return true;
+    case 'dk:transferBtn':{
+      const trs=transferOpts(g,g.p,g.b);
+      if(trs.length)doTransfer(trs[0]);
+      return true;
+    }
+    case 'dk:trackerInfo':S.ui.modal={type:'dk:tracker'};render();return true;
+    case 'dk:choiceTransfer':{
+      const c=S.ui.modal.card;S.ui.modal=null;doTransfer(c);return true;
+    }
+    case 'dk:choiceCover':{
+      const {card,idx}=S.ui.modal;S.ui.modal=null;doCover(card,idx);return true;
+    }
+  }
+  return false;
+}
+return {start,html,modalHTML,onAction,isBotTurn,botStep,botDelay:560};
+})();
+
+/* ═══════════════════════════ ДВИЖОК: БУРА ═══════════════════════════ */
+ENGINES.bura=(()=>{
+const RANKS=[6,7,8,9,10,11,12,13,14];
+const ORD=[6,7,8,9,11,12,13,10,14]; // сила снизу вверх: 6..9, В, Д, К, 10, Т
+const VAL={14:11,10:10,13:4,12:3,11:2};
+const val=c=>VAL[c.r]||0;
+const ord=c=>ORD.indexOf(c.r);
+const beats=(a,d,t)=>d.s===a.s?ord(d)>ord(a):(d.s===t&&a.s!==t);
+const ptsOf=pile=>pile.reduce((n,c)=>n+val(c),0);
+const sortHand=(h,t)=>[...h].sort((a,b)=>{
+  const at=a.s===t?1:0,bt=b.s===t?1:0;
+  if(at!==bt)return at-bt;
+  if(a.s!==b.s)return SUITS.indexOf(a.s)-SUITS.indexOf(b.s);
+  return ord(a)-ord(b);
+});
+/* можно ли выбранным набором побить каждую карту атаки (1 к 1) */
+function beatPlan(attack,sel,t){
+  const atk=[...attack].sort((a,b)=>ord(b)-ord(a)||(b.s===t?1:0)-(a.s===t?1:0));
+  const pool=[...sel];
+  for(const a of atk){
+    const opt=pool.filter(c=>beats(a,c,t))
+      .sort((x,y)=>(x.s===t?1:0)-(y.s===t?1:0)||ord(x)-ord(y))[0];
+    if(!opt)return false;
+    rmC(pool,opt);
+  }
+  return true;
+}
+function start(){
+  const prev=S.game;
+  if(prev&&prev._cont&&prev.match&&prev.match.p<prev.match.target&&prev.match.b<prev.match.target){
+    newDeal(prev.match,prev.dealer==='p'?'b':'p',prev.dealNo+1);
+  }else{
+    newDeal({p:0,b:0,target:5},'b',1);
+  }
+}
+function newDeal(match,dealer,dealNo){
+  const deck=buildDeck(RANKS);
+  const trumpCard=deck[0];
+  const trump=trumpCard.s;
+  const first=dealer==='p'?'b':'p';
+  const hands={p:[],b:[]};
+  for(let i=0;i<3;i++){hands[first].push(deck.pop());hands[dealer].push(deck.pop());}
+  S.game={
+    deck,trumpCard,trump,match,dealer,dealNo,
+    p:hands.p,b:hands.b,
+    pPile:[],bPile:[],
+    lead:first,phase:'lead',
+    attack:[],
+    over:null,
+    coach:[{k:'info',pid:null,tag:'Сдача '+dealNo,tx:`Козырь ${trump}. Цель — 31 очко во взятках. ${first==='p'?'Твой заход.':'Заходит бот.'} Три козыря на руке — «бура», мгновенная победа.`}],
+    deltas:newDeltas('bura'),
+    quiz:{asked:0,correct:0,done:false},
+    tricks:0,
+    log:[],
+    _cont:false,
+  };
+  resetUI();
+  checkBura();
+}
+function isBotTurn(){
+  const g=S.game;
+  if(!g||g.over)return false;
+  return (g.phase==='lead'&&g.lead==='b')||(g.phase==='respond'&&g.lead==='p');
+}
+function checkBura(){
+  const g=S.game;
+  if(g.over)return true;
+  const pB=g.p.length===3&&g.p.every(c=>c.s===g.trump);
+  const bB=g.b.length===3&&g.b.every(c=>c.s===g.trump);
+  if(pB){
+    coachSay(g,{k:'good',pid:'b2',tag:'Бура!',tx:`Три козыря на руке: ${sortHand(g.p,g.trump).map(lb).join(', ')} — мгновенная победа в сдаче.`});
+    dealOver('p','бура');return true;
+  }
+  if(bB){
+    coachSay(g,{k:'info',pid:'b2',tag:'Бура у бота',tx:`Бот показывает буру: ${sortHand(g.b,g.trump).map(lb).join(', ')}. Сдача его. Следи за его добором — буру ловят из колоды.`});
+    dealOver('b','бура');return true;
+  }
+  return false;
+}
+function drawTo3(winner){
+  const g=S.game;
+  const order=winner==='p'?['p','b']:['b','p'];
+  for(const w of order)while(g[w].length<3&&g.deck.length)g[w].push(g.deck.pop());
+}
+function resolveTrick(sel,covered){
+  const g=S.game;
+  const att=g.lead, def=att==='p'?'b':'p';
+  const all=[...g.attack,...sel];
+  const winner=covered?def:att;
+  g[winner==='p'?'pPile':'bPile'].push(...all);
+  g.tricks++;
+  g.log.unshift(`${winner==='p'?'Ты взял':'Бот взял'} ${all.length} карт (${ptsOf(all)} очк.)`);
+  g.attack=[];
+  drawTo3(winner);
+  g.lead=winner;g.phase='lead';
+  S.ui.sel=[];
+  // 31?
+  const wPts=ptsOf(g[winner==='p'?'pPile':'bPile']);
+  if(wPts>=31){
+    if(winner==='p')coachSay(g,{k:'good',pid:'b1',tag:'31!',tx:`У тебя ${wPts} очков — объявляешь победу. В живой игре это надо заметить самому: считай каждую взятку.`});
+    else coachSay(g,{k:'warn',pid:'b5',tag:'31 у бота',tx:`Бот объявил ${wPts}. Если бы ты считал его кучу — видел бы приближение и играл на перехват.`});
+    dealOver(winner,wPts+' очков');return;
+  }
+  if(checkBura())return;
+  // концовка без 31
+  if(!g.deck.length&&!g.p.length&&!g.b.length){
+    const pp=ptsOf(g.pPile),bp=ptsOf(g.bPile);
+    if(pp===bp){dealOver(null,'поровну');return;}
+    dealOver(pp>bp?'p':'b',`${pp}:${bp} по очкам`);return;
+  }
+  maybeQuiz();
+}
+function dealOver(winner,how){
+  const g=S.game;
+  g.over=true;
+  let inc=1;
+  if(winner){
+    const loserPts=ptsOf(g[winner==='p'?'bPile':'pPile']);
+    if(how==='бура'||loserPts===0)inc=2;
+    g.match[winner]+=inc;
+  }
+  const mOver=g.match.p>=g.match.target||g.match.b>=g.match.target;
+  if(mOver){
+    S.stats.bura.games++;
+    S.stats.bura[g.match.p>g.match.b?'w':'l']++;
+  }else{
+    g._cont=true;
+  }
+  const title=winner===null?'Поровну':winner==='p'?(mOver?'Матч твой!':'Сдача твоя'):(mOver?'Матч за ботом':'Сдача бота');
+  showEnd({
+    title,
+    color:winner==='p'?'var(--gold-2)':winner==='b'?'var(--warn)':'var(--mut)',
+    sub:`${how}${inc===2&&winner?' · двойное очко':''} · матч ${g.match.p}:${g.match.b} (до ${g.match.target})`,
+    quizLine:g.quiz.asked?`Квизы: ${g.quiz.correct}/${g.quiz.asked}`:null,
+    nextLabel:mOver?'Новый матч':'Следующая сдача',
+  });
+}
+function maybeQuiz(){
+  const g=S.game;
+  if(!S.settings.quizzes||g.quiz.done||g.over)return;
+  if(g.tricks<3)return;
+  g.quiz.done=true;g.quiz.asked++;
+  const which=Math.random()<0.5;
+  const pts=which?ptsOf(g.bPile):ptsOf(g.pPile);
+  const opts=shuffleArr([pts,pts+2,Math.max(0,pts-3),pts+5].filter((v,i,a)=>a.indexOf(v)===i).slice(0,4));
+  S.ui.modal={type:'quiz',answered:null,q:{
+    pid:which?'b5':'b1',
+    q:which?'Сколько очков во взятках у бота?':'Сколько очков во взятках у тебя?',
+    opts:opts.map(String),ans:String(pts),
+    why:which?`У бота ${pts}. Его взятки уходят открытыми — складывай их в уме каждый раз.`:`У тебя ${pts}. До 31 осталось ${Math.max(0,31-pts)}.`,
+  }};
+}
+/* ---- бот ---- */
+function botRespond(){
+  const g=S.game;
+  const n=g.attack.length;
+  const atkPts=ptsOf(g.attack);
+  const oppPts=ptsOf(g.pPile);
+  const myPts=ptsOf(g.bPile);
+  // найти минимальный набор, который кроет
+  function findCover(){
+    const combos=combinations(g.b,n);
+    let best=null,bestCost=1e9;
+    for(const c of combos){
+      if(!beatPlan(g.attack,c,g.trump))continue;
+      const cost=c.reduce((s,x)=>s+(x.s===g.trump?50:0)+ord(x)+val(x),0);
+      if(cost<bestCost){bestCost=cost;best=c;}
+    }
+    return best;
+  }
+  const cover=findCover();
+  const trickPts=atkPts;
+  const wantTake=cover&&(
+    trickPts>=4||
+    myPts+trickPts+ptsOf(cover)>=31||
+    oppPts>=22||
+    (!g.deck.length)
+  );
+  if(cover&&wantTake){
+    for(const c of cover)rmC(g.b,c);
+    resolveTrick(cover,true);
+    return;
+  }
+  // отдать самые дешёвые
+  const dump=[...g.b].sort((a,b)=>
+    (a.s===g.trump?100:0)+val(a)*3+ord(a)-((b.s===g.trump?100:0)+val(b)*3+ord(b))
+  ).slice(0,n);
+  for(const c of dump)rmC(g.b,c);
+  resolveTrick(dump,false);
+}
+function combinations(arr,k){
+  const res=[];
+  const rec=(start,acc)=>{
+    if(acc.length===k){res.push([...acc]);return;}
+    for(let i=start;i<arr.length;i++){acc.push(arr[i]);rec(i+1,acc);acc.pop();}
+  };
+  rec(0,[]);
+  return res;
+}
+function botLead(){
+  const g=S.game;
+  const oppPts=ptsOf(g.pPile),myPts=ptsOf(g.bPile);
+  const bySuit={};
+  g.b.forEach(c=>{(bySuit[c.s]=bySuit[c.s]||[]).push(c);});
+  const maxN=Math.min(3,g.p.length,g.b.length);
+  // группа мусора одной масти — давление
+  let best=null;
+  for(const s of Object.keys(bySuit)){
+    const grp=bySuit[s].filter(c=>s!==g.trump||!g.deck.length);
+    if(grp.length>=2&&grp.length<=maxN){
+      const pts=ptsOf(grp);
+      if(pts===0||(myPts+pts>=25&&!g.deck.length)){
+        if(!best||grp.length>best.length)best=grp.slice(0,maxN);
+      }
+    }
+  }
+  if(best){playLead('b',best);return;}
+  // одиночка: мусор, козыри в конце
+  const pool=[...g.b].sort((a,b)=>
+    (a.s===g.trump?100:0)+val(a)*3+ord(a)-((b.s===g.trump?100:0)+val(b)*3+ord(b))
+  );
+  playLead('b',[pool[0]]);
+}
+function playLead(who,cards){
+  const g=S.game;
+  g.attack=cards;
+  for(const c of cards)rmC(g[who],c);
+  g.phase='respond';
+  g.log.unshift(`${who==='p'?'Ты пошёл':'Бот пошёл'}: ${cards.map(lb).join(' ')}`);
+}
+function botStep(){
+  const g=S.game;
+  if(g.phase==='lead'&&g.lead==='b')botLead();
+  else if(g.phase==='respond'&&g.lead==='p')botRespond();
+  if(!g.over)maybeQuiz();
+  render();
+}
+/* ---- ходы игрока ---- */
+function toggleSel(c){
+  const g=S.game;
+  const i=S.ui.sel.indexOf(cid(c));
+  if(i>=0){S.ui.sel.splice(i,1);render();return;}
+  if(g.phase==='lead'&&g.lead==='p'){
+    // только одна масть, максимум min(3, у бота карт)
+    const cur=S.ui.sel.map(id=>g.p.find(x=>cid(x)===id));
+    if(cur.length&&cur[0].s!==c.s){S.ui.sel=[cid(c)];render();return;}
+    const maxN=Math.min(3,g.b.length);
+    if(cur.length>=maxN)return;
+    S.ui.sel.push(cid(c));
+  }else if(g.phase==='respond'&&g.lead==='b'){
+    if(S.ui.sel.length>=g.attack.length)S.ui.sel=[...S.ui.sel.slice(1)];
+    S.ui.sel.push(cid(c));
+  }
+  render();
+}
+function selCards(){
+  const g=S.game;
+  return S.ui.sel.map(id=>g.p.find(x=>cid(x)===id)).filter(Boolean);
+}
+function coachLead(cards){
+  const g=S.game;
+  const pts=ptsOf(cards);
+  const trumps=g.p.filter(c=>c.s===g.trump);
+  if(cards.some(c=>c.s===g.trump)&&trumps.length>=2&&g.deck.length>6&&pts<10)
+    return{k:'warn',pid:'b2',tag:'Бура',tx:`У тебя ${trumps.length} козыря — не сливай их в атаку: третий может прийти из колоды.`};
+  if(cards.length>=2)
+    return{k:'good',pid:'b4',tag:'Давление',tx:`Ход в ${cards.length} карт${cards.length===3?'ы':'ы'}: боту придётся бить каждую — или отдать всё.`};
+  if(pts>=10&&g.deck.length>18&&ptsOf(g.pPile)<15)
+    return{k:'warn',pid:'b3',tag:'Очки в атаку',tx:`${cards.map(lb).join(' ')} — это ${pts} очков в раздачу. Ранняя атака — для мусора.`};
+  if(pts===0)
+    return{k:'good',pid:'b3',tag:'Мусор вперёд',tx:'Пустышка в атаку — правильно: очки береги для своих взяток.'};
+  return{k:'good',pid:null,tag:'Ход',tx:'Принято.'};
+}
+function coachRespond(sel,covered){
+  const g=S.game;
+  const atkPts=ptsOf(g.attack);
+  const selTr=sel.filter(c=>c.s===g.trump);
+  const oppPts=ptsOf(g.bPile);
+  if(covered){
+    if(atkPts>=10&&selTr.length)
+      return{k:'good',pid:'b6',tag:'Козырь в дело',tx:`Козырь за ${atkPts} очков — правильная трата: козыри и существуют ради очковых взяток.`};
+    if(atkPts===0&&selTr.length&&g.deck.length>6)
+      return{k:'warn',pid:'b6',tag:'Козырь впустую',tx:'Побил пустую взятку козырем. Ноль очков не стоит патрона — отдал бы мусор.'};
+    if(oppPts>=25)
+      return{k:'good',pid:'b5',tag:'Перехват',tx:`У бота уже ${oppPts} — правильно, что не отдал: каждая взятка сейчас может стать последней.`};
+    return{k:'good',pid:null,tag:'Отбой',tx:'Взятка твоя.'};
+  }
+  // отдал
+  const couldCover=combinations(g.p.concat(sel),g.attack.length).some(c=>beatPlan(g.attack,c,g.trump));
+  if(atkPts>=10&&couldCover)
+    return{k:'warn',pid:'b5',tag:'Подарок',tx:`Отдал ${atkPts} очков, хотя мог побить. Считай цену каждой взятки.`};
+  const gavePts=ptsOf(sel);
+  if(gavePts>=10)
+    return{k:'warn',pid:'b1',tag:'Свои очки',tx:`В отдачу ушло ${gavePts} твоих очков (${sel.map(lb).join(' ')}). Отдавай пустышки.`};
+  if(atkPts===0)
+    return{k:'good',pid:'b6',tag:'Экономия',tx:'Пустую взятку отдал мусором — козыри целы. Так и надо.'};
+  return{k:'good',pid:null,tag:'Отдал',tx:'Иногда отдать — дешевле.'};
+}
+function doLead(){
+  const g=S.game;
+  const cards=selCards();
+  if(!cards.length)return;
+  if(new Set(cards.map(c=>c.s)).size>1)return;
+  coachSay(g,coachLead(cards));
+  playLead('p',cards);
+  S.ui.sel=[];
+  render();
+}
+function doRespond(cover){
+  const g=S.game;
+  const sel=selCards();
+  if(sel.length!==g.attack.length)return;
+  if(cover&&!beatPlan(g.attack,sel,g.trump))return;
+  for(const c of sel)rmC(g.p,c);
+  coachSay(g,coachRespond(sel,cover));
+  resolveTrick(sel,cover);
+  render();
+}
+function askHint(){
+  const g=S.game;
+  if(g.over||isBotTurn())return;
+  if(g.phase==='lead'){
+    const trumps=g.p.filter(c=>c.s===g.trump);
+    const junk=g.p.filter(c=>val(c)===0&&c.s!==g.trump).sort((a,b)=>ord(a)-ord(b));
+    const bySuit={};
+    g.p.forEach(c=>{(bySuit[c.s]=bySuit[c.s]||[]).push(c);});
+    const grp=Object.values(bySuit).find(gr=>gr.length>=2&&ptsOf(gr)===0);
+    if(trumps.length>=2&&g.deck.length)S.ui.hint=`Два козыря на руке — играй мусором и жди третьего из колоды: бура закрывает сдачу.`;
+    else if(grp)S.ui.hint=`Сходи ${grp.slice(0,3).map(lb).join(' ')} — несколько карт одной масти давят сильнее.`;
+    else if(junk.length)S.ui.hint=`Ходи ${lb(junk[0])} — пустышка, очков не отдаёт.`;
+    else S.ui.hint='Одни очковые. Ходи самой дешёвой и готовься брать взятки.';
+  }else{
+    const combos=combinations(g.p,g.attack.length).filter(c=>beatPlan(g.attack,c,g.trump));
+    const atkPts=ptsOf(g.attack);
+    if(!combos.length)S.ui.hint=`Побить нечем — отдай самые пустые карты (без очков, без козырей).`;
+    else if(atkPts>=4)S.ui.hint=`Взятка стоит ${atkPts} очков — бей: ${combos[0].map(lb).join(' ')}.`;
+    else S.ui.hint=`Взятка пустая (${atkPts} очк.). Побить можно (${combos[0].map(lb).join(' ')}), но дешевле отдать мусор.`;
+  }
+  render();
+}
+/* ---- вид ---- */
+function html(){
+  const g=S.game;
+  const botTurn=isBotTurn();
+  const myPts=ptsOf(g.pPile);
+  const sel=selCards();
+  const canLead=g.phase==='lead'&&g.lead==='p'&&!botTurn&&!g.over;
+  const canResp=g.phase==='respond'&&g.lead==='b'&&!botTurn&&!g.over;
+  const respOk=canResp&&sel.length===g.attack.length;
+  const coverOk=respOk&&beatPlan(g.attack,sel,g.trump);
+  return `
+  ${gameTopHTML('Бура',`сдача ${g.dealNo} · козырь ${g.trump}`,
+    `<b>${g.match.p}</b> : <b>${g.match.b}</b>`)}
+
+  <div class="bot-row">
+    <div class="stack">${g.b.map(()=>'<div><div class="back sm"></div></div>').join('')}</div>
+    <span class="inf">взял карт: ${g.bPile.length}</span>
+    ${botTurn?'<span class="think fi">думает…</span>':''}
+  </div>
+
+  <div class="table-zone">
+    <div class="tz-meta">
+      <div class="m"><span class="k">КОЛОДА</span><span class="v">${g.deck.length||'—'}</span></div>
+      <div class="m"><span class="k">ТВОИ ОЧКИ</span><span class="v" style="color:var(--gold-2)">${myPts}</span></div>
+      <div class="m"><span class="k">ЦЕЛЬ</span><span class="v">31</span></div>
+      <div class="deckview">
+        ${g.deck.length?`<div class="tc">${cardHTML(g.trumpCard,{small:true,trump:true})}</div><div class="back" style="margin-left:-10px"></div>`:''}
+      </div>
+    </div>
+    <div class="pairs" style="justify-content:center;align-items:center">
+      ${!g.attack.length?`<div class="tz-empty">${g.over?'Сдача окончена':canLead?'Выбери 1–3 карты одной масти и жми «Ходить»':'Бот заходит…'}</div>`:''}
+      ${g.attack.map(c=>`<div class="fi">${cardHTML(c,{trump:c.s===g.trump})}</div>`).join('')}
+    </div>
+    ${canResp?`<div class="tz-note">Выбери ${g.attack.length} карт${g.attack.length>1?'ы':'у'}: побить каждую — или отдать</div>`:''}
+  </div>
+
+  ${S.ui.hint?`<div class="hintbox fi">${esc(S.ui.hint)}</div>`:''}
+
+  ${coachPanelHTML(g)}
+
+  <div class="hand ns">
+    ${g.p.length?sortHand(g.p,g.trump).map(c=>{
+      const isSel=S.ui.sel.includes(cid(c));
+      const ok=(canLead||canResp);
+      return cardHTML(c,{trump:c.s===g.trump,sel:isSel,click:ok?{act:'br:sel',arg:cid(c)}:null,dim:!ok&&!g.over});
+    }).join(''):'<span class="hand-empty">рука пуста</span>'}
+  </div>
+
+  <div class="actions">
+    ${canLead?`<button class="btn btn-gold" data-act="br:lead" ${sel.length?'':'disabled'}>Ходить${sel.length?` (${sel.length})`:''}</button>`:''}
+    ${canResp?`<button class="btn btn-green" data-act="br:cover" ${coverOk?'':'disabled'}>Крыть</button>
+      <button class="btn btn-red" data-act="br:give" ${respOk?'':'disabled'}>Отдать</button>`:''}
+    ${!g.over&&!botTurn?'<button class="btn btn-ghost sq" data-act="br:hint">?</button>':''}
+    ${(botTurn||g.over)?'<button class="btn btn-ghost" disabled>'+(g.over?'Сдача окончена':'Ход бота…')+'</button>':''}
+  </div>`;
+}
+function onAction(act,arg){
+  const g=S.game;
+  switch(act){
+    case 'br:sel':{
+      const c=g.p.find(x=>cid(x)===arg);
+      if(c)toggleSel(c);
+      return true;
+    }
+    case 'br:lead':doLead();return true;
+    case 'br:cover':doRespond(true);return true;
+    case 'br:give':doRespond(false);return true;
+    case 'br:hint':askHint();return true;
+  }
+  return false;
+}
+return {start,html,onAction,isBotTurn,botStep,botDelay:620};
+})();
+
+/* ═══════════════════════════ ДВИЖОК: КОЗЁЛ ═══════════════════════════ */
+ENGINES.kozel=(()=>{
+const RANKS=[7,8,9,10,11,12,13,14]; // 32 карты
+const VAL={14:11,10:10,13:4,12:3,11:2};
+const val=c=>VAL[c.r]||0;
+/* козыри: все трефы + валеты + дамы; лестница снизу вверх */
+const TRUMP_ORDER=['8♣','9♣','13♣','10♣','14♣','11♦','11♥','11♠','11♣','12♦','12♥','12♠','12♣','7♣'];
+const isTrump=c=>c.s==='♣'||c.r===11||c.r===12;
+const tRank=c=>TRUMP_ORDER.indexOf(c.r+c.s);
+const PLAIN_ORD=[7,8,9,13,10,14];
+const pOrd=c=>PLAIN_ORD.indexOf(c.r);
+const SEATS=['Ты','Сопер. слева','Партнёр','Сопер. справа'];
+const teamOf=seat=>seat%2===0?'A':'B'; // A = ты+партнёр
+const trumpLabel=c=>lb(c);
+function cardBeats(cur,c,leadSuit){
+  // cur — текущая старшая {card}, c — новая; leadSuit: 'T' если заход козырем, иначе масть
+  const ct=isTrump(cur),nt=isTrump(c);
+  if(nt&&!ct)return true;
+  if(nt&&ct)return tRank(c)>tRank(cur);
+  if(!nt&&!ct)return c.s===cur.s&&pOrd(c)>pOrd(cur);
+  return false;
+}
+function legalMoves(g,seat){
+  const hand=g.hands[seat];
+  if(!g.trick.length)return [...hand];
+  const leadC=g.trick[0].card;
+  if(isTrump(leadC)){
+    const tr=hand.filter(isTrump);
+    return tr.length?tr:[...hand];
+  }
+  const suit=leadC.s;
+  const plain=hand.filter(c=>c.s===suit&&!isTrump(c));
+  return plain.length?plain:[...hand];
+}
+function trickWinner(trick){
+  let best=trick[0];
+  for(const t of trick.slice(1))if(cardBeats(best.card,t.card,null))best=t;
+  return best.seat;
+}
+function start(){
+  const prev=S.game;
+  if(prev&&prev._cont&&prev.match&&prev.match.penA<12&&prev.match.penB<12){
+    newRound(prev.match,(prev.dealer+1)%4);
+  }else{
+    newRound({penA:0,penB:0,roundNo:0},0);
+  }
+}
+function newRound(match,dealer){
+  match.roundNo++;
+  const deck=buildDeck(RANKS);
+  const hands=[[],[],[],[]];
+  for(let i=0;i<4;i++)for(let s=0;s<4;s++)hands[s].push(deck.pop());
+  const leader=(dealer+1)%4;
+  S.game={
+    deck,hands,dealer,match,
+    pileA:[],pileB:[],
+    trick:[],leader,turn:leader,phase:'play',
+    playedTrumps:[],
+    over:null,
+    coach:[{k:'info',pid:null,tag:'Раунд '+match.roundNo,tx:`Козыри постоянные: все ♣, валеты и дамы. Шамок 7♣ — король. Вам с партнёром (напротив) нужно 61 очко. ${leader===0?'Твой заход.':SEATS[leader]+' заходит.'}`}],
+    deltas:newDeltas('kozel'),
+    quiz:{asked:0,correct:0,done:false},
+    tricks:0,
+    log:[],
+    _cont:false,
+  };
+  resetUI();
+}
+function isBotTurn(){
+  const g=S.game;
+  if(!g||g.over)return false;
+  return g.phase==='collect'||g.turn!==0;
+}
+function currentBest(g){
+  if(!g.trick.length)return null;
+  let best=g.trick[0];
+  for(const t of g.trick.slice(1))if(cardBeats(best.card,t.card,null))best=t;
+  return best;
+}
+function playCard(g,seat,c){
+  rmC(g.hands[seat],c);
+  g.trick.push({seat,card:c});
+  if(isTrump(c))g.playedTrumps.push(c);
+  g.log.unshift(`${SEATS[seat]}: ${lb(c)}`);
+  if(g.trick.length===4){g.phase='collect';}
+  else g.turn=(g.turn+1)%4;
+}
+function resolveTrick(g){
+  const w=trickWinner(g.trick);
+  const cards=g.trick.map(t=>t.card);
+  const pts=cards.reduce((n,c)=>n+val(c),0);
+  (teamOf(w)==='A'?g.pileA:g.pileB).push(...cards);
+  g.tricks++;
+  g.log.unshift(`Взятка (${pts} очк.) — ${SEATS[w]}`);
+  if(w===2&&pts>=10)coachSay(g,{k:'info',pid:'k2',tag:'Партнёр',tx:`Партнёр забрал ${pts} очков — они общие. Командная копилка растёт.`});
+  g.trick=[];
+  // добор: победитель первым, по часовой
+  if(g.deck.length){
+    for(let i=0;i<4;i++){
+      const s=(w+i)%4;
+      if(g.deck.length)g.hands[s].push(g.deck.pop());
+    }
+  }
+  g.leader=w;g.turn=w;g.phase='play';
+  if(g.hands.every(h=>!h.length)&&!g.deck.length){roundOver(g);return;}
+  maybeQuiz(g);
+}
+function roundOver(g){
+  g.over=true;
+  const a=g.pileA.reduce((n,c)=>n+val(c),0);
+  const b=g.pileB.reduce((n,c)=>n+val(c),0);
+  let title,color,sub;
+  if(a===b){
+    title='60:60 — яйца';color='var(--mut)';
+    sub='раунд аннулируется, штрафов нет';
+  }else if(a>b){
+    const pen=b<31?4:2;
+    g.match.penB+=pen;
+    title='Раунд ваш!';color='var(--gold-2)';
+    sub=`${a}:${b} · соперникам +${pen} штрафа${b<31?' (меньше 31 — двойной)':''}`;
+  }else{
+    const pen=a<31?4:2;
+    g.match.penA+=pen;
+    title='Раунд соперников';color='var(--warn)';
+    sub=`${a}:${b} · вам +${pen} штрафа${a<31?' (меньше 31 — двойной)':''}`;
+  }
+  const mOver=g.match.penA>=12||g.match.penB>=12;
+  if(mOver){
+    S.stats.kozel.games++;
+    S.stats.kozel[g.match.penB>=12?'w':'l']++;
+    title=g.match.penB>=12?'Соперники — козлы!':'Вы — козлы';
+    color=g.match.penB>=12?'var(--gold-2)':'var(--warn)';
+  }else{
+    g._cont=true;
+  }
+  showEnd({
+    title,color,
+    sub:`${sub} · штрафы ${g.match.penA}:${g.match.penB} (до 12)`,
+    quizLine:g.quiz.asked?`Квизы: ${g.quiz.correct}/${g.quiz.asked}`:null,
+    nextLabel:mOver?'Новый матч':'Следующий раунд',
+  });
+}
+function maybeQuiz(g){
+  if(!S.settings.quizzes||g.quiz.done||g.over)return;
+  if(g.tricks<4)return;
+  g.quiz.done=true;g.quiz.asked++;
+  if(Math.random()<0.5){
+    const a=g.pileA.reduce((n,c)=>n+val(c),0);
+    const opts=shuffleArr([a,a+3,Math.max(0,a-4),a+7].filter((v,i,x)=>x.indexOf(v)===i).slice(0,4));
+    S.ui.modal={type:'quiz',answered:null,q:{pid:'k4',
+      q:'Сколько очков у вашей команды во взятках?',
+      opts:opts.map(String),ans:String(a),
+      why:`У вас ${a} из 61 нужного. Считай каждую взятку: туз 11, десятка 10, король 4, дама 3, валет 2.`}};
+  }else{
+    const n=g.playedTrumps.length;
+    const opts=shuffleArr([n,n+1,Math.max(0,n-1),n+2].filter((v,i,x)=>x.indexOf(v)===i).slice(0,4));
+    S.ui.modal={type:'quiz',answered:null,q:{pid:'k6',
+      q:'Сколько козырей из 14 уже вышло?',
+      opts:opts.map(String),ans:String(n),
+      why:`Вышло ${n} из 14. Трекер под столом показывает какие — профи помнит без трекера.`}};
+  }
+}
+/* ---- бот ---- */
+function botChoose(g,seat){
+  const legal=legalMoves(g,seat);
+  const best=currentBest(g);
+  const isLast=g.trick.length===3;
+  const partner=(seat+2)%4;
+  const partnerWinning=best&&best.seat===partner;
+  const trickPts=g.trick.reduce((n,t)=>n+val(t.card),0);
+  const winners=legal.filter(c=>!best||cardBeats(best.card,c,null));
+  const junk=[...legal].sort((x,y)=>(isTrump(x)?100+tRank(x):val(x)*5+pOrd(x))-(isTrump(y)?100+tRank(y):val(y)*5+pOrd(y)));
+  if(!g.trick.length){
+    // заход
+    const trumps=g.hands[seat].filter(isTrump);
+    if(trumps.length>=3&&trumps.some(c=>tRank(c)>=9))
+      return trumps.sort((a,b)=>tRank(b)-tRank(a))[0]; // прокачка сверху
+    const plainJunk=legal.filter(c=>!isTrump(c)&&val(c)===0);
+    if(plainJunk.length)return plainJunk.sort((a,b)=>pOrd(a)-pOrd(b))[0];
+    return junk[0];
+  }
+  if(partnerWinning){
+    const bestIsHigh=isTrump(best.card)&&tRank(best.card)>=5;
+    if(isLast||bestIsHigh){
+      // смазка: максимум очков без козыря
+      const smear=legal.filter(c=>!isTrump(c)).sort((a,b)=>val(b)-val(a))[0];
+      if(smear&&val(smear)>0)return smear;
+      return junk[0];
+    }
+  }
+  if(winners.length){
+    const cheap=winners.sort((a,b)=>(isTrump(a)?100+tRank(a):pOrd(a))-(isTrump(b)?100+tRank(b):pOrd(b)))[0];
+    const expensive=isTrump(cheap)&&tRank(cheap)>=9;
+    if(trickPts+((isLast)?0:6)>=8||!expensive||!g.deck.length)
+      return cheap;
+  }
+  // сброс: не дарить очки соперникам
+  const safe=junk.filter(c=>val(c)===0);
+  return (safe[0]||junk[0]);
+}
+function botStep(){
+  const g=S.game;
+  if(g.phase==='collect'){resolveTrick(g);render();return;}
+  const seat=g.turn;
+  const c=botChoose(g,seat);
+  playCard(g,seat,c);
+  render();
+}
+/* ---- игрок ---- */
+function coachPlay(g,c){
+  const best=currentBest(g);
+  const isLast=g.trick.length===3;
+  const partnerWinning=best&&best.seat===2;
+  const trickPts=g.trick.reduce((n,t)=>n+val(t.card),0);
+  const legal=legalMoves(g,0);
+  const winners=legal.filter(x=>!best||cardBeats(best.card,x,null));
+  const myTrumps=g.hands[0].filter(isTrump);
+  if(!g.trick.length){
+    if(isTrump(c)&&myTrumps.length>=3)
+      return{k:'good',pid:'k5',tag:'Прокачка',tx:`Козырный заход при ${myTrumps.length} козырях — выбиваешь козыри соперников, концовка будет ваша.`};
+    if(isTrump(c)&&myTrumps.length<=2&&g.deck.length)
+      return{k:'warn',pid:'k3',tag:'Козыри',tx:'Козырный заход при слабом ряде — соперники перебьют, а козыря больше нет.'};
+    if(val(c)>=10)
+      return{k:'warn',pid:'k3',tag:'Очки в заход',tx:`${lb(c)} в заход — ${val(c)} очков под удар. Заходи мусором, очки — во взятки.`};
+    return{k:'good',pid:null,tag:'Заход',tx:'Ход принят.'};
+  }
+  if(partnerWinning){
+    if(cardBeats(best.card,c,null)&&isTrump(c))
+      return{k:'warn',pid:'k2',tag:'Партнёр',tx:'Партнёр уже берёт взятку — ты перебил своего! Очки общие: смазывай, а не перебивай.'};
+    if(val(c)>=10)
+      return{k:'good',pid:'k2',tag:'Смазка',tx:`${lb(c)} под партнёра — ${val(c)} очков в командную копилку. Так играют пары.`};
+    if(isLast&&val(c)===0&&legal.some(x=>val(x)>=10&&!cardBeats(best.card,x,null)))
+      return{k:'warn',pid:'k2',tag:'Смазка',tx:'Партнёр берёт, а ты сбросил пустышку, держа очки. Смазывай туза или десятку — они бы доехали.'};
+    return{k:'good',pid:null,tag:'Ход',tx:'Нормально.'};
+  }
+  if(cardBeats(best&&best.card,c,null)&&best){
+    const cheaper=winners.filter(x=>isTrump(x)===isTrump(c))
+      .sort((a,b)=>(isTrump(a)?tRank(a):pOrd(a))-(isTrump(b)?tRank(b):pOrd(b)))[0];
+    if(isTrump(c)&&tRank(c)>=9&&trickPts<4&&g.deck.length)
+      return{k:'warn',pid:'k3',tag:'Дорогой козырь',tx:`${lb(c)} за взятку в ${trickPts} очка? Дамы и шамок — для тузов и десяток.`};
+    if(cheaper&&((isTrump(c)&&tRank(c)>tRank(cheaper))||(!isTrump(c)&&pOrd(c)>pOrd(cheaper))))
+      return{k:'warn',pid:'k1',tag:'Иерархия',tx:`Хватило бы ${lb(cheaper)}. Бей минимально достаточным козырем — лестницу надо знать наизусть.`};
+    if(trickPts>=10)
+      return{k:'good',pid:'k3',tag:'По делу',tx:`Взятка на ${trickPts} очков взята минимальной картой. Чистая работа.`};
+    return{k:'good',pid:'k1',tag:'Перехват',tx:'Взятка ваша — и ход твой: заходи мусором или качай козыри.'};
+  }
+  if(val(c)>=10&&!partnerWinning&&best)
+    return{k:'warn',pid:'k4',tag:'Подарок',tx:`${val(c)} очков уезжают к соперникам вместе с ${lb(c)}. Сбрасывай пустое, очки береги.`};
+  if(val(c)===0)
+    return{k:'good',pid:'k4',tag:'Сброс',tx:'Пустышка соперникам — правильно, ни очка даром.'};
+  return{k:'good',pid:null,tag:'Ход',tx:'Принято.'};
+}
+function tapCard(c){
+  const g=S.game;
+  if(g.over||isBotTurn())return;
+  const legal=legalMoves(g,0);
+  if(!inList(legal,c))return;
+  S.ui.hint=null;
+  coachSay(g,coachPlay(g,c));
+  playCard(g,0,c);
+  render();
+}
+function askHint(){
+  const g=S.game;
+  if(g.over||isBotTurn())return;
+  const legal=legalMoves(g,0);
+  const best=currentBest(g);
+  const partnerWinning=best&&best.seat===2;
+  const trickPts=g.trick.reduce((n,t)=>n+val(t.card),0);
+  if(!g.trick.length){
+    const myTrumps=g.hands[0].filter(isTrump);
+    const junk=legal.filter(c=>!isTrump(c)&&val(c)===0).sort((a,b)=>pOrd(a)-pOrd(b));
+    if(myTrumps.length>=3)S.ui.hint=`Козырей ${myTrumps.length} — можно качать: заходи старшим козырем, выбивай их ряд.`;
+    else if(junk.length)S.ui.hint=`Заходи ${lb(junk[0])} — мусор, очков не подставляешь.`;
+    else S.ui.hint='Мусора нет. Заходи самой дешёвой картой.';
+  }else if(partnerWinning){
+    const smear=legal.filter(c=>!isTrump(c)).sort((a,b)=>val(b)-val(a))[0];
+    S.ui.hint=smear&&val(smear)>0
+      ?`Партнёр берёт — смажь ${lb(smear)}: ${val(smear)} очков в вашу копилку.`
+      :'Партнёр берёт — сбрось пустышку, очков для смазки нет.';
+  }else{
+    const winners=legal.filter(c=>cardBeats(best.card,c,null))
+      .sort((a,b)=>(isTrump(a)?100+tRank(a):pOrd(a))-(isTrump(b)?100+tRank(b):pOrd(b)));
+    if(winners.length&&(trickPts>=4||!g.deck.length))S.ui.hint=`Бей ${lb(winners[0])} — во взятке ${trickPts} очков, минимально достаточной.`;
+    else if(winners.length)S.ui.hint=`Взять можно (${lb(winners[0])}), но во взятке ${trickPts} очка — реши, стоит ли козыря.`;
+    else S.ui.hint='Не побить. Сбрось пустышку — не дари очки.';
+  }
+  render();
+}
+/* ---- вид ---- */
+function trackerHTML(g){
+  const played=new Set(g.playedTrumps.map(cid));
+  const mine=new Set(g.hands[0].filter(isTrump).map(cid));
+  const onTable=new Set(g.trick.map(t=>t.card).filter(isTrump).map(cid));
+  return `
+  <div class="tracker">
+    <div class="tr-h">
+      <span class="tr-t">ЛЕСТНИЦА КОЗЫРЕЙ — 14 ШТ, СЛАБЫЕ → ШАМОК</span>
+      <span class="tr-n">вышло: ${g.playedTrumps.length}</span>
+    </div>
+    <div class="pips">${TRUMP_ORDER.map(id=>{
+      const r=parseInt(id),s=id.slice(String(r).length);
+      const st=onTable.has(id)?'table':(played.has(id)&&!onTable.has(id))?'out':mine.has(id)?'mine':'unk';
+      return `<span class="pip sm ${st}">${RL[r]}<small style="font-size:8px">${s}</small></span>`;
+    }).join('')}</div>
+  </div>`;
+}
+function seatHTML(g,seat,pos){
+  const active=!g.over&&g.turn===seat&&g.phase==='play';
+  return `<div class="seat">
+    <span class="sn ${active?'act':''}">${SEATS[seat]}${active?' ●':''}</span>
+    <div class="stack" style="display:flex">${g.hands[seat].map(()=>'<div style="margin-left:-14px"><div class="back xs"></div></div>').join('')}</div>
+  </div>`;
+}
+function html(){
+  const g=S.game;
+  const botTurn=isBotTurn();
+  const a=g.pileA.reduce((n,c)=>n+val(c),0);
+  const trickBySeat=Object.fromEntries(g.trick.map(t=>[t.seat,t.card]));
+  const legal=g.turn===0&&!botTurn&&!g.over?legalMoves(g,0):[];
+  return `
+  ${gameTopHTML('Козёл',`раунд ${g.match.roundNo} · вы с партнёром против пары`,
+    `штрафы <b>${g.match.penA}</b> : <b>${g.match.penB}</b>`)}
+
+  <div style="display:flex;justify-content:center;padding:2px 0 6px">${seatHTML(g,2)}</div>
+
+  <div class="table-zone" style="min-height:230px">
+    <div class="tz-meta">
+      <div class="m"><span class="k">КОЛОДА</span><span class="v">${g.deck.length||'—'}</span></div>
+      <div class="m"><span class="k">ВАШИ ОЧКИ</span><span class="v" style="color:var(--gold-2)">${a}</span></div>
+      <div class="m"><span class="k">ЦЕЛЬ</span><span class="v">61</span></div>
+      <div class="m" style="margin-left:auto"><span class="k">ВЗЯТОК</span><span class="v">${g.tricks}/8</span></div>
+    </div>
+    <div class="trick-grid">
+      <div class="tg-top">${trickBySeat[2]?cardHTML(trickBySeat[2],{small:true,trump:isTrump(trickBySeat[2])}):''}</div>
+      <div class="tg-left">${trickBySeat[1]?cardHTML(trickBySeat[1],{small:true,trump:isTrump(trickBySeat[1])}):seatHTML(g,1)}</div>
+      <div class="tg-right">${trickBySeat[3]?cardHTML(trickBySeat[3],{small:true,trump:isTrump(trickBySeat[3])}):seatHTML(g,3)}</div>
+      <div class="tg-bottom">${trickBySeat[0]?cardHTML(trickBySeat[0],{small:true,trump:isTrump(trickBySeat[0])}):''}</div>
+      <div class="tg-center" style="font-size:11px;color:var(--dim);text-align:center">
+        ${g.over?'раунд окончен':g.phase==='collect'?'взятка…':g.turn===0?'твой ход':''}
+      </div>
+    </div>
+    ${!g.trick.some(t=>t.seat===1)&&g.trick.length?`<div style="position:absolute;left:10px;top:44%">${''}</div>`:''}
+  </div>
+
+  ${trackerHTML(g)}
+
+  ${S.ui.hint?`<div class="hintbox fi">${esc(S.ui.hint)}</div>`:''}
+
+  ${coachPanelHTML(g)}
+
+  <div class="hand ns">
+    ${g.hands[0].length?[...g.hands[0]].sort((x,y)=>{
+      const xt=isTrump(x),yt=isTrump(y);
+      if(xt!==yt)return xt?1:-1;
+      if(xt)return tRank(x)-tRank(y);
+      if(x.s!==y.s)return SUITS.indexOf(x.s)-SUITS.indexOf(y.s);
+      return pOrd(x)-pOrd(y);
+    }).map(c=>{
+      const ok=inList(legal,c);
+      return cardHTML(c,{trump:isTrump(c),click:ok?{act:'kz:tap',arg:cid(c)}:null,dim:!ok&&!g.over});
+    }).join(''):'<span class="hand-empty">рука пуста</span>'}
+  </div>
+
+  <div class="actions">
+    ${!g.over&&!botTurn?'<button class="btn btn-ghost sq" data-act="kz:hint">?</button>':''}
+    ${(botTurn||g.over)?'<button class="btn btn-ghost" disabled>'+(g.over?'Раунд окончен':g.phase==='collect'?'Собираем взятку…':'Ходят соперники…')+'</button>':
+      '<button class="btn btn-gold" disabled style="opacity:.7">Тапни карту для хода</button>'}
+  </div>`;
+}
+function onAction(act,arg){
+  const g=S.game;
+  switch(act){
+    case 'kz:tap':{
+      const c=g.hands[0].find(x=>cid(x)===arg);
+      if(c)tapCard(c);
+      return true;
+    }
+    case 'kz:hint':askHint();return true;
+  }
+  return false;
+}
+return {start,html,onAction,isBotTurn,botStep,botDelay:700};
+})();
+
+/* ═══════════════════════════ ДВИЖОК: ТЫСЯЧА ═══════════════════════════ */
+ENGINES.tysiacha=(()=>{
+const RANKS=[9,10,11,12,13,14]; // 24 карты
+const VAL={14:11,10:10,13:4,12:3,11:2,9:0};
+const val=c=>VAL[c.r];
+const ORD=[9,11,12,13,10,14]; // сила: 9 < В < Д < К < 10 < Т
+const ord=c=>ORD.indexOf(c.r);
+const M={'♠':40,'♣':60,'♦':80,'♥':100};
+const SEATS=['Ты','Бот слева','Бот справа'];
+const round5=x=>Math.round(x/5)*5;
+const sortHand=(h,t)=>[...h].sort((a,b)=>{
+  const at=a.s===t?1:0,bt=b.s===t?1:0;
+  if(at!==bt)return at-bt;
+  if(a.s!==b.s)return SUITS.indexOf(a.s)-SUITS.indexOf(b.s);
+  return ord(a)-ord(b);
+});
+function marriagesIn(hand){
+  return SUITS.filter(s=>hand.some(c=>c.r===13&&c.s===s)&&hand.some(c=>c.r===12&&c.s===s));
+}
+function evalHand(hand){
+  const base=hand.reduce((n,c)=>n+val(c),0);
+  const mar=marriagesIn(hand).reduce((n,s)=>n+M[s],0);
+  const aces=hand.filter(c=>c.r===14).length;
+  let e=round5(base+mar*0.9+aces*7);
+  if(!mar)e=Math.min(e,120);
+  return Math.max(100,e);
+}
+function start(){
+  const prev=S.game;
+  if(prev&&prev._cont&&prev.match&&Math.max(...prev.match.scores)<1000){
+    newDeal(prev.match,(prev.dealer+1)%3);
+  }else{
+    newDeal({scores:[0,0,0],dealNo:0},0);
+  }
+}
+function newDeal(match,dealer){
+  match.dealNo++;
+  const deck=buildDeck(RANKS);
+  const hands=[[],[],[]];
+  for(let i=0;i<7;i++)for(let s=0;s<3;s++)hands[s].push(deck.pop());
+  const prikup=[deck.pop(),deck.pop(),deck.pop()];
+  const first=(dealer+1)%3;
+  S.game={
+    dealer,match,hands,prikup,
+    phase:'bid',
+    bid:{cur:100,holder:first,turn:(first+1)%3,passed:[false,false,false]},
+    trump:null,bidWinner:null,bidVal:null,
+    trick:[],leader:null,turn:null,
+    trickPts:[0,0,0],marPts:[0,0,0],marriages:[[],[],[]],
+    wonTrick:[false,false,false],
+    tricks:0,
+    handEval:evalHand(hands[0]),
+    over:null,
+    coach:[{k:'info',pid:'t1',tag:'Сдача '+match.dealNo,tx:`Торговля от 100. Твоя рука тянет примерно на ${evalHand(hands[0])}${marriagesIn(hands[0]).length?` (марьяж: ${marriagesIn(hands[0]).map(s=>s+M[s]).join(', ')})`:' — марьяжа нет, выше 120 нельзя'}. Заявляй от руки, не от мечты о прикупе.`}],
+    deltas:newDeltas('tysiacha'),
+    quiz:{asked:0,correct:0,done:false},
+    log:[],
+    _cont:false,
+  };
+  resetUI();
+}
+function isBotTurn(){
+  const g=S.game;
+  if(!g||g.over)return false;
+  if(g.phase==='bid')return g.bid.turn!==0;
+  if(g.phase==='prikupShow')return g.bidWinner!==0;
+  if(g.phase==='collect')return true;
+  if(g.phase==='play')return g.turn!==0;
+  return false; // discard — игрок
+}
+/* ---- торговля ---- */
+function bidFinish(g){
+  g.bidWinner=g.bid.holder;
+  g.bidVal=g.bid.cur;
+  g.phase='prikupShow';
+  g.log.unshift(`Торг: ${SEATS[g.bidWinner]} — ${g.bidVal}`);
+  coachSay(g,{k:'info',pid:null,tag:'Прикуп',tx:`Прикуп вскрыт: ${g.prikup.map(lb).join(', ')}. Его забирает ${SEATS[g.bidWinner]} (заявка ${g.bidVal}).`});
+  if(g.bidWinner===0){
+    const diff=g.bidVal-g.handEval;
+    if(diff>45)coachSay(g,{k:'warn',pid:'t3',tag:'Прикуп-лотерея',tx:`Заявка ${g.bidVal} при руке на ${g.handEval} — ты купил лотерейный билет. Недобор снимет всю заявку.`});
+    else if(diff>25)coachSay(g,{k:'warn',pid:'t1',tag:'Перебор',tx:`Заявка ${g.bidVal} выше оценки руки (${g.handEval}). Придётся идеально разыграть.`});
+    else coachSay(g,{k:'good',pid:'t1',tag:'Торговля',tx:`Заявка ${g.bidVal} по руке (${g.handEval}) — здоровая торговля.`});
+  }else if(g.bid.passed[0]&&g.handEval>=g.bidVal+25){
+    coachSay(g,{k:'warn',pid:'t1',tag:'Сдал руку',tx:`Ты спасовал на ${g.bidVal}, а рука тянула на ${g.handEval}. Сильную руку надо забирать.`});
+  }
+}
+function botBidStep(g){
+  const seat=g.bid.turn;
+  const hand=g.hands[seat];
+  const maxBid=evalHand(hand)+((seat*7+g.match.dealNo*3)%2?5:0);
+  const nxt=g.bid.cur+5;
+  const canRaise=nxt<=maxBid&&(marriagesIn(hand).length||nxt<=120);
+  if(canRaise){
+    g.bid.cur=nxt;g.bid.holder=seat;
+    g.log.unshift(`${SEATS[seat]}: ${nxt}`);
+  }else{
+    g.bid.passed[seat]=true;
+    g.log.unshift(`${SEATS[seat]}: пас`);
+  }
+  advanceBid(g);
+}
+function advanceBid(g){
+  if(g.bid.passed.filter(Boolean).length>=2){bidFinish(g);return;}
+  let t=(g.bid.turn+1)%3;
+  while(g.bid.passed[t]||t===g.bid.holder&&g.bid.passed.filter(Boolean).length===2)t=(t+1)%3;
+  // ход не возвращается к держателю, если остальные ещё в игре — держатель ждёт
+  if(t===g.bid.holder){
+    t=(t+1)%3;
+    while(g.bid.passed[t])t=(t+1)%3;
+    if(t===g.bid.holder){bidFinish(g);return;}
+  }
+  g.bid.turn=t;
+}
+function playerBid(action){
+  const g=S.game;
+  if(g.phase!=='bid'||g.bid.turn!==0)return;
+  if(action==='pass'){
+    g.bid.passed[0]=true;
+    g.log.unshift('Ты: пас');
+  }else{
+    const inc=action==='p10'?10:5;
+    const nxt=g.bid.cur+inc;
+    if(!marriagesIn(g.hands[0]).length&&nxt>120){
+      coachSay(g,{k:'warn',pid:'t2',tag:'Правило 120',tx:'Без марьяжа нельзя заявлять больше 120 — не хватит очков без хвалы.'});
+      render();return;
+    }
+    g.bid.cur=nxt;g.bid.holder=0;
+    g.log.unshift(`Ты: ${nxt}`);
+  }
+  advanceBid(g);
+  render();
+}
+/* ---- прикуп и сброс ---- */
+function botTakePrikup(g){
+  const seat=g.bidWinner;
+  g.hands[seat].push(...g.prikup);
+  g.prikup=[];
+  const hand=g.hands[seat];
+  const marSuits=marriagesIn(hand);
+  const cost=c=>{
+    let x=val(c)*4+ord(c);
+    if((c.r===13||c.r===12)&&marSuits.includes(c.s))x+=60;
+    if(c.r===14)x+=40;
+    return x;
+  };
+  const sorted=[...hand].sort((a,b)=>cost(a)-cost(b));
+  const give=[sorted[0],sorted[1]];
+  const others=[0,1,2].filter(s=>s!==seat);
+  rmC(hand,give[0]);g.hands[others[0]].push(give[0]);
+  rmC(hand,give[1]);g.hands[others[1]].push(give[1]);
+  const toMe=others[0]===0?give[0]:others[1]===0?give[1]:null;
+  if(toMe)coachSay(g,{k:'info',pid:null,tag:'Сброс',tx:`${SEATS[seat]} отдал тебе ${lb(toMe)}. Запомни: его сброс говорит о его руке.`});
+  startPlay(g);
+}
+function playerTakePrikup(){
+  const g=S.game;
+  g.hands[0].push(...g.prikup);
+  g.prikup=[];
+  g.phase='discard';
+  S.ui.sel=[];
+  coachSay(g,{k:'info',pid:'t4',tag:'Сброс',tx:'Выбери 2 карты соперникам. Отдавай пустое — девятки и валеты без марьяжа. Никаких тузов и десяток.'});
+  render();
+}
+function playerDiscard(){
+  const g=S.game;
+  const sel=S.ui.sel.map(id=>g.hands[0].find(c=>cid(c)===id)).filter(Boolean);
+  if(sel.length!==2)return;
+  const marSuits=marriagesIn(g.hands[0]);
+  for(const c of sel){
+    if(val(c)>=10)coachSay(g,{k:'warn',pid:'t4',tag:'Подарок',tx:`Отдал ${lb(c)} — ${val(c)} очков сопернику в руку. Отдают пустышки.`});
+    else if((c.r===13||c.r===12)&&marSuits.includes(c.s))coachSay(g,{k:'warn',pid:'t2',tag:'Марьяж',tx:`Ты разбил марьяж ${c.s}, отдав ${lb(c)} — потерял ${M[c.s]} очков хвалы.`});
+    else coachSay(g,{k:'good',pid:'t4',tag:'Сброс',tx:`${lb(c)} — правильный сброс: ни очков, ни марьяжей не подарил.`});
+  }
+  rmC(g.hands[0],sel[0]);g.hands[1].push(sel[0]);
+  rmC(g.hands[0],sel[1]);g.hands[2].push(sel[1]);
+  S.ui.sel=[];
+  startPlay(g);
+  render();
+}
+function startPlay(g){
+  g.phase='play';
+  g.leader=g.bidWinner;g.turn=g.bidWinner;
+}
+/* ---- розыгрыш ---- */
+function legalMoves(g,seat){
+  const hand=g.hands[seat];
+  if(!g.trick.length)return [...hand];
+  const suit=g.trick[0].card.s;
+  const inSuit=hand.filter(c=>c.s===suit);
+  if(inSuit.length)return inSuit;
+  if(g.trump){
+    const tr=hand.filter(c=>c.s===g.trump);
+    if(tr.length)return tr;
+  }
+  return [...hand];
+}
+function trickWinner(g){
+  const suit=g.trick[0].card.s;
+  let best=g.trick[0];
+  for(const t of g.trick.slice(1)){
+    const b=best.card,c=t.card;
+    const bt=g.trump&&b.s===g.trump,ct=g.trump&&c.s===g.trump;
+    if(ct&&!bt)best=t;
+    else if(ct===bt&&c.s===b.s&&ord(c)>ord(b))best=t;
+  }
+  return best.seat;
+}
+function announceMarriage(g,seat,suitM){
+  g.trump=suitM;
+  g.marPts[seat]+=M[suitM];
+  g.marriages[seat].push(suitM);
+  g.log.unshift(`${SEATS[seat]}: марьяж ${suitM} ${M[suitM]}!`);
+  if(seat===0)coachSay(g,{k:'good',pid:'t2',tag:'Хвала',tx:`Марьяж ${suitM} — ${M[suitM]} очков и козырь твой. Сила пары в действии.`});
+  else coachSay(g,{k:'info',pid:'t5',tag:'Хвала бота',tx:`${SEATS[seat]} объявил ${suitM} ${M[suitM]} — козырь сменился. Выбивай его королей и дам раньше, чем он хвалит.`});
+}
+function playCard(g,seat,c){
+  rmC(g.hands[seat],c);
+  g.trick.push({seat,card:c});
+  g.log.unshift(`${SEATS[seat]}: ${lb(c)}`);
+  if(g.trick.length===3)g.phase='collect';
+  else g.turn=(g.turn+1)%3;
+}
+function resolveTrick(g){
+  const w=trickWinner(g);
+  const pts=g.trick.reduce((n,t)=>n+val(t.card),0);
+  g.trickPts[w]+=pts;
+  g.wonTrick[w]=true;
+  g.tricks++;
+  g.log.unshift(`Взятка (${pts}) — ${SEATS[w]}`);
+  if(w!==0&&g.bidWinner!==0&&w===g.bidWinner&&pts>=10)
+    coachSay(g,{k:'info',pid:'t5',tag:'Оборона',tx:`Торговавший унёс ${pts} очков. Каждая его жирная взятка приближает заявку — перехватывай.`});
+  g.trick=[];
+  g.leader=w;g.turn=w;g.phase='play';
+  if(g.hands.every(h=>!h.length)){dealEnd(g);return;}
+  maybeQuiz(g);
+}
+function dealEnd(g){
+  g.over=true;
+  const raw=[0,1,2].map(s=>g.trickPts[s]+g.marPts[s]);
+  const bw=g.bidWinner;
+  const lines=[];
+  for(const s of [0,1,2]){
+    let add;
+    if(s===bw){
+      add=raw[s]>=g.bidVal?g.bidVal:-g.bidVal;
+      if(s===0){
+        if(add>0)coachSay(g,{k:'good',pid:'t6',tag:'Заявка сошлась',tx:`Набрал ${raw[s]} при заявке ${g.bidVal} — +${g.bidVal}. Точный расчёт.`});
+        else coachSay(g,{k:'warn',pid:'t6',tag:'Недобор',tx:`Набрал ${raw[s]} из ${g.bidVal} — минус вся заявка. ${g.bidVal-raw[s]<=15?'Не хватило чуть-чуть: считай очки взяток по ходу.':'Заявка была не по руке.'}`});
+      }
+    }else{
+      add=round5(raw[s]);
+    }
+    g.match.scores[s]+=add;
+    lines.push(`${SEATS[s]}: ${add>0?'+':''}${add} → ${g.match.scores[s]}`);
+  }
+  const maxScore=Math.max(...g.match.scores);
+  const mOver=maxScore>=1000;
+  let title,color;
+  if(mOver){
+    const winner=g.match.scores.indexOf(maxScore);
+    title=winner===0?'1000! Матч твой':'Матч за ботом';
+    color=winner===0?'var(--gold-2)':'var(--warn)';
+    S.stats.tysiacha.games++;
+    S.stats.tysiacha[winner===0?'w':'l']++;
+  }else{
+    title=bw===0?(raw[0]>=g.bidVal?'Заявка сыграна':'Недобор'):'Сдача окончена';
+    color=bw===0?(raw[0]>=g.bidVal?'var(--gold-2)':'var(--warn)'):'var(--mut)';
+    g._cont=true;
+  }
+  showEnd({
+    title,color,
+    sub:lines.join(' · '),
+    quizLine:g.quiz.asked?`Квизы: ${g.quiz.correct}/${g.quiz.asked}`:null,
+    nextLabel:mOver?'Новый матч':'Следующая сдача',
+  });
+}
+function maybeQuiz(g){
+  if(!S.settings.quizzes||g.quiz.done||g.over)return;
+  if(g.tricks<4)return;
+  g.quiz.done=true;g.quiz.asked++;
+  const pts=g.trickPts[0];
+  const opts=shuffleArr([pts,pts+4,Math.max(0,pts-5),pts+9].filter((v,i,a)=>a.indexOf(v)===i).slice(0,4));
+  S.ui.modal={type:'quiz',answered:null,q:{pid:'t6',
+    q:'Сколько очков ты набрал во взятках (без марьяжей)?',
+    opts:opts.map(String),ans:String(pts),
+    why:`У тебя ${pts} во взятках${g.marPts[0]?` (+${g.marPts[0]} за марьяжи)`:''}. ${g.bidWinner===0?`До заявки ${g.bidVal} осталось ${Math.max(0,g.bidVal-pts-g.marPts[0])}.`:'Считай по ходу — так решают, дожимать или страховаться.'}`}};
+}
+/* ---- бот ---- */
+function botPlay(g,seat){
+  const hand=g.hands[seat];
+  const legal=legalMoves(g,seat);
+  if(!g.trick.length){
+    // заход: хвала?
+    if(g.wonTrick[seat]){
+      const ms=marriagesIn(hand);
+      if(ms.length){
+        const bestS=ms.sort((a,b)=>M[b]-M[a])[0];
+        announceMarriage(g,seat,bestS);
+        return hand.find(c=>c.r===12&&c.s===bestS);
+      }
+    }
+    if(seat===g.bidWinner){
+      const aces=legal.filter(c=>c.r===14);
+      if(aces.length)return aces[0];
+      if(g.trump){
+        const tr=legal.filter(c=>c.s===g.trump).sort((a,b)=>ord(b)-ord(a));
+        if(tr.length)return tr[0];
+      }
+    }
+    const marSuits=marriagesIn(hand);
+    const junk=[...legal].sort((a,b)=>{
+      const ma=(a.r===13||a.r===12)&&marSuits.includes(a.s)?100:0;
+      const mb=(b.r===13||b.r===12)&&marSuits.includes(b.s)?100:0;
+      return (val(a)*4+ord(a)+ma)-(val(b)*4+ord(b)+mb);
+    });
+    return junk[0];
+  }
+  // ответ
+  const cur=(()=>{let best=g.trick[0];
+    for(const t of g.trick.slice(1)){
+      const b=best.card,c=t.card;
+      const bt=g.trump&&b.s===g.trump,ct=g.trump&&c.s===g.trump;
+      if(ct&&!bt)best=t;
+      else if(ct===bt&&c.s===b.s&&ord(c)>ord(b))best=t;
+    }return best;})();
+  const trickPts=g.trick.reduce((n,t)=>n+val(t.card),0);
+  const winners=legal.filter(c=>{
+    const b=cur.card;
+    const bt=g.trump&&b.s===g.trump,ct=g.trump&&c.s===g.trump;
+    if(ct&&!bt)return true;
+    if(ct===bt&&c.s===b.s&&ord(c)>ord(b))return true;
+    return false;
+  }).sort((a,b)=>ord(a)-ord(b));
+  const bidderWinning=cur.seat===g.bidWinner&&seat!==g.bidWinner;
+  if(winners.length&&(trickPts>=8||bidderWinning||g.trick.length===2&&trickPts>=4))
+    return winners[0];
+  const marSuits=marriagesIn(hand);
+  const dump=[...legal].sort((a,b)=>{
+    const ma=(a.r===13||a.r===12)&&marSuits.includes(a.s)?100:0;
+    const mb=(b.r===13||b.r===12)&&marSuits.includes(b.s)?100:0;
+    return (val(a)*4+ord(a)+ma)-(val(b)*4+ord(b)+mb);
+  });
+  return dump[0];
+}
+function botStep(){
+  const g=S.game;
+  if(g.phase==='bid'){botBidStep(g);render();return;}
+  if(g.phase==='prikupShow'){botTakePrikup(g);render();return;}
+  if(g.phase==='collect'){resolveTrick(g);render();return;}
+  if(g.phase==='play'){
+    const seat=g.turn;
+    const c=botPlay(g,seat);
+    playCard(g,seat,c);
+    render();
+  }
+}
+/* ---- игрок: розыгрыш ---- */
+function coachPlayCard(g,c){
+  const legal=legalMoves(g,0);
+  if(!g.trick.length){
+    if(val(c)>=10&&g.bidWinner!==0&&g.trump&&g.hands[0].some(x=>x.s!==g.trump&&val(x)===0))
+      return{k:'warn',pid:'t5',tag:'Очки в заход',tx:`${lb(c)} в заход — соперник может забрать ${val(c)} очков козырем. В обороне заходи пустышками.`};
+    return{k:'good',pid:null,tag:'Заход',tx:'Ход принят.'};
+  }
+  const cur=(()=>{let best=g.trick[0];
+    for(const t of g.trick.slice(1)){
+      const b=best.card,cc=t.card;
+      const bt=g.trump&&b.s===g.trump,ct=g.trump&&cc.s===g.trump;
+      if(ct&&!bt)best=t;
+      else if(ct===bt&&cc.s===b.s&&ord(cc)>ord(b))best=t;
+    }return best;})();
+  const trickPts=g.trick.reduce((n,t)=>n+val(t.card),0);
+  const beatsCur=(x)=>{
+    const b=cur.card;
+    const bt=g.trump&&b.s===g.trump,ct=g.trump&&x.s===g.trump;
+    if(ct&&!bt)return true;
+    return ct===bt&&x.s===b.s&&ord(x)>ord(b);
+  };
+  const winners=legal.filter(beatsCur).sort((a,b)=>ord(a)-ord(b));
+  const bidderWinning=cur.seat===g.bidWinner&&g.bidWinner!==0;
+  if(beatsCur(c)){
+    if(bidderWinning&&trickPts>=10)
+      return{k:'good',pid:'t5',tag:'Перехват',tx:`Отнял у торговавшего взятку на ${trickPts} — его заявка трещит.`};
+    if(winners.length&&ord(c)>ord(winners[0])&&winners[0].s===c.s)
+      return{k:'warn',pid:'t6',tag:'Размен',tx:`Хватило бы ${lb(winners[0])} — бери взятки минимально достаточной.`};
+    return{k:'good',pid:null,tag:'Взятка',tx:'Взял — и ход твой.'};
+  }
+  if(val(c)>=10&&winners.length)
+    return{k:'warn',pid:'t6',tag:'Подарок',tx:`Мог побить (${lb(winners[0])}), а отдал ${val(c)} очков (${lb(c)}).`};
+  if(val(c)>=10&&bidderWinning)
+    return{k:'warn',pid:'t5',tag:'Кормишь заявку',tx:`${val(c)} очков уехали торговавшему. В обороне сбрасывай пустое.`};
+  if(val(c)===0)
+    return{k:'good',pid:'t5',tag:'Сброс',tx:'Пустышка — ни очка соперникам.'};
+  return{k:'good',pid:null,tag:'Ход',tx:'Принято.'};
+}
+function tapCard(c){
+  const g=S.game;
+  if(g.over||isBotTurn())return;
+  if(g.phase==='discard'){
+    const i=S.ui.sel.indexOf(cid(c));
+    if(i>=0)S.ui.sel.splice(i,1);
+    else{if(S.ui.sel.length>=2)S.ui.sel.shift();S.ui.sel.push(cid(c));}
+    render();return;
+  }
+  if(g.phase!=='play'||g.turn!==0)return;
+  const legal=legalMoves(g,0);
+  if(!inList(legal,c))return;
+  S.ui.hint=null;
+  // марьяж?
+  if(!g.trick.length&&g.wonTrick[0]&&(c.r===13||c.r===12)){
+    const pairMate=g.hands[0].find(x=>x.s===c.s&&(x.r===(c.r===13?12:13)));
+    if(pairMate&&!g.marriages[0].includes(c.s)){
+      S.ui.modal={type:'ts:marriage',card:cid(c),suit:c.s};
+      render();return;
+    }
+  }
+  coachSay(g,coachPlayCard(g,c));
+  playCard(g,0,c);
+  render();
+}
+function askHint(){
+  const g=S.game;
+  if(g.over||isBotTurn())return;
+  if(g.phase==='bid'){
+    S.ui.hint=`Рука тянет на ${g.handEval}. Текущая заявка ${g.bid.cur}. ${g.handEval>=g.bid.cur+10?'Можно поднимать.':'Дальше поднимать рискованно — пасуй.'}`;
+  }else if(g.phase==='discard'){
+    const marSuits=marriagesIn(g.hands[0]);
+    const junk=[...g.hands[0]].sort((a,b)=>{
+      const ma=(a.r===13||a.r===12)&&marSuits.includes(a.s)?100:0;
+      const mb=(b.r===13||b.r===12)&&marSuits.includes(b.s)?100:0;
+      return (val(a)*4+ord(a)+ma)-(val(b)*4+ord(b)+mb);
+    });
+    S.ui.hint=`Отдай ${lb(junk[0])} и ${lb(junk[1])} — минимум очков, марьяжи целы.`;
+  }else if(g.phase==='play'&&g.turn===0){
+    if(!g.trick.length){
+      const ms=marriagesIn(g.hands[0]).filter(s=>!g.marriages[0].includes(s));
+      if(ms.length&&g.wonTrick[0]){
+        const bs=ms.sort((a,b)=>M[b]-M[a])[0];
+        S.ui.hint=`Объяви марьяж ${bs} (+${M[bs]}): зайди дамой или королём ${bs} — козырь станет твоим.`;
+      }else if(g.bidWinner===0){
+        const aces=g.hands[0].filter(c=>c.r===14);
+        S.ui.hint=aces.length?`Заходи ${lb(aces[0])} — тузы берут взятки, заявку надо добирать.`:'Тузов нет — заходи от силы: старшие карты длинной масти.';
+      }else{
+        S.ui.hint='Ты в обороне: заходи пустышкой, а очки придерживай для перехвата заявки.';
+      }
+    }else{
+      const legal=legalMoves(g,0);
+      const trickPts=g.trick.reduce((n,t)=>n+val(t.card),0);
+      S.ui.hint=`Во взятке ${trickPts} очков. ${trickPts>=8?'Стоит бороться за неё.':'Малоценная — можно сбросить пустышку.'} Разрешено: ${legal.map(lb).join(' ')}.`;
+    }
+  }
+  render();
+}
+/* ---- вид ---- */
+function seatInfo(g,seat){
+  const active=!g.over&&((g.phase==='play'&&g.turn===seat)||(g.phase==='bid'&&g.bid.turn===seat));
+  const bidTxt=g.phase==='bid'?(g.bid.passed[seat]?'пас':g.bid.holder===seat?g.bid.cur:'…'):'';
+  return `<div class="seat">
+    <span class="sn ${active?'act':''}">${SEATS[seat]}${active?' ●':''}</span>
+    <div class="stack" style="display:flex">${g.hands[seat].map(()=>'<div style="margin-left:-14px"><div class="back xs"></div></div>').join('')}</div>
+    <span class="pts">${g.phase==='bid'?bidTxt:`взяток: ${g.wonTrick[seat]?'есть':'нет'}${g.marriages[seat].length?' · хвала '+g.marriages[seat].join(''):''}`}</span>
+  </div>`;
+}
+function html(){
+  const g=S.game;
+  const botTurn=isBotTurn();
+  const trickBySeat=Object.fromEntries(g.trick.map(t=>[t.seat,t.card]));
+  const legal=g.phase==='play'&&g.turn===0&&!botTurn&&!g.over?legalMoves(g,0):[];
+  const inBid=g.phase==='bid';
+  const inDiscard=g.phase==='discard';
+  const inPrikup=g.phase==='prikupShow';
+  const myPts=g.trickPts[0]+g.marPts[0];
+  return `
+  ${gameTopHTML('Тысяча',`сдача ${g.match.dealNo}${g.trump?' · козырь '+g.trump:' · козыря нет'}${g.bidVal?` · заявка ${SEATS[g.bidWinner]} ${g.bidVal}`:''}`,
+    `<b>${g.match.scores[0]}</b>`)}
+
+  <div style="display:flex;justify-content:space-between;padding:2px 8px 6px">
+    ${seatInfo(g,1)}
+    <div class="seat"><span class="sn">Счёт до 1000</span>
+      <span style="font-family:var(--fd);font-size:13px;color:var(--mut)">Л ${g.match.scores[1]} · П ${g.match.scores[2]}</span></div>
+    ${seatInfo(g,2)}
+  </div>
+
+  <div class="table-zone" style="min-height:200px">
+    <div class="tz-meta">
+      <div class="m"><span class="k">МОИ ОЧКИ СДАЧИ</span><span class="v" style="color:var(--gold-2)">${myPts}</span></div>
+      ${g.bidWinner===0?`<div class="m"><span class="k">НУЖНО</span><span class="v">${g.bidVal}</span></div>`:''}
+      <div class="m"><span class="k">ВЗЯТОК</span><span class="v">${g.tricks}/8</span></div>
+      ${g.marPts[0]?`<div class="m"><span class="k">ХВАЛА</span><span class="v">${g.marPts[0]}</span></div>`:''}
+    </div>
+    ${inPrikup?`
+      <div style="text-align:center;margin:auto">
+        <div style="font-size:12px;color:var(--mut);margin-bottom:8px">Прикуп — виден всем</div>
+        <div class="cardrow">${g.prikup.map(c=>cardHTML(c,{})).join('')}</div>
+        ${g.bidWinner===0?'<button class="btn btn-gold" style="margin:8px auto 0" data-act="ts:takePrikup">Забрать в руку</button>'
+          :'<div style="font-size:12px;color:var(--dim)">забирает '+SEATS[g.bidWinner]+'…</div>'}
+      </div>`:`
+    <div class="trick-grid">
+      <div class="tg-left">${trickBySeat[1]?cardHTML(trickBySeat[1],{small:true,trump:g.trump&&trickBySeat[1].s===g.trump}):''}</div>
+      <div class="tg-right">${trickBySeat[2]?cardHTML(trickBySeat[2],{small:true,trump:g.trump&&trickBySeat[2].s===g.trump}):''}</div>
+      <div class="tg-bottom">${trickBySeat[0]?cardHTML(trickBySeat[0],{small:true,trump:g.trump&&trickBySeat[0].s===g.trump}):''}</div>
+      <div class="tg-center" style="font-size:11.5px;color:var(--dim);text-align:center;line-height:1.4">
+        ${g.over?'сдача окончена':inBid?`торговля<br><b style="color:var(--gold-2);font-size:15px">${g.bid.cur}</b><br>${SEATS[g.bid.holder]}`
+          :inDiscard?'выбери 2 карты на сброс':g.phase==='collect'?'взятка…':g.turn===0?'твой ход':''}
+      </div>
+    </div>`}
+  </div>
+
+  ${S.ui.hint?`<div class="hintbox fi">${esc(S.ui.hint)}</div>`:''}
+
+  ${coachPanelHTML(g)}
+
+  <div class="hand ns">
+    ${g.hands[0].length?sortHand(g.hands[0],g.trump).map(c=>{
+      const isSel=S.ui.sel.includes(cid(c));
+      const ok=inDiscard||inList(legal,c);
+      return cardHTML(c,{trump:g.trump&&c.s===g.trump,sel:isSel,click:ok?{act:'ts:tap',arg:cid(c)}:null,dim:!ok&&!g.over&&!inBid&&!inPrikup});
+    }).join(''):'<span class="hand-empty">рука пуста</span>'}
+  </div>
+
+  <div class="actions">
+    ${inBid&&g.bid.turn===0&&!g.over?`
+      <button class="btn btn-red" data-act="ts:pass">Пас</button>
+      <button class="btn btn-gold" data-act="ts:p5">${g.bid.cur+5}</button>
+      <button class="btn btn-gold" data-act="ts:p10">${g.bid.cur+10}</button>`:''}
+    ${inDiscard?`<button class="btn btn-gold" data-act="ts:discard" ${S.ui.sel.length===2?'':'disabled'}>Отдать 2 карты</button>`:''}
+    ${!g.over&&!botTurn&&!inPrikup?'<button class="btn btn-ghost sq" data-act="ts:hint">?</button>':''}
+    ${(botTurn||g.over)?'<button class="btn btn-ghost" disabled>'+(g.over?'Сдача окончена':inBid?'Соперники торгуются…':g.phase==='collect'?'Взятка…':inPrikup?'Прикуп…':'Ходят боты…')+'</button>':''}
+    ${g.phase==='play'&&g.turn===0&&!botTurn&&!g.over?'<button class="btn btn-gold" disabled style="opacity:.7">Тапни карту</button>':''}
+  </div>`;
+}
+function modalHTML(m){
+  if(m.type==='ts:marriage'){
+    const s=m.suit;
+    return `<div class="ovl center"><div class="sheet pop">
+      <div class="sh-t">Марьяж ${s} — объявить?</div>
+      <div class="sh-s">Хвала даст ${M[s]} очков и назначит козырем ${s}. Объявляют, заходя королём или дамой пары.</div>
+      <button class="btn btn-gold" style="width:100%;margin-bottom:8px" data-act="ts:marYes">Объявить ${s} ${M[s]} и сходить</button>
+      <button class="btn btn-ghost" style="width:100%" data-act="ts:marNo">Сходить без объявления</button>
+    </div></div>`;
+  }
+  return '';
+}
+function onAction(act,arg){
+  const g=S.game;
+  switch(act){
+    case 'ts:tap':{
+      const c=g.hands[0].find(x=>cid(x)===arg);
+      if(c)tapCard(c);
+      return true;
+    }
+    case 'ts:pass':playerBid('pass');return true;
+    case 'ts:p5':playerBid('p5');return true;
+    case 'ts:p10':playerBid('p10');return true;
+    case 'ts:takePrikup':playerTakePrikup();return true;
+    case 'ts:discard':playerDiscard();return true;
+    case 'ts:hint':askHint();return true;
+    case 'ts:marYes':{
+      const c=g.hands[0].find(x=>cid(x)===S.ui.modal.card);
+      S.ui.modal=null;
+      if(c){announceMarriage(g,0,c.s);playCard(g,0,c);}
+      render();return true;
+    }
+    case 'ts:marNo':{
+      const c=g.hands[0].find(x=>cid(x)===S.ui.modal.card);
+      S.ui.modal=null;
+      if(c){
+        coachSay(g,{k:'warn',pid:'t2',tag:'Хвала',tx:`Мог объявить марьяж ${c.s} (+${M[c.s]}) — а сходил молча. Очки хвалы не возвращаются.`});
+        playCard(g,0,c);
+      }
+      render();return true;
+    }
+  }
+  return false;
+}
+return {start,html,modalHTML,onAction,isBotTurn,botStep,botDelay:640};
+})();
+
+/* @@MODULES@@ */
+
+/* ═══════════════════════════ РЕНДЕР ═══════════════════════════ */
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+
+function cardHTML(c,{small=false,xs=false,click=null,dim=false,glow=false,trump=false,sel=false}={}){
+  const cls=['card',small?'sm':'',xs?'xs':'',RED.has(c.s)?'red':'blk',
+    trump?'trump':'',dim?'dis':'',glow?'glow':'',sel?'sel':''].filter(Boolean).join(' ');
+  const inner=`<span class="cor">${RL[c.r]}<br>${c.s}</span><span class="rk">${RL[c.r]}</span><span class="st">${c.s}</span>`;
+  if(click)return `<button class="${cls}" data-act="${click.act}" data-arg="${click.arg}">${inner}</button>`;
+  return `<div class="${cls}">${inner}</div>`;
+}
+
+/* ---- хаб ---- */
+function hubHTML(){
+  const a=avgMastery(),t=titleFor(a),next=nextTitleAt(a);
+  const circ=2*Math.PI*26;
+  const totalGames=GAME_IDS.reduce((n,gid)=>n+S.stats[gid].games,0);
+  return `
+  <div class="hub-hero fi">
+    <div class="t h-display">Карточная <span class="g">академия</span></div>
+    <div class="s">Не просто играй — становись профи</div>
+  </div>
+  <div class="panel rankcard fi">
+    <div class="ring">
+      <svg width="64" height="64"><circle cx="32" cy="32" r="26" fill="none" stroke="#0a241a" stroke-width="7"/>
+      <circle cx="32" cy="32" r="26" fill="none" stroke="url(#gr)" stroke-width="7" stroke-linecap="round"
+        stroke-dasharray="${circ}" stroke-dashoffset="${circ*(1-a/100)}"/>
+      <defs><linearGradient id="gr"><stop offset="0" stop-color="#d9ab30"/><stop offset="1" stop-color="#f0cd6b"/></linearGradient></defs></svg>
+      <span class="pct">${Math.round(a)}</span>
+    </div>
+    <div style="flex:1">
+      <div class="h-display" style="font-size:19px">${t}</div>
+      <div style="font-size:12px;color:var(--mut);margin-top:3px">
+        ${a>=100?'Максимум. Ты — профи.':`До звания «${titleFor(next)}» — ${Math.ceil(next-a)} п. мастерства`}</div>
+      <div style="font-size:11.5px;color:var(--dim);margin-top:3px">Всего партий: ${totalGames}</div>
+    </div>
+    <button class="tag on" data-act="openAcademy" style="align-self:flex-start">Академия</button>
+  </div>
+  <div class="eyebrow" style="margin:6px 2px 8px">Игры</div>
+  ${GAME_IDS.map(gid=>{
+    const G=GAMES[gid],st=S.stats[gid],m=Math.round(gameMastery(gid));
+    return `
+  <button class="panel gamecard fi" data-act="openGame" data-arg="${gid}">
+    <div class="ico" style="background:${G.iconBg};color:#f0cd6b">${G.icon}</div>
+    <div style="flex:1">
+      <div class="nm">${G.name}</div>
+      <div class="ds">${G.sub} · мастерство ${m}/100${st.games?` · ${st.w}П ${st.l}Н`:''}</div>
+    </div>
+    <span class="tag on">Играть</span>
+  </button>`;}).join('')}
+  <div style="font-size:11px;color:var(--dim);text-align:center;margin-top:14px;line-height:1.5">
+    Программы обучения собраны из разборов стратегий:<br>durak.ru · beltion-game · playnet.club · zmax.work · lifehacker · gamerules · igrafan · kommersant
+  </div>`;
+}
+
+/* ---- академия ---- */
+function academyHTML(){
+  const gid=S.ui.academyGame,G=GAMES[gid];
+  return `
+  <div class="top">
+    <button class="bk" data-act="goHub">←</button>
+    <div style="flex:1">
+      <div class="tt">Академия</div>
+      <div class="sub">общее звание: ${titleFor(avgMastery())} · ${Math.round(avgMastery())}/100</div>
+    </div>
+  </div>
+  <div class="chips ns">
+    ${GAME_IDS.map(g2=>`<button class="chip ${g2===gid?'on':''}" data-act="academyTab" data-arg="${g2}">${GAMES[g2].name} · ${Math.round(gameMastery(g2))}</button>`).join('')}
+  </div>
+  <div style="font-size:13px;color:var(--mut);line-height:1.5;margin-bottom:4px">
+    ${G.name}: ${G.principles.length} принципов, найденных в разборах сильных игроков. Тренер отслеживает каждый в игре. Тапни принцип — прочитай урок.
+  </div>
+  ${G.modules.map(m=>`
+    <div class="mod-h">
+      <div class="n">Модуль ${m.id} · ${m.name}</div>
+      <div class="d">${m.desc}</div>
+    </div>
+    ${G.principles.filter(p=>p.mod===m.id).map(p=>{
+      const v=Math.round(S.mastery[p.id]);
+      const open=S.ui.openPrin===p.id;
+      return `
+      <button class="panel prin ${open?'open':''}" data-act="togglePrin" data-arg="${p.id}">
+        <div class="row1">
+          <span class="nm">${p.name}</span>
+          <span class="lvl">${v}/100</span>
+        </div>
+        <div class="bar ${v<30?'low':''}"><i style="width:${Math.max(2,v)}%"></i></div>
+        <div class="lesson">${p.lesson}</div>
+        <div class="src">${p.src}</div>
+      </button>`;}).join('')}`).join('')}
+  <button class="btn btn-gold" style="margin-top:14px" data-act="openGame" data-arg="${gid}">Играть в «${G.name}»</button>`;
+}
+
+/* ---- модалки (общие) ---- */
+function modalHTML(){
+  const m=S.ui.modal;
+  if(!m)return '';
+  if(m.type.includes(':')){
+    const eng=ENGINES[S.activeGame];
+    return eng&&eng.modalHTML?eng.modalHTML(m):'';
+  }
   if(m.type==='quiz'){
     const q=m.q;
+    const prin=findPrin(q.pid);
     return `<div class="ovl center"><div class="sheet pop">
-      <div class="eyebrow" style="margin-bottom:6px">Проверка памяти · ${PRINCIPLES.find(p=>p.id===q.pid).name}</div>
+      <div class="eyebrow" style="margin-bottom:6px">Проверка памяти · ${prin?prin.name:''}</div>
       <div class="sh-t" style="font-size:18px">${esc(q.q)}</div>
       <div style="height:10px"></div>
       ${q.opts.map(o=>{
@@ -1115,7 +2640,7 @@ function modalHTML(){
   if(m.type==='settings'){
     const s=S.settings;
     return `<div class="ovl" data-act="closeModalBg"><div class="sheet pop">
-      <div class="sh-t">Настройки</div>
+      <div class="sh-t">Настройки дурака</div>
       <div class="sh-s">Применятся к следующей партии — текущая доигрывается как начата.</div>
       <div class="eyebrow" style="margin-bottom:6px">Уровень бота</div>
       <div class="settrow">
@@ -1127,7 +2652,7 @@ function modalHTML(){
         <button class="opt ${s.perevod?'on':''}" data-act="setPerevod" data-arg="1">Переводной</button>
         <button class="opt ${!s.perevod?'on':''}" data-act="setPerevod" data-arg="0">Подкидной</button>
       </div>
-      <div class="eyebrow" style="margin-bottom:6px">Квизы на счёт карт</div>
+      <div class="eyebrow" style="margin-bottom:6px">Квизы на счёт карт (все игры)</div>
       <div class="settrow">
         <button class="opt ${s.quizzes?'on':''}" data-act="setQuiz" data-arg="1">Включены</button>
         <button class="opt ${!s.quizzes?'on':''}" data-act="setQuiz" data-arg="0">Выключены</button>
@@ -1144,34 +2669,16 @@ function modalHTML(){
       <button class="btn btn-ghost" style="width:100%" data-act="closeModal">Доиграть</button>
     </div></div>`;
   }
-  if(m.type==='tracker'){
-    return `<div class="ovl" data-act="closeModalBg"><div class="sheet pop">
-      <div class="sh-t">Трекер козырей</div>
-      <div class="sh-s">Всего козырей — 9. Профи всегда знает, где каждый. Трекер показывает только то, что ты и так видел — учись держать это в голове (принципы 4–6).</div>
-      <div class="leg">
-        <span class="li"><span class="sw" style="background:linear-gradient(180deg,var(--gold-2),var(--gold))"></span> у тебя</span>
-        <span class="li"><span class="sw" style="border-color:#c05a63;background:rgba(176,30,46,.18)"></span> видел у бота</span>
-        <span class="li"><span class="sw" style="background:#071a11"></span> в отбое</span>
-        <span class="li"><span class="sw" style="border-color:var(--gold)"></span> ★ открытый под колодой</span>
-        <span class="li"><span class="sw" style="border-style:dashed"></span> в тумане (колода или бот)</span>
-        <span class="li"><span class="sw" style="border-color:var(--line-2);background:rgba(255,255,255,.06)"></span> на столе</span>
-      </div>
-      <button class="btn btn-gold" style="width:100%;margin-top:16px" data-act="closeModal">Понятно</button>
-    </div></div>`;
-  }
   if(m.type==='end'){
-    const g=S.game;
-    const t={win:'Ты вышел первым!',lose:'Ты дурак',draw:'Ничья'}[g.over];
-    const rep=m.report.sort((a,b)=>a.delta-b.delta);
+    const rep=m.report;
     const worst=rep.filter(r=>r.delta<0).slice(0,2);
-    const a=avgMastery();
     return `<div class="ovl center"><div class="sheet pop">
-      <div class="res-title" style="color:${g.over==='win'?'var(--gold-2)':g.over==='lose'?'var(--warn)':'var(--mut)'}">${t}</div>
-      <div class="res-sub">${titleFor(a)} · мастерство ${Math.round(a)}/100 · счёт ${S.stats.w}:${S.stats.l}${S.stats.d?' ('+S.stats.d+' ничьих)':''}</div>
-      ${g.quiz.asked?`<div class="res-sub">Квизы: ${g.quiz.correct}/${g.quiz.asked}</div>`:''}
+      <div class="res-title" style="color:${m.color}">${m.title}</div>
+      <div class="res-sub">${titleFor(avgMastery())} · мастерство ${Math.round(avgMastery())}/100${m.sub?' · '+m.sub:''}</div>
+      ${m.quizLine?`<div class="res-sub">${m.quizLine}</div>`:''}
       <div style="height:12px"></div>
       ${rep.length?rep.map(r=>{
-        const p=PRINCIPLES.find(x=>x.id===r.pid);
+        const p=findPrin(r.pid);
         return `<div class="delta">
           <span class="dn">${p.name}</span>
           <span style="font-size:11px;color:var(--dim)">${r.good?'✓'+r.good:''} ${r.warn?'✕'+r.warn:''}</span>
@@ -1179,8 +2686,8 @@ function modalHTML(){
         </div>`;}).join('')
         :'<div style="text-align:center;color:var(--mut);font-size:13px">Ни одного отмеченного решения — сыграй активнее.</div>'}
       ${worst.length?`<div style="font-size:13px;line-height:1.5;color:#cfdccf;margin-top:12px">
-        <b style="color:var(--gold-2)">Что подтянуть:</b> ${worst.map(r=>PRINCIPLES.find(x=>x.id===r.pid).name.toLowerCase()).join(', ')}. Открой урок в академии.</div>`:''}
-      <button class="btn btn-gold" style="width:100%;margin-top:16px" data-act="restartGame">Ещё партию</button>
+        <b style="color:var(--gold-2)">Что подтянуть:</b> ${worst.map(r=>findPrin(r.pid).name.toLowerCase()).join(', ')}. Открой урок в академии.</div>`:''}
+      <button class="btn btn-gold" style="width:100%;margin-top:16px" data-act="restartGame">${m.nextLabel||'Ещё партию'}</button>
       <div style="display:flex;gap:8px;margin-top:8px">
         <button class="btn btn-ghost btn-sm" style="flex:1" data-act="goAcademyFromGame">Академия</button>
         <button class="btn btn-ghost btn-sm" style="flex:1" data-act="exitGame">Меню</button>
@@ -1194,9 +2701,23 @@ function render(){
   let html='';
   if(S.screen==='hub')html=hubHTML();
   else if(S.screen==='academy')html=academyHTML();
-  else if(S.screen==='game')html=gameHTML();
+  else if(S.screen==='game')html=ENGINES[S.activeGame].html();
   app.innerHTML=html+modalHTML();
   scheduleBot();
+}
+
+/* ═══════════════ ЦИКЛ БОТОВ ═══════════════ */
+let botTimer=null;
+function scheduleBot(){
+  clearTimeout(botTimer);
+  if(S.screen!=='game'||!S.game||S.ui.modal)return;
+  const eng=ENGINES[S.activeGame];
+  if(!eng.isBotTurn())return;
+  botTimer=setTimeout(()=>{
+    if(S.screen!=='game'||!S.game||S.ui.modal)return;
+    if(!eng.isBotTurn())return;
+    eng.botStep();
+  },eng.botDelay||560);
 }
 
 /* ═══════════════════════════ СОБЫТИЯ ═══════════════════════════ */
@@ -1204,52 +2725,37 @@ app.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');
   if(!el)return;
   const act=el.dataset.act,arg=el.dataset.arg;
-  const g=S.game;
+  /* игровые действия — движку */
+  if(act.includes(':')){
+    const eng=ENGINES[S.activeGame];
+    if(eng&&eng.onAction(act,arg))return;
+  }
   switch(act){
-    case 'openDurak':
-      S.game=newGame();S.ui={target:null,hint:null,coachOpen:false,modal:null,openPrin:null};
+    case 'openGame':
+      S.activeGame=arg;resetUI();S.ui.openPrin=null;
+      ENGINES[arg].start();
       S.screen='game';break;
     case 'openAcademy':S.screen='academy';break;
+    case 'academyTab':S.ui.academyGame=arg;S.ui.openPrin=null;break;
     case 'goHub':S.screen='hub';break;
     case 'togglePrin':S.ui.openPrin=S.ui.openPrin===arg?null:arg;break;
-    case 'tapCard':{
-      if(!g)break;
-      const c=g.p.find(x=>cid(x)===arg);
-      if(c)tapHandCard(c);
-      return;
-    }
-    case 'pickTarget':S.ui.target=Number(arg);break;
-    case 'primary':primaryAction();return;
-    case 'hint':askHint();return;
-    case 'tapTransferBtn':{
-      const trs=transferOpts(g,g.p,g.b);
-      if(trs.length){doTransfer(trs[0]);return;}
-      break;
-    }
     case 'toggleCoach':S.ui.coachOpen=!S.ui.coachOpen;break;
-    case 'trackerInfo':S.ui.modal={type:'tracker'};break;
     case 'openSettings':S.ui.modal={type:'settings'};break;
     case 'confirmExit':S.ui.modal={type:'exit'};break;
     case 'exitGame':S.game=null;S.ui.modal=null;S.screen='hub';break;
-    case 'goAcademyFromGame':S.game=null;S.ui.modal=null;S.screen='academy';break;
+    case 'goAcademyFromGame':
+      S.ui.academyGame=S.activeGame;S.game=null;S.ui.modal=null;S.screen='academy';break;
     case 'restartGame':
-      S.game=newGame();S.ui={target:null,hint:null,coachOpen:false,modal:null,openPrin:null};
-      S.screen='game';break;
+      resetUI();ENGINES[S.activeGame].start();S.screen='game';break;
     case 'setLevel':S.settings.level=arg;saveProfile();break;
     case 'setPerevod':S.settings.perevod=arg==='1';saveProfile();break;
     case 'setQuiz':S.settings.quizzes=arg==='1';saveProfile();break;
-    case 'choiceTransfer':{
-      const c=S.ui.modal.card;S.ui.modal=null;doTransfer(c);return;
-    }
-    case 'choiceCover':{
-      const {card,idx}=S.ui.modal;S.ui.modal=null;doCover(card,idx);return;
-    }
     case 'quizAnswer':{
       const m=S.ui.modal;
       if(m.answered)break;
       m.answered=arg;
       const ok=arg===m.q.ans;
-      if(ok)g.quiz.correct++;
+      if(S.game&&S.game.quiz&&ok)S.game.quiz.correct++;
       bumpMastery(m.q.pid,ok?8:-4);
       saveProfile();
       break;
@@ -1257,7 +2763,7 @@ app.addEventListener('click',e=>{
     case 'quizSkip':S.ui.modal=null;break;
     case 'closeModal':S.ui.modal=null;break;
     case 'closeModalBg':if(e.target===el)S.ui.modal=null;else return;break;
-    case 'noop':return;
+    default:return;
   }
   render();
 });
