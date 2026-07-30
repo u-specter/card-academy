@@ -95,12 +95,22 @@ function tapCard(c){
   const s=g(),v=s.view;
   if(!v||v.over)return;
   s.err=null;
-  if(v.youAttack){act({t:'lay',card:c});return;}
+  if(v.youAttack){
+    if(v.table.length){
+      if(v.boutLimit-v.table.length<=0){s.err='Так нельзя: лимит подкидывания исчерпан.';render();return;}
+      const rs=new Set();v.table.forEach(p=>{rs.add(p.a.r);if(p.d)rs.add(p.d.r);});
+      if(!rs.has(c.r)){s.err=`Так нельзя: ${lb(c)} не подкинуть — такого ранга нет на столе.`;render();return;}
+    }
+    act({t:'lay',card:c});return;
+  }
+  if(v.taking)return;
   const canTr=v.transferRank!==null&&c.r===v.transferRank;
   const idx=targetFor(v,c);
   if(canTr&&idx>=0){S.ui.modal={type:'do:choice',card:c,idx};render();return;}
   if(canTr){act({t:'transfer',card:c});return;}
   if(idx>=0){act({t:'cover',card:c,idx});return;}
+  s.err=`Так нельзя: ${lb(c)} не бьёт. Бить можно старшей той же масти или козырем.`;
+  render();
 }
 
 /* ---- вид ---- */
@@ -192,8 +202,8 @@ function playHTML(s){
   ${s.note?`<div class="hintbox fi">${esc(s.note)}</div>`:''}
   <div class="hand ns">
     ${v.hand.length?sortHand(v.hand,v.trump).map(c=>{
-      const ok=playable(v,c)&&!v.over;
-      return cardHTML(c,{trump:c.s===v.trump,click:ok?{act:'do:tap',arg:cid(c)}:null,dim:!ok&&!v.over});
+      const myTurn=!v.over&&(v.youAttack||!v.taking);
+      return cardHTML(c,{trump:c.s===v.trump,click:myTurn?{act:'do:tap',arg:cid(c)}:null,dim:!myTurn&&!v.over});
     }).join(''):'<span class="hand-empty">рука пуста</span>'}
   </div>
   <div class="actions">

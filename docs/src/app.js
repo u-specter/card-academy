@@ -56,9 +56,9 @@ const S={
   activeGame:null,
   ...loadProfile(),
   game:null,
-  ui:{target:null,hint:null,coachOpen:false,modal:null,openPrin:null,academyGame:'durak',sel:[]},
+  ui:{target:null,hint:null,flash:null,coachOpen:false,modal:null,openPrin:null,academyGame:'durak',sel:[]},
 };
-function resetUI(){S.ui={...S.ui,target:null,hint:null,coachOpen:false,modal:null,sel:[]};}
+function resetUI(){S.ui={...S.ui,target:null,hint:null,flash:null,coachOpen:false,modal:null,sel:[]};}
 
 /* ═══════════════════ ОБЩИЕ МЕХАНИКИ ОБУЧЕНИЯ ═══════════════════ */
 function newDeltas(gid){return Object.fromEntries(GAMES[gid].principles.map(p=>[p.id,{good:0,warn:0}]));}

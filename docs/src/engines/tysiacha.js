@@ -408,9 +408,18 @@ function tapCard(c){
     render();return;
   }
   if(g.phase!=='play'||g.turn!==0)return;
+  S.ui.hint=null;S.ui.flash=null;
   const legal=legalMoves(g,0);
-  if(!inList(legal,c))return;
-  S.ui.hint=null;
+  if(!inList(legal,c)){
+    const suit=g.trick.length?g.trick[0].card.s:null;
+    if(suit&&g.hands[0].some(x=>x.s===suit))
+      S.ui.flash=`Так нельзя: обязан класть ${suit} — эта масть есть у тебя на руке.`;
+    else if(suit&&g.trump&&g.hands[0].some(x=>x.s===g.trump))
+      S.ui.flash=`Так нельзя: масти ${suit} нет — обязан класть козырь ${g.trump}.`;
+    else
+      S.ui.flash='Так нельзя.';
+    render();return;
+  }
   // марьяж?
   if(!g.trick.length&&g.wonTrick[0]&&(c.r===13||c.r===12)){
     const pairMate=g.hands[0].find(x=>x.s===c.s&&(x.r===(c.r===13?12:13)));
@@ -512,13 +521,15 @@ function html(){
   </div>
 
   ${S.ui.hint?`<div class="hintbox fi">${esc(S.ui.hint)}</div>`:''}
+  ${S.ui.flash?`<div class="hintbox fi" style="border-color:rgba(224,112,92,.5);background:rgba(224,112,92,.12);color:#f0c9c0">${esc(S.ui.flash)}</div>`:''}
 
   ${coachPanelHTML(g)}
 
   <div class="hand ns">
     ${g.hands[0].length?sortHand(g.hands[0],g.trump).map(c=>{
       const isSel=S.ui.sel.includes(cid(c));
-      const ok=inDiscard||inList(legal,c);
+      const myPlay=g.phase==='play'&&g.turn===0&&!botTurn&&!g.over;
+      const ok=inDiscard||myPlay;
       return cardHTML(c,{trump:g.trump&&c.s===g.trump,sel:isSel,click:ok?{act:'ts:tap',arg:cid(c)}:null,dim:!ok&&!g.over&&!inBid&&!inPrikup});
     }).join(''):'<span class="hand-empty">рука пуста</span>'}
   </div>

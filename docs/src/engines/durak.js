@@ -401,6 +401,7 @@ function doCover(c,idx){
 }
 function doTransfer(c){
   const g=S.game;
+  S.ui.flash=null;
   coachSay(g,coachTransfer(g,c));
   rmC(g.p,c);markPlayed(g,'p',c);
   g.table.push({a:c,d:null});
@@ -412,19 +413,32 @@ function doTransfer(c){
 function tapHandCard(c){
   const g=S.game;
   if(g.over||isBotTurn())return;
-  S.ui.hint=null;
-  if(g.attacker==='p'&&g.phase==='lay'){doLay(c);return;}
+  S.ui.hint=null;S.ui.flash=null;
+  if(g.attacker==='p'&&g.phase==='lay'){
+    if(!canLay(g,c)){
+      S.ui.flash=g.table.length&&slots(g)<=0
+        ?'Так нельзя: лимит подкидывания исчерпан.'
+        :`Так нельзя: ${lb(c)} не подкинуть — на столе нет карт ранга ${RL[c.r]}.`;
+      render();return;
+    }
+    doLay(c);return;
+  }
   if(g.attacker==='b'&&g.phase==='cover'){
     const canTr=transferOpts(g,g.p,g.b).some(x=>sameC(x,c));
     const idx=targetFor(g,c);
     if(canTr&&idx>=0){S.ui.modal={type:'dk:choice',card:c,idx};render();return;}
     if(canTr){doTransfer(c);return;}
     if(idx>=0){doCover(c,idx);return;}
+    const t=S.ui.target;
+    S.ui.flash=(t!==null&&g.table[t]&&!g.table[t].d)
+      ?`Так нельзя: ${lb(c)} не бьёт ${lb(g.table[t].a)}. Бить можно старшей картой той же масти или козырем.`
+      :`Так нельзя: ${lb(c)} не бьёт ни одну карту на столе. Бить можно старшей той же масти или козырем.`;
+    render();return;
   }
 }
 function primaryAction(){
   const g=S.game;
-  S.ui.hint=null;
+  S.ui.hint=null;S.ui.flash=null;
   if(g.attacker==='p'&&g.phase==='lay'){
     if(g.taking)endBout(g,true);
     else if(openPairs(g.table).length)g.phase='cover';
@@ -561,13 +575,14 @@ function html(){
   ${trackerHTML(g)}
 
   ${S.ui.hint?`<div class="hintbox fi">${esc(S.ui.hint)}</div>`:''}
+  ${S.ui.flash?`<div class="hintbox fi" style="border-color:rgba(224,112,92,.5);background:rgba(224,112,92,.12);color:#f0c9c0">${esc(S.ui.flash)}</div>`:''}
 
   ${coachPanelHTML(g)}
 
   <div class="hand ns">
     ${g.p.length?sortHand(g.p,g.trump).map(c=>{
-      const ok=playable(g,c);
-      return cardHTML(c,{trump:c.s===g.trump,click:ok?{act:'dk:tapCard',arg:cid(c)}:null,dim:!ok&&!g.over});
+      const myTurn=!g.over&&!botTurn&&((g.attacker==='p'&&g.phase==='lay')||(g.attacker==='b'&&g.phase==='cover'));
+      return cardHTML(c,{trump:c.s===g.trump,click:myTurn?{act:'dk:tapCard',arg:cid(c)}:null,dim:!myTurn&&!g.over});
     }).join(''):'<span class="hand-empty">рука пуста</span>'}
   </div>
 

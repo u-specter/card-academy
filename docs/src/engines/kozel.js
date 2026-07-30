@@ -258,9 +258,18 @@ function coachPlay(g,c){
 function tapCard(c){
   const g=S.game;
   if(g.over||isBotTurn())return;
+  S.ui.hint=null;S.ui.flash=null;
   const legal=legalMoves(g,0);
-  if(!inList(legal,c))return;
-  S.ui.hint=null;
+  if(!inList(legal,c)){
+    const leadC=g.trick.length?g.trick[0].card:null;
+    if(leadC&&isTrump(leadC))
+      S.ui.flash=`Так нельзя: заход козырный — обязан отвечать козырем (трефы, валеты или дамы). ${lb(c)} — не козырь.`;
+    else if(leadC)
+      S.ui.flash=`Так нельзя: обязан класть простую ${leadC.s} — она есть у тебя. Помни: валеты и дамы — козыри, а не масть!`;
+    else
+      S.ui.flash='Так нельзя.';
+    render();return;
+  }
   coachSay(g,coachPlay(g,c));
   playCard(g,0,c);
   render();
@@ -351,6 +360,7 @@ function html(){
   ${trackerHTML(g)}
 
   ${S.ui.hint?`<div class="hintbox fi">${esc(S.ui.hint)}</div>`:''}
+  ${S.ui.flash?`<div class="hintbox fi" style="border-color:rgba(224,112,92,.5);background:rgba(224,112,92,.12);color:#f0c9c0">${esc(S.ui.flash)}</div>`:''}
 
   ${coachPanelHTML(g)}
 
@@ -362,8 +372,8 @@ function html(){
       if(x.s!==y.s)return SUITS.indexOf(x.s)-SUITS.indexOf(y.s);
       return pOrd(x)-pOrd(y);
     }).map(c=>{
-      const ok=inList(legal,c);
-      return cardHTML(c,{trump:isTrump(c),click:ok?{act:'kz:tap',arg:cid(c)}:null,dim:!ok&&!g.over});
+      const myTurn=g.turn===0&&!botTurn&&!g.over;
+      return cardHTML(c,{trump:isTrump(c),click:myTurn?{act:'kz:tap',arg:cid(c)}:null,dim:!myTurn&&!g.over});
     }).join(''):'<span class="hand-empty">рука пуста</span>'}
   </div>
 

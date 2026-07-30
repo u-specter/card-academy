@@ -155,6 +155,9 @@ app.addEventListener('click',e=>{
 
 render();
 
+/* отладочный хук для e2e-тестов (безопасен: только чтение состояния) */
+window.__academy={S,ENGINES,render};
+
 /* облако: индикатор синка + подтяжка прогресса при старте */
 cloud.setOnChange(()=>{if(S.screen==='hub')render();});
 if(cloud.enabled&&cloud.user){
