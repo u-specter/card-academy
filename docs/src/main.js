@@ -3,6 +3,7 @@ import {render} from './render.js';
 import {cloud} from './cloud.js';
 import {askAI} from './ai.js';
 import {GAMES,findPrin} from './curriculum.js';
+import {gateInfo,noteDemoPlay} from './billing.js';
 
 function aiGo(modal,payload){
   modal.busy=true;modal.err=null;render();
@@ -32,11 +33,19 @@ app.addEventListener('click',e=>{
     if(eng&&eng.onAction(act,arg))return;
   }
   switch(act){
-    case 'openGame':
+    case 'openGame':{
+      const gate=gateInfo(arg);
+      if(!gate.ok){
+        S.ui.modal={type:'paywall',from:GAMES[arg]?GAMES[arg].name:''};
+        break;
+      }
+      noteDemoPlay(arg);
       disposeActive();
       S.activeGame=arg;resetUI();S.ui.openPrin=null;
       ENGINES[arg].start();
       S.screen='game';break;
+    }
+    case 'paywallOpen':S.ui.modal={type:'paywall',from:null};break;
     case 'openAcademy':S.screen='academy';break;
     case 'academyTab':S.ui.academyGame=arg;S.ui.openPrin=null;break;
     case 'goHub':S.screen='hub';break;

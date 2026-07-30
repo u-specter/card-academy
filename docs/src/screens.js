@@ -3,8 +3,19 @@ import {GAMES,GAME_IDS,findPrin} from './curriculum.js';
 import {esc} from './ui.js';
 import {cloud} from './cloud.js';
 import {aiEnabled} from './ai.js';
+import {isPremium,gateInfo,FREE_GAMES} from './billing.js';
 
 const AI_QUICK=['Что мне сыграть сейчас?','Почему мой последний ход слабый?','Оцени мою руку'];
+
+function premiumRowHTML(){
+  if(isPremium())return '';
+  return `
+  <button class="panel fi" data-act="paywallOpen" style="display:flex;align-items:center;gap:12px;padding:12px 16px;margin-bottom:14px;width:100%;text-align:left;border-color:rgba(217,171,48,.45)">
+    <span style="font-size:20px">⭐</span>
+    <span style="flex:1;font-size:13.5px;color:#efe3bd">Премиум: все игры без лимитов и усиленный ИИ-тренер</span>
+    <span class="tag on">Смотреть</span>
+  </button>`;
+}
 
 function accountRowHTML(){
   if(!cloud.enabled)return '';
@@ -53,6 +64,7 @@ function hubHTML(){
     <button class="tag on" data-act="openAcademy" style="align-self:flex-start">Академия</button>
   </div>
   ${accountRowHTML()}
+  ${premiumRowHTML()}
   <div class="eyebrow" style="margin:6px 2px 8px">Игры</div>
   ${GAME_IDS.map(gid=>{
     const G=GAMES[gid],st=S.stats[gid],m=Math.round(gameMastery(gid));
@@ -63,7 +75,11 @@ function hubHTML(){
       <div class="nm">${G.name}</div>
       <div class="ds">${G.sub} · мастерство ${m}/100${st.games?` · ${st.w}П ${st.l}Н`:''}</div>
     </div>
-    <span class="tag on">Играть</span>
+    ${(()=>{
+      if(FREE_GAMES.has(gid)||isPremium())return '<span class="tag on">Играть</span>';
+      const gate=gateInfo(gid);
+      return gate.ok?'<span class="tag on">демо 1/день</span>':'<span class="tag">⭐ премиум</span>';
+    })()}
   </button>`;}).join('')}
   <div class="eyebrow" style="margin:14px 2px 8px">Онлайн</div>
   <button class="panel gamecard fi" data-act="openGame" data-arg="durakOnline">
@@ -167,6 +183,38 @@ function modalHTML(){
       <button class="btn btn-ghost" style="width:100%;margin-top:8px" data-act="closeModal">Закрыть</button>
     </div></div>`;
   }
+  if(m.type==='paywall'){
+    return `<div class="ovl" data-act="closeModalBg"><div class="sheet pop">
+      <div class="eyebrow" style="margin-bottom:6px">Карточная академия</div>
+      <div class="sh-t">⭐ Премиум</div>
+      <div class="sh-s">${m.from?`«${esc(m.from)}» в бесплатной версии — одна партия в день. `:''}Дурак и игра с другом — бесплатны навсегда.</div>
+      ${[
+        ['♣','Козёл, тысяча и бура','без дневных лимитов'],
+        ['✦','ИИ-тренер ×10','30 запросов в день вместо 3 — и заметно умнее модель'],
+        ['🎓','Все квизы и разборы','полная программа академии до звания «Профи»'],
+        ['🚀','Новые игры и функции','первыми, без ожидания'],
+      ].map(([i,t,d])=>`
+      <div style="display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)">
+        <span style="font-size:18px;width:24px;text-align:center">${i}</span>
+        <span style="flex:1"><b style="font-size:14.5px">${t}</b><br><span style="font-size:12.5px;color:var(--mut)">${d}</span></span>
+      </div>`).join('')}
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <div class="panel" style="flex:1;padding:12px;text-align:center">
+          <div class="h-display" style="font-size:18px;color:var(--gold-2)">199 ₽</div>
+          <div style="font-size:11px;color:var(--mut)">в месяц</div>
+        </div>
+        <div class="panel" style="flex:1;padding:12px;text-align:center;border-color:var(--gold)">
+          <div class="h-display" style="font-size:18px;color:var(--gold-2)">1 490 ₽</div>
+          <div style="font-size:11px;color:var(--mut)">в год · −38%</div>
+        </div>
+      </div>
+      <button class="btn btn-gold" style="width:100%;margin-top:12px" disabled>Оплата появится с релизом в Play Market</button>
+      <div style="font-size:11.5px;color:var(--dim);text-align:center;margin-top:8px;line-height:1.5">
+        Мы готовим оплату через магазин приложений.<br>Пока премиум выдаётся вручную бета-тестерам.
+      </div>
+      <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:10px" data-act="closeModal">Позже</button>
+    </div></div>`;
+  }
   if(m.type==='ai'){
     return `<div class="ovl" data-act="closeModalBg"><div class="sheet pop">
       <div class="sh-t">✦ ИИ-тренер</div>
@@ -209,7 +257,7 @@ function modalHTML(){
   if(m.type==='account'){
     return `<div class="ovl" data-act="closeModalBg"><div class="sheet pop">
       <div class="sh-t">Аккаунт</div>
-      <div class="sh-s">${esc(cloud.user?cloud.user.email:'')}</div>
+      <div class="sh-s">${esc(cloud.user?cloud.user.email:'')} · тариф: ${isPremium()?'⭐ Премиум':'бесплатный'}</div>
       <div style="font-size:13px;color:var(--mut);line-height:1.5;margin-bottom:14px">
         Прогресс синхронизируется автоматически после каждой партии. При входе на новом устройстве академия сольёт лучшее из локального и облачного прогресса.
       </div>

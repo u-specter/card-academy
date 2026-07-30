@@ -122,14 +122,22 @@ export const cloud = {
   },
   signOut() {
     saveSession(null);
+    try { localStorage.removeItem('academyPlan'); } catch {}
     setSync('idle');
   },
 
-  /* при входе: забрать облако, слить с локальным, вернуть результат */
+  get plan() {
+    try { return localStorage.getItem('academyPlan') || 'free'; } catch { return 'free'; }
+  },
+  get accessToken() { return session ? session.access_token : null; },
+
+  /* при входе: забрать облако (данные + тариф), слить с локальным */
   async pullMerge(localProfile) {
-    const rows = await rest('GET', `/profiles?id=eq.${session.user.id}&select=data`);
-    const remote = rows && rows[0] ? rows[0].data : null;
-    return mergeProfiles(localProfile, remote);
+    const rows = await rest('GET', `/profiles?id=eq.${session.user.id}&select=data,plan`);
+    const row = rows && rows[0];
+    try { localStorage.setItem('academyPlan', row && row.plan === 'premium' ? 'premium' : 'free'); } catch {}
+    if (onChange) onChange();
+    return mergeProfiles(localProfile, row ? row.data : null);
   },
 
   /* отложенная отправка (зовётся из saveProfile) */
