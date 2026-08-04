@@ -13,6 +13,7 @@ function cardHTML(c,{small=false,xs=false,click=null,dim=false,glow=false,trump=
 }
 
 function coachPanelHTML(g){
+  if(!S.settings.coachOn)return '';
   const last=g.coach[0];
   const hist=g.coach.slice(1,S.ui.coachOpen?6:1);
   return `
@@ -45,4 +46,6 @@ function gameTopHTML(title,sub,score){
 }
 
 
-export {esc,cardHTML,coachPanelHTML,gameTopHTML};
+const handFan=n=>n>12?'fan3':n>9?'fan2':n>7?'fan1':'';
+
+export {esc,cardHTML,coachPanelHTML,gameTopHTML,handFan};

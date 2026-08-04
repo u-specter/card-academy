@@ -1,6 +1,6 @@
 import {SUITS,RL,RED,cid,lb,sameC,inList,rmC,shuffleArr,buildDeck} from '../cards.js';
 import {S,ENGINES,resetUI,newDeltas,coachSay,showEnd} from '../app.js';
-import {esc,cardHTML,coachPanelHTML,gameTopHTML} from '../ui.js';
+import {esc,cardHTML,coachPanelHTML,gameTopHTML,handFan} from '../ui.js';
 import {render} from '../render.js';
 
 /* ═══════ ДВИЖОК: ДУРАК (2–4 игрока; место 0 — человек) ═══════ */
@@ -655,6 +655,7 @@ function trumpState(g,r){
   return 'unk';
 }
 function trackerHTML(g){
+  if(!S.settings.trackerOn)return '';
   const states=RANKS.map(r=>({r,st:trumpState(g,r)}));
   const fog=states.filter(x=>x.st==='unk').length;
   return `
@@ -740,7 +741,7 @@ function html(){
 
   ${coachPanelHTML(g)}
 
-  <div class="hand ns ${S.ui.justDealt?'deal':''}">
+  <div class="hand ns ${S.ui.justDealt?'deal':''} ${handFan(g.p.length)}">
     ${g.p.length?sortHand(g.p,g.trump).map(c=>{
       return cardHTML(c,{trump:c.s===g.trump,click:myTurn?{act:'dk:tapCard',arg:cid(c)}:null,dim:!myTurn&&!g.over});
     }).join(''):'<span class="hand-empty">рука пуста</span>'}

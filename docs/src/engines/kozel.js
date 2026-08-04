@@ -1,6 +1,6 @@
 import {SUITS,RL,RED,cid,lb,sameC,inList,rmC,shuffleArr,buildDeck} from '../cards.js';
 import {S,ENGINES,resetUI,newDeltas,coachSay,showEnd} from '../app.js';
-import {esc,cardHTML,coachPanelHTML,gameTopHTML} from '../ui.js';
+import {esc,cardHTML,coachPanelHTML,gameTopHTML,handFan} from '../ui.js';
 import {render} from '../render.js';
 
 /* ═══════════════════════════ ДВИЖОК: КОЗЁЛ ═══════════════════════════ */
@@ -306,6 +306,7 @@ function askHint(){
 }
 /* ---- вид ---- */
 function trackerHTML(g){
+  if(!S.settings.trackerOn)return '';
   const played=new Set(g.playedTrumps.map(cid));
   const mine=new Set(g.hands[0].filter(isTrump).map(cid));
   const onTable=new Set(g.trick.map(t=>t.card).filter(isTrump).map(cid));
@@ -367,7 +368,7 @@ function html(){
 
   ${coachPanelHTML(g)}
 
-  <div class="hand ns ${S.ui.justDealt?'deal':''}">
+  <div class="hand ns ${S.ui.justDealt?'deal':''} ${handFan(g.hands[0].length)}">
     ${g.hands[0].length?[...g.hands[0]].sort((x,y)=>{
       const xt=isTrump(x),yt=isTrump(y);
       if(xt!==yt)return xt?1:-1;

@@ -1,6 +1,6 @@
 import {SUITS,RL,RED,cid,lb,sameC,inList,rmC,shuffleArr,buildDeck} from '../cards.js';
 import {S,ENGINES,resetUI,newDeltas,coachSay,showEnd} from '../app.js';
-import {esc,cardHTML,coachPanelHTML,gameTopHTML} from '../ui.js';
+import {esc,cardHTML,coachPanelHTML,gameTopHTML,handFan} from '../ui.js';
 import {render} from '../render.js';
 
 /* ═══════════════════════════ ДВИЖОК: БУРА ═══════════════════════════ */
@@ -396,7 +396,7 @@ function html(){
 
   ${coachPanelHTML(g)}
 
-  <div class="hand ns ${S.ui.justDealt?'deal':''}">
+  <div class="hand ns ${S.ui.justDealt?'deal':''} ${handFan(g.p.length)}">
     ${g.p.length?sortHand(g.p,g.trump).map(c=>{
       const isSel=S.ui.sel.includes(cid(c));
       const ok=(canLead||canResp);

@@ -80,6 +80,14 @@ function hubHTML(){
   </button>`;
 }
 
+function avatarHTML(){
+  let src=null;
+  try{src=localStorage.getItem('academyAvatar');}catch(e){}
+  if(src)return `<img class="avatar" src="${src}" alt="">`;
+  const n=(S.settings.playerName||'И').trim();
+  return `<span class="avatar-ph">${esc(n[0]?n[0].toUpperCase():'И')}</span>`;
+}
+
 /* ---- профиль ---- */
 function profileHTML(){
   const a=avgMastery(),t=titleFor(a),next=nextTitleAt(a);
@@ -94,6 +102,17 @@ function profileHTML(){
     </div>
   </div>
   <div class="panel rankcard fi">
+    <button data-act="avatarPick" style="flex-shrink:0">
+      ${avatarHTML()}
+    </button>
+    <div style="flex:1;min-width:0">
+      <button data-act="nameEdit" style="display:flex;align-items:center;gap:6px;text-align:left">
+        <span class="h-display" style="font-size:19px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(S.settings.playerName||'Игрок')}</span>
+        <span style="font-size:13px;color:var(--dim)">✎</span>
+      </button>
+      <div style="font-size:12px;color:var(--mut);margin-top:3px">${t} · ${a>=100?'максимум':`до «${titleFor(next)}» — ${Math.ceil(next-a)} п.`}</div>
+      <div style="font-size:11.5px;color:var(--dim);margin-top:3px">Всего партий: ${totalGames}</div>
+    </div>
     <div class="ring">
       <svg width="64" height="64"><circle class="bgc" cx="32" cy="32" r="26" fill="none" stroke-width="7"/>
       <circle cx="32" cy="32" r="26" fill="none" stroke="url(#gr)" stroke-width="7" stroke-linecap="round"
@@ -101,13 +120,8 @@ function profileHTML(){
       <defs><linearGradient id="gr"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#FBBF24"/></linearGradient></defs></svg>
       <span class="pct">${Math.round(a)}</span>
     </div>
-    <div style="flex:1">
-      <div class="h-display" style="font-size:19px">${t}</div>
-      <div style="font-size:12px;color:var(--mut);margin-top:3px">
-        ${a>=100?'Максимум. Ты — профи.':`До звания «${titleFor(next)}» — ${Math.ceil(next-a)} п.`}</div>
-      <div style="font-size:11.5px;color:var(--dim);margin-top:3px">Всего партий: ${totalGames}</div>
-    </div>
   </div>
+  <input type="file" id="avatarFile" accept="image/*" style="display:none">
   ${accountRowHTML()}
   ${premiumRowHTML()}
   <div class="eyebrow" style="margin:12px 2px 8px">Тема оформления</div>
@@ -120,11 +134,29 @@ function profileHTML(){
   </div>
   <div class="eyebrow" style="margin:16px 2px 8px">Настройки</div>
   <div class="panel" style="margin-bottom:10px">
+    <button class="setrow" data-act="toggleSetting" data-arg="coachOn">
+      <span class="s-ic">\u{1F393}</span>
+      <span class="s-t">Тренер и рекомендации<br><span class="s-d">разбор твоих ходов прямо в партии</span></span>
+      <span class="tag ${S.settings.coachOn?'on':''}">${S.settings.coachOn?'вкл':'выкл'}</span>
+    </button>
+    <div style="height:1px;background:var(--line)"></div>
+    <button class="setrow" data-act="toggleSetting" data-arg="trackerOn">
+      <span class="s-ic">\u{1F0CF}</span>
+      <span class="s-t">Трекер козырей<br><span class="s-d">панель счёта козырей под столом</span></span>
+      <span class="tag ${S.settings.trackerOn?'on':''}">${S.settings.trackerOn?'вкл':'выкл'}</span>
+    </button>
+    <div style="height:1px;background:var(--line)"></div>
     <button class="setrow" data-act="setQuiz" data-arg="${S.settings.quizzes?'0':'1'}">
       <span class="s-ic">\u{1F9E0}</span>
       <span class="s-t">Квизы на счёт карт<br><span class="s-d">проверки памяти посреди партии</span></span>
       <span class="tag ${S.settings.quizzes?'on':''}">${S.settings.quizzes?'вкл':'выкл'}</span>
     </button>
+    ${(()=>{let has=false;try{has=!!localStorage.getItem('academyAvatar');}catch(e){}
+      return has?`<div style="height:1px;background:var(--line)"></div>
+    <button class="setrow" data-act="avatarDel">
+      <span class="s-ic">\u{1F5D1}</span>
+      <span class="s-t">Удалить фото профиля</span>
+    </button>`:'';})()}
   </div>
   <div class="eyebrow" style="margin:12px 2px 8px">Статистика</div>
   <div class="panel" style="padding:6px 16px;margin-bottom:10px">
@@ -235,6 +267,16 @@ function modalHTML(){
       ${gid==='bura'?'<div style="font-size:12px;color:var(--mut);margin-bottom:10px;line-height:1.5">Бура — дуэль один на один.</div>':''}
       <button class="btn btn-gold" style="width:100%" data-act="setupStart" data-arg="${gid}">${inGame?'Новая партия с этими настройками':'Играть'}</button>
       <button class="btn btn-ghost" style="width:100%;margin-top:8px" data-act="closeModal">${inGame?'Вернуться в игру':'Отмена'}</button>
+    </div></div>`;
+  }
+  if(m.type==='name'){
+    return `<div class="ovl center"><div class="sheet pop">
+      <div class="sh-t">Твоё имя</div>
+      <div class="sh-s">Так тебя будут видеть в игре и в онлайне.</div>
+      <input id="nameInput" maxlength="20" placeholder="Имя" value="${esc(S.settings.playerName||'')}"
+        style="width:100%;background:var(--field);border:1.5px solid var(--line-2);border-radius:12px;color:var(--ink);font-size:16px;padding:13px 14px;margin-bottom:12px">
+      <button class="btn btn-gold" style="width:100%" data-act="nameSave">Сохранить</button>
+      <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px" data-act="closeModal">Отмена</button>
     </div></div>`;
   }
   if(m.type==='exit'){

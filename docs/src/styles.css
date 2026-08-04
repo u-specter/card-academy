@@ -346,6 +346,15 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
 .hintbox{margin-top:8px;padding:11px 13px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--accent-border);font-size:13.5px;line-height:1.45;color:var(--text-soft)}
 .hintbox.err{background:var(--danger-soft);border-color:var(--danger-border);color:var(--danger-text)}
 
+/* рука: веер при большой руке */
+.hand.fan1,.hand.fan2,.hand.fan3{gap:0;overflow-x:visible;justify-content:center}
+.hand.fan1 .card:not(:first-child){margin-left:-20px}
+.hand.fan2 .card:not(:first-child){margin-left:-32px}
+.hand.fan3 .card:not(:first-child){margin-left:-41px}
+.hand.fan1 .card:active,.hand.fan2 .card:active,.hand.fan3 .card:active{z-index:5}
+/* аватар */
+.avatar{width:58px;height:58px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid var(--accent-border);box-shadow:var(--shadow)}
+.avatar-ph{width:58px;height:58px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:800;font-size:23px;background:linear-gradient(180deg,var(--gold-2),var(--gold));color:var(--gold-ink);border:2px solid var(--accent-border)}
 /* рука */
 .hand{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 8px;min-height:108px;align-items:flex-end}
 .hand-empty{align-self:center;margin:auto;color:var(--dim);font-size:13px}

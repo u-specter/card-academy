@@ -168,6 +168,21 @@ app.addEventListener('click',e=>{
       return;
     }
     case 'authLogout':cloud.signOut();S.ui.modal=null;break;
+    case 'toggleSetting':S.settings[arg]=!S.settings[arg];saveProfile();break;
+    case 'nameEdit':S.ui.modal={type:'name'};break;
+    case 'nameSave':{
+      const v=((document.getElementById('nameInput')||{}).value||'').trim();
+      if(v)S.settings.playerName=v.slice(0,20);
+      saveProfile();S.ui.modal=null;break;
+    }
+    case 'avatarPick':{
+      const f=document.getElementById('avatarFile');
+      if(f)f.click();
+      return;
+    }
+    case 'avatarDel':
+      try{localStorage.removeItem('academyAvatar');}catch(err){}
+      break;
     case 'quizSkip':S.ui.modal=null;break;
     case 'closeModal':S.ui.modal=S.ui.modal&&S.ui.modal.backTo?S.ui.modal.backTo:null;break;
     case 'closeModalBg':
@@ -177,6 +192,25 @@ app.addEventListener('click',e=>{
     default:return;
   }
   render();
+});
+
+/* фото профиля: выбор файла → сжатие до 128px → localStorage */
+app.addEventListener('change',e=>{
+  if(e.target&&e.target.id==='avatarFile'&&e.target.files&&e.target.files[0]){
+    const file=e.target.files[0];
+    const img=new Image();
+    img.onload=()=>{
+      const c=document.createElement('canvas');
+      c.width=128;c.height=128;
+      const x=c.getContext('2d');
+      const m=Math.min(img.width,img.height);
+      x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,128,128);
+      try{localStorage.setItem('academyAvatar',c.toDataURL('image/jpeg',0.85));}catch(err){}
+      URL.revokeObjectURL(img.src);
+      render();
+    };
+    img.src=URL.createObjectURL(file);
+  }
 });
 
 render();
