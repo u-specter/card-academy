@@ -4,7 +4,6 @@ import http from 'node:http';
 import { WebSocketServer } from 'ws';
 import { DurakGame } from './durak.js';
 import { handleAI } from './ai.js';
-import { handleImg } from './gen.js';
 
 const PORT = process.env.PORT || 8787;
 
@@ -46,7 +45,6 @@ const server = http.createServer((req, res) => {
   };
   if (req.method === 'OPTIONS') { res.writeHead(204, cors); res.end(); return; }
   if (req.url === '/ai' && req.method === 'POST') { handleAI(req, res, cors); return; }
-  if (req.url === '/img' && req.method === 'POST') { handleImg(req, res, cors); return; }
   res.writeHead(200, { 'Content-Type': 'application/json', ...cors });
   res.end(JSON.stringify({ ok: true, rooms: rooms.size }));
 });
