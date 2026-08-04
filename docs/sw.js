@@ -1,5 +1,5 @@
 /* Карточная академия — service worker: офлайн-режим */
-const CACHE = 'card-academy-v10';
+const CACHE = 'card-academy-v11';
 const ASSETS = [
   './src/config.js',
   './src/net.js',
@@ -22,6 +22,10 @@ const ASSETS = [
   './src/engines/bura.js',
   './src/engines/kozel.js',
   './src/engines/tysiacha.js',
+  './assets/game-durak.jpg',
+  './assets/game-kozel.jpg',
+  './assets/game-tysiacha.jpg',
+  './assets/game-bura.jpg',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',

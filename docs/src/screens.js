@@ -70,7 +70,7 @@ function hubHTML(){
     const G=GAMES[gid],st=S.stats[gid],m=Math.round(gameMastery(gid));
     return `
   <button class="panel gamecard fi" data-act="openGame" data-arg="${gid}">
-    <div class="ico" style="background:${G.iconBg};color:#f0cd6b">${G.icon}</div>
+    <div class="ico" style="background:url('assets/game-${gid}.jpg') center/cover, ${G.iconBg};border:1px solid rgba(217,171,48,.35)"></div>
     <div style="flex:1">
       <div class="nm">${G.name}</div>
       <div class="ds">${G.sub} · мастерство ${m}/100${st.games?` · ${st.w}П ${st.l}Н`:''}</div>
