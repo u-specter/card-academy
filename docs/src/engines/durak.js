@@ -554,7 +554,7 @@ function html(){
     <div class="tz-meta">
       <div class="m"><span class="k">КОЛОДА</span><span class="v">${g.deck.length||'—'}</span></div>
       <div class="m"><span class="k">ОТБОЙ</span><span class="v">${g.discard.length}</span></div>
-      <div class="m"><span class="k">КОЗЫРЬ</span><span class="v" style="color:var(--gold-2)">${g.trump}</span></div>
+      <div class="m"><span class="k">КОЗЫРЬ</span><span class="v" style="color:var(--gold)">${g.trump}</span></div>
       <div class="deckview">
         ${g.deck.length?`<div class="tc">${cardHTML(g.trumpCard,{small:true,trump:true})}</div><div class="back" style="margin-left:-10px"></div>`:''}
       </div>
@@ -575,11 +575,11 @@ function html(){
   ${trackerHTML(g)}
 
   ${S.ui.hint?`<div class="hintbox fi">${esc(S.ui.hint)}</div>`:''}
-  ${S.ui.flash?`<div class="hintbox fi" style="border-color:rgba(224,112,92,.5);background:rgba(224,112,92,.12);color:#f0c9c0">${esc(S.ui.flash)}</div>`:''}
+  ${S.ui.flash?`<div class="hintbox err fi">${esc(S.ui.flash)}</div>`:''}
 
   ${coachPanelHTML(g)}
 
-  <div class="hand ns">
+  <div class="hand ns ${S.ui.justDealt?'deal':''}">
     ${g.p.length?sortHand(g.p,g.trump).map(c=>{
       const myTurn=!g.over&&!botTurn&&((g.attacker==='p'&&g.phase==='lay')||(g.attacker==='b'&&g.phase==='cover'));
       return cardHTML(c,{trump:c.s===g.trump,click:myTurn?{act:'dk:tapCard',arg:cid(c)}:null,dim:!myTurn&&!g.over});

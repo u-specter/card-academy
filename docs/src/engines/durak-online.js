@@ -130,12 +130,12 @@ function lobbyHTML(s){
     </div>
     <div style="display:flex;gap:8px">
       <input id="joinCode" inputmode="latin" autocapitalize="characters" maxlength="4" placeholder="КОД"
-        style="flex:1;min-width:0;background:#0a241a;border:1.5px solid var(--line-2);border-radius:12px;color:var(--ink);font-family:var(--fd);font-size:22px;letter-spacing:.3em;text-align:center;padding:12px"
+        style="flex:1;min-width:0;background:var(--field);border:1.5px solid var(--line-2);border-radius:12px;color:var(--ink);font-family:var(--fd);font-size:22px;letter-spacing:.3em;text-align:center;padding:12px"
         value="${esc(s.code||'')}">
       <button class="btn btn-green" style="flex:1" data-act="do:join">Войти</button>
     </div>
   </div>
-  ${s.err?`<div class="hintbox fi" style="border-color:rgba(224,112,92,.5);background:rgba(224,112,92,.12);color:#f0c9c0">${esc(s.err)}</div>`:''}
+  ${s.err?`<div class="hintbox err fi">${esc(s.err)}</div>`:''}
   <div style="font-size:11.5px;color:var(--dim);line-height:1.5;margin-top:12px;text-align:center">
     Тренер в онлайн-партиях появится в следующем обновлении —<br>пока счёт карт только в твоей голове, как у профи.
   </div>`;
@@ -145,7 +145,7 @@ function waitHTML(s){
   ${gameTopHTML('Дурак с другом','ждём соперника','')}
   <div class="panel fi" style="padding:24px;margin-top:8px;text-align:center">
     <div class="eyebrow" style="margin-bottom:10px">Код комнаты</div>
-    <div class="h-display" style="font-size:52px;letter-spacing:.25em;color:var(--gold-2)">${esc(s.code)}</div>
+    <div class="h-display" style="font-size:52px;letter-spacing:.25em;color:var(--gold)">${esc(s.code)}</div>
     <div style="font-size:13px;color:var(--mut);margin-top:12px;line-height:1.5">
       Отправь код другу.<br>Он: «Дурак с другом» → ввести код → «Войти».
     </div>
@@ -182,7 +182,7 @@ function playHTML(s){
     <div class="tz-meta">
       <div class="m"><span class="k">КОЛОДА</span><span class="v">${v.deckCount||'—'}</span></div>
       <div class="m"><span class="k">ОТБОЙ</span><span class="v">${v.discardCount}</span></div>
-      <div class="m"><span class="k">КОЗЫРЬ</span><span class="v" style="color:var(--gold-2)">${v.trump}</span></div>
+      <div class="m"><span class="k">КОЗЫРЬ</span><span class="v" style="color:var(--gold)">${v.trump}</span></div>
       <div class="deckview">
         ${v.trumpCard?`<div class="tc">${cardHTML(v.trumpCard,{small:true,trump:true})}</div><div class="back" style="margin-left:-10px"></div>`:''}
       </div>
@@ -198,7 +198,7 @@ function playHTML(s){
     </div>
     ${v.table.length?`<div class="tz-note">${esc(st)}</div>`:''}
   </div>
-  ${s.err?`<div class="hintbox fi" style="border-color:rgba(224,112,92,.5);background:rgba(224,112,92,.12);color:#f0c9c0">${esc(s.err)}</div>`:''}
+  ${s.err?`<div class="hintbox err fi">${esc(s.err)}</div>`:''}
   ${s.note?`<div class="hintbox fi">${esc(s.note)}</div>`:''}
   <div class="hand ns">
     ${v.hand.length?sortHand(v.hand,v.trump).map(c=>{

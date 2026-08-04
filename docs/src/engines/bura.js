@@ -366,7 +366,7 @@ function html(){
   <div class="table-zone">
     <div class="tz-meta">
       <div class="m"><span class="k">КОЛОДА</span><span class="v">${g.deck.length||'—'}</span></div>
-      <div class="m"><span class="k">ТВОИ ОЧКИ</span><span class="v" style="color:var(--gold-2)">${myPts}</span></div>
+      <div class="m"><span class="k">ТВОИ ОЧКИ</span><span class="v" style="color:var(--gold)">${myPts}</span></div>
       <div class="m"><span class="k">ЦЕЛЬ</span><span class="v">31</span></div>
       <div class="deckview">
         ${g.deck.length?`<div class="tc">${cardHTML(g.trumpCard,{small:true,trump:true})}</div><div class="back" style="margin-left:-10px"></div>`:''}
@@ -383,7 +383,7 @@ function html(){
 
   ${coachPanelHTML(g)}
 
-  <div class="hand ns">
+  <div class="hand ns ${S.ui.justDealt?'deal':''}">
     ${g.p.length?sortHand(g.p,g.trump).map(c=>{
       const isSel=S.ui.sel.includes(cid(c));
       const ok=(canLead||canResp);

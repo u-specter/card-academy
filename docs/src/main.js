@@ -43,10 +43,16 @@ app.addEventListener('click',e=>{
       disposeActive();
       S.activeGame=arg;resetUI();S.ui.openPrin=null;
       ENGINES[arg].start();
+      S.ui.justDealt=true;
       S.screen='game';break;
     }
     case 'paywallOpen':S.ui.modal={type:'paywall',from:null};break;
     case 'openAcademy':S.screen='academy';break;
+    case 'tab':S.screen=arg;break;
+    case 'setTheme':
+      document.documentElement.dataset.theme=arg;
+      try{localStorage.setItem('academyTheme',arg);}catch(err){}
+      break;
     case 'academyTab':S.ui.academyGame=arg;S.ui.openPrin=null;break;
     case 'goHub':S.screen='hub';break;
     case 'togglePrin':S.ui.openPrin=S.ui.openPrin===arg?null:arg;break;
@@ -59,7 +65,7 @@ app.addEventListener('click',e=>{
       S.ui.academyGame=S.activeGame==='durakOnline'?'durak':S.activeGame;
       S.game=null;S.ui.modal=null;S.screen='academy';break;
     case 'restartGame':
-      resetUI();ENGINES[S.activeGame].start();S.screen='game';break;
+      resetUI();ENGINES[S.activeGame].start();S.ui.justDealt=true;S.screen='game';break;
     case 'setLevel':S.settings.level=arg;saveProfile();break;
     case 'setPerevod':S.settings.perevod=arg==='1';saveProfile();break;
     case 'setQuiz':S.settings.quizzes=arg==='1';saveProfile();break;

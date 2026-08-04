@@ -1,14 +1,26 @@
 import {S,ENGINES} from './app.js';
-import {hubHTML,academyHTML,modalHTML} from './screens.js';
+import {hubHTML,academyHTML,profileHTML,tabbarHTML,modalHTML} from './screens.js';
+import {fireConfetti} from './confetti.js';
 
 const app=document.getElementById('app');
+const TAB_SCREENS=['hub','academy','profile'];
 
 function render(){
   let html='';
   if(S.screen==='hub')html=hubHTML();
   else if(S.screen==='academy')html=academyHTML();
+  else if(S.screen==='profile')html=profileHTML();
   else if(S.screen==='game')html=ENGINES[S.activeGame].html();
-  app.innerHTML=html+modalHTML();
+  const tabs=TAB_SCREENS.includes(S.screen);
+  app.className=tabs?'has-tabbar':'';
+  app.innerHTML=html+(tabs?tabbarHTML():'')+modalHTML();
+  S.ui.justDealt=false;
+  /* салют на победном итоге — один раз на модалку */
+  const m=S.ui.modal;
+  if(m&&m.type==='end'&&!m._confetti&&String(m.color||'').includes('gold')){
+    m._confetti=true;
+    fireConfetti();
+  }
   scheduleBot();
 }
 
@@ -25,6 +37,5 @@ function scheduleBot(){
     eng.botStep();
   },eng.botDelay||560);
 }
-
 
 export {render,scheduleBot};

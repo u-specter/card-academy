@@ -10,9 +10,9 @@ const AI_QUICK=['Что мне сыграть сейчас?','Почему мо�
 function premiumRowHTML(){
   if(isPremium())return '';
   return `
-  <button class="panel fi" data-act="paywallOpen" style="display:flex;align-items:center;gap:12px;padding:12px 16px;margin-bottom:14px;width:100%;text-align:left;border-color:rgba(217,171,48,.45)">
+  <button class="panel fi" data-act="paywallOpen" style="display:flex;align-items:center;gap:12px;padding:12px 16px;margin-bottom:14px;width:100%;text-align:left;border-color:var(--accent-border)">
     <span style="font-size:20px">⭐</span>
-    <span style="flex:1;font-size:13.5px;color:#efe3bd">Премиум: все игры без лимитов и усиленный ИИ-тренер</span>
+    <span style="flex:1;font-size:13.5px;color:var(--text-soft)">Премиум: все игры без лимитов и усиленный ИИ-тренер</span>
     <span class="tag on">Смотреть</span>
   </button>`;
 }
@@ -37,61 +37,106 @@ function accountRowHTML(){
   </button>`;
 }
 
+/* ---- нижние табы ---- */
+function tabbarHTML(){
+  const tabs=[['hub','\u{1F3B4}','Игры'],['academy','\u{1F393}','Академия'],['profile','\u{1F464}','Профиль']];
+  return `<nav class="tabbar"><div class="tabbar-in">
+    ${tabs.map(([id,ic,nm])=>`<button class="tab ${S.screen===id?'on':''}" data-act="tab" data-arg="${id}">
+      <span class="t-ic">${ic}</span>${nm}</button>`).join('')}
+  </div></nav>`;
+}
+
 /* ---- хаб ---- */
 function hubHTML(){
-  const a=avgMastery(),t=titleFor(a),next=nextTitleAt(a);
-  const circ=2*Math.PI*26;
-  const totalGames=GAME_IDS.reduce((n,gid)=>n+S.stats[gid].games,0);
   return `
   <div class="hub-hero fi">
     <div class="t h-display">Карточная <span class="g">академия</span></div>
     <div class="s">Не просто играй — становись профи</div>
   </div>
+  ${premiumRowHTML()}
+  <div class="tiles">
+    ${GAME_IDS.map(gid=>{
+      const G=GAMES[gid],m=Math.round(gameMastery(gid));
+      let tag;
+      if(FREE_GAMES.has(gid)||isPremium())tag='';
+      else{const gate=gateInfo(gid);tag=gate.ok?'демо 1/день':'\u2B50 премиум';}
+      return `
+    <button class="gametile fi" data-act="openGame" data-arg="${gid}" style="background-image:url('assets/game-${gid}.jpg')">
+      <div class="shade"></div>
+      ${tag?`<span class="tl-tag">${tag}</span>`:''}
+      <div class="tl-body">
+        <div class="tl-name">${G.name}</div>
+        <div class="tl-meta">${G.sub} · ${m}/100</div>
+      </div>
+    </button>`;}).join('')}
+  </div>
+  <button class="panel gamecard fi" data-act="openGame" data-arg="durakOnline">
+    <div class="ico" style="background:linear-gradient(160deg,var(--green-1),var(--green-2));color:#fff">\u2694</div>
+    <div style="flex:1">
+      <div class="nm">Дурак с другом</div>
+      <div class="ds">онлайн · комната по коду на двоих</div>
+    </div>
+    <span class="tag on">Играть</span>
+  </button>`;
+}
+
+/* ---- профиль ---- */
+function profileHTML(){
+  const a=avgMastery(),t=titleFor(a),next=nextTitleAt(a);
+  const circ=2*Math.PI*26;
+  const totalGames=GAME_IDS.reduce((n,gid)=>n+S.stats[gid].games,0);
+  const theme=document.documentElement.dataset.theme||'light';
+  return `
+  <div class="top">
+    <div style="flex:1">
+      <div class="tt">Профиль</div>
+      <div class="sub">${t} · мастерство ${Math.round(a)}/100</div>
+    </div>
+  </div>
   <div class="panel rankcard fi">
     <div class="ring">
-      <svg width="64" height="64"><circle cx="32" cy="32" r="26" fill="none" stroke="#0a241a" stroke-width="7"/>
+      <svg width="64" height="64"><circle class="bgc" cx="32" cy="32" r="26" fill="none" stroke-width="7"/>
       <circle cx="32" cy="32" r="26" fill="none" stroke="url(#gr)" stroke-width="7" stroke-linecap="round"
         stroke-dasharray="${circ}" stroke-dashoffset="${circ*(1-a/100)}"/>
-      <defs><linearGradient id="gr"><stop offset="0" stop-color="#d9ab30"/><stop offset="1" stop-color="#f0cd6b"/></linearGradient></defs></svg>
+      <defs><linearGradient id="gr"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#FBBF24"/></linearGradient></defs></svg>
       <span class="pct">${Math.round(a)}</span>
     </div>
     <div style="flex:1">
       <div class="h-display" style="font-size:19px">${t}</div>
       <div style="font-size:12px;color:var(--mut);margin-top:3px">
-        ${a>=100?'Максимум. Ты — профи.':`До звания «${titleFor(next)}» — ${Math.ceil(next-a)} п. мастерства`}</div>
+        ${a>=100?'Максимум. Ты — профи.':`До звания «${titleFor(next)}» — ${Math.ceil(next-a)} п.`}</div>
       <div style="font-size:11.5px;color:var(--dim);margin-top:3px">Всего партий: ${totalGames}</div>
     </div>
-    <button class="tag on" data-act="openAcademy" style="align-self:flex-start">Академия</button>
   </div>
   ${accountRowHTML()}
   ${premiumRowHTML()}
-  <div class="eyebrow" style="margin:6px 2px 8px">Игры</div>
-  ${GAME_IDS.map(gid=>{
-    const G=GAMES[gid],st=S.stats[gid],m=Math.round(gameMastery(gid));
-    return `
-  <button class="panel gamecard fi" data-act="openGame" data-arg="${gid}">
-    <div class="ico" style="background:url('assets/game-${gid}.jpg') center/cover, ${G.iconBg};border:1px solid rgba(217,171,48,.35)"></div>
-    <div style="flex:1">
-      <div class="nm">${G.name}</div>
-      <div class="ds">${G.sub} · мастерство ${m}/100${st.games?` · ${st.w}П ${st.l}Н`:''}</div>
-    </div>
-    ${(()=>{
-      if(FREE_GAMES.has(gid)||isPremium())return '<span class="tag on">Играть</span>';
-      const gate=gateInfo(gid);
-      return gate.ok?'<span class="tag on">демо 1/день</span>':'<span class="tag">⭐ премиум</span>';
-    })()}
-  </button>`;}).join('')}
-  <div class="eyebrow" style="margin:14px 2px 8px">Онлайн</div>
-  <button class="panel gamecard fi" data-act="openGame" data-arg="durakOnline">
-    <div class="ico" style="background:linear-gradient(160deg,#2e6b8a,#173d52);color:#f0cd6b">⚔</div>
-    <div style="flex:1">
-      <div class="nm">Дурак с другом</div>
-      <div class="ds">Комната на двоих · создай код или введи чужой · переводной</div>
-    </div>
-    <span class="tag on">Онлайн</span>
-  </button>
-  <div style="font-size:11px;color:var(--dim);text-align:center;margin-top:14px;line-height:1.5">
-    Программы обучения собраны из разборов стратегий:<br>durak.ru · beltion-game · playnet.club · zmax.work · lifehacker · gamerules · igrafan · kommersant
+  <div class="eyebrow" style="margin:12px 2px 8px">Тема оформления</div>
+  <div class="themes fi">
+    ${[['light','Светлая'],['dark','Тёмная'],['minimal','Минимал']].map(([id,nm])=>`
+    <button class="themeopt ${theme===id?'on':''}" data-act="setTheme" data-arg="${id}">
+      <div class="th-prev th-${id}"></div>
+      <div class="th-name">${nm}</div>
+    </button>`).join('')}
+  </div>
+  <div class="eyebrow" style="margin:16px 2px 8px">Настройки</div>
+  <div class="panel" style="margin-bottom:10px">
+    <button class="setrow" data-act="setQuiz" data-arg="${S.settings.quizzes?'0':'1'}">
+      <span class="s-ic">\u{1F9E0}</span>
+      <span class="s-t">Квизы на счёт карт<br><span class="s-d">проверки памяти посреди партии</span></span>
+      <span class="tag ${S.settings.quizzes?'on':''}">${S.settings.quizzes?'вкл':'выкл'}</span>
+    </button>
+  </div>
+  <div class="eyebrow" style="margin:12px 2px 8px">Статистика</div>
+  <div class="panel" style="padding:6px 16px;margin-bottom:10px">
+    ${GAME_IDS.map(gid=>{
+      const G=GAMES[gid],st=S.stats[gid];
+      return `<div class="delta"><span class="dn">${G.name}</span>
+        <span style="font-size:12px;color:var(--mut)">${st.games?`${st.w}П ${st.l}Н · ${st.games} парт.`:'ещё не играл'}</span>
+        <span class="dv" style="color:var(--gold)">${Math.round(gameMastery(gid))}</span></div>`;}).join('')}
+  </div>
+  <div style="font-size:11px;color:var(--dim);text-align:center;margin-top:10px;line-height:1.6">
+    Карточная академия · обучение через игру<br>
+    Программы собраны из разборов: durak.ru · beltion-game · playnet.club · zmax.work · lifehacker · gamerules · igrafan · kommersant
   </div>`;
 }
 
@@ -154,7 +199,7 @@ function modalHTML(){
         return `<button class="qopt ${cls}" data-act="quizAnswer" data-arg="${esc(o)}" ${m.answered?'disabled':''}>${esc(o)}</button>`;
       }).join('')}
       ${m.answered?`
-        <div style="font-size:13.5px;line-height:1.5;color:#cfdccf;margin:6px 0 12px">${esc(q.why)}</div>
+        <div style="font-size:13.5px;line-height:1.5;color:var(--text-soft);margin:6px 0 12px">${esc(q.why)}</div>
         <button class="btn btn-gold" style="width:100%" data-act="closeModal">Дальше</button>`
         :`<button class="btn btn-ghost btn-sm" style="width:100%" data-act="quizSkip">Пропустить</button>`}
     </div></div>`;
@@ -200,11 +245,11 @@ function modalHTML(){
       </div>`).join('')}
       <div style="display:flex;gap:8px;margin-top:14px">
         <div class="panel" style="flex:1;padding:12px;text-align:center">
-          <div class="h-display" style="font-size:18px;color:var(--gold-2)">199 ₽</div>
+          <div class="h-display" style="font-size:18px;color:var(--gold)">199 ₽</div>
           <div style="font-size:11px;color:var(--mut)">в месяц</div>
         </div>
         <div class="panel" style="flex:1;padding:12px;text-align:center;border-color:var(--gold)">
-          <div class="h-display" style="font-size:18px;color:var(--gold-2)">1 490 ₽</div>
+          <div class="h-display" style="font-size:18px;color:var(--gold)">1 490 ₽</div>
           <div style="font-size:11px;color:var(--mut)">в год · −38%</div>
         </div>
       </div>
@@ -225,12 +270,12 @@ function modalHTML(){
         </div>
         <div style="display:flex;gap:8px;margin-bottom:10px">
           <input id="aiQ" maxlength="300" placeholder="свой вопрос…" value="${esc(m.question||'')}"
-            style="flex:1;min-width:0;background:#0a241a;border:1.5px solid var(--line-2);border-radius:12px;color:var(--ink);font-size:14px;padding:12px">
+            style="flex:1;min-width:0;background:var(--field);border:1.5px solid var(--line-2);border-radius:12px;color:var(--ink);font-size:14px;padding:12px">
           <button class="btn btn-gold btn-sm" style="min-height:46px" data-act="aiSend" ${m.busy?'disabled':''}>→</button>
         </div>`:''}
       ${m.busy?'<div class="think" style="text-align:center;padding:16px 0">тренер думает…</div>':''}
       ${m.err?`<div style="font-size:13px;color:var(--warn);line-height:1.45;margin-bottom:8px">${esc(m.err)}</div>`:''}
-      ${m.answer?`<div style="font-size:14px;line-height:1.55;color:#e6eee2;white-space:pre-wrap;background:rgba(217,171,48,.08);border:1px solid rgba(217,171,48,.25);border-radius:12px;padding:12px 14px">${esc(m.answer)}</div>`:''}
+      ${m.answer?`<div style="font-size:14px;line-height:1.55;color:var(--text-soft);white-space:pre-wrap;background:var(--accent-soft);border:1px solid var(--accent-border);border-radius:12px;padding:12px 14px">${esc(m.answer)}</div>`:''}
       <button class="btn btn-ghost" style="width:100%;margin-top:12px" data-act="closeModal">Закрыть</button>
     </div></div>`;
   }
@@ -245,9 +290,9 @@ function modalHTML(){
       </div>
       <input id="authEmail" type="email" inputmode="email" autocomplete="email" placeholder="почта"
         value="${esc(m.email||'')}"
-        style="width:100%;background:#0a241a;border:1.5px solid var(--line-2);border-radius:12px;color:var(--ink);font-size:15px;padding:13px 14px;margin-bottom:8px">
+        style="width:100%;background:var(--field);border:1.5px solid var(--line-2);border-radius:12px;color:var(--ink);font-size:15px;padding:13px 14px;margin-bottom:8px">
       <input id="authPass" type="password" autocomplete="${isUp?'new-password':'current-password'}" placeholder="пароль (от 6 символов)"
-        style="width:100%;background:#0a241a;border:1.5px solid var(--line-2);border-radius:12px;color:var(--ink);font-size:15px;padding:13px 14px;margin-bottom:10px">
+        style="width:100%;background:var(--field);border:1.5px solid var(--line-2);border-radius:12px;color:var(--ink);font-size:15px;padding:13px 14px;margin-bottom:10px">
       ${m.err?`<div style="font-size:13px;color:var(--warn);margin-bottom:10px;line-height:1.4">${esc(m.err)}</div>`:''}
       ${m.info?`<div style="font-size:13px;color:var(--good);margin-bottom:10px;line-height:1.4">${esc(m.info)}</div>`:''}
       <button class="btn btn-gold" style="width:100%" data-act="authSubmit" ${m.busy?'disabled':''}>${m.busy?'Секунду…':isUp?'Создать аккаунт':'Войти'}</button>
@@ -289,8 +334,8 @@ function modalHTML(){
           <span class="dv ${r.delta>0?'up':r.delta<0?'dn2':'z'}">${r.delta>0?'+':''}${r.delta}</span>
         </div>`;}).join('')
         :'<div style="text-align:center;color:var(--mut);font-size:13px">Ни одного отмеченного решения — сыграй активнее.</div>'}
-      ${worst.length?`<div style="font-size:13px;line-height:1.5;color:#cfdccf;margin-top:12px">
-        <b style="color:var(--gold-2)">Что подтянуть:</b> ${worst.map(r=>findPrin(r.pid).name.toLowerCase()).join(', ')}. Открой урок в академии.</div>`:''}
+      ${worst.length?`<div style="font-size:13px;line-height:1.5;color:var(--text-soft);margin-top:12px">
+        <b style="color:var(--gold)">Что подтянуть:</b> ${worst.map(r=>findPrin(r.pid).name.toLowerCase()).join(', ')}. Открой урок в академии.</div>`:''}
       <button class="btn btn-gold" style="width:100%;margin-top:16px" data-act="restartGame">${m.nextLabel||'Ещё партию'}</button>
       ${aiEnabled()?'<button class="btn btn-green btn-sm" style="width:100%;margin-top:8px" data-act="aiReview">✦ Разбор партии от ИИ-тренера</button>':''}
       <div style="display:flex;gap:8px;margin-top:8px">
@@ -303,4 +348,4 @@ function modalHTML(){
 }
 
 
-export {hubHTML,academyHTML,modalHTML};
+export {hubHTML,academyHTML,profileHTML,tabbarHTML,modalHTML};

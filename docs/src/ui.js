@@ -27,7 +27,7 @@ function coachPanelHTML(g){
     <div class="c-more" style="display:flex;justify-content:space-between;align-items:center">
       <span>${S.ui.coachOpen?'свернуть':'история разбора'}</span>
       ${aiEnabled()&&ENGINES[S.activeGame]&&ENGINES[S.activeGame].aiContext
-        ?'<span data-act="aiAsk" style="color:var(--gold-2);font-size:11px;padding:4px 8px;border:1px solid rgba(217,171,48,.4);border-radius:99px">✦ спросить ИИ</span>':''}
+        ?'<span data-act="aiAsk" style="color:var(--gold);font-size:11px;padding:4px 8px;border:1px solid var(--accent-border);border-radius:99px">✦ спросить ИИ</span>':''}
     </div>
   </button>`;
 }

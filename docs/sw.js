@@ -1,11 +1,12 @@
 /* Карточная академия — service worker: офлайн-режим */
-const CACHE = 'card-academy-v11';
+const CACHE = 'card-academy-v12';
 const ASSETS = [
   './src/config.js',
   './src/net.js',
   './src/cloud.js',
   './src/ai.js',
   './src/billing.js',
+  './src/confetti.js',
   './src/engines/durak-online.js',
   './',
   './index.html',

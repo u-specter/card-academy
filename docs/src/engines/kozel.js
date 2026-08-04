@@ -341,7 +341,7 @@ function html(){
   <div class="table-zone" style="min-height:230px">
     <div class="tz-meta">
       <div class="m"><span class="k">КОЛОДА</span><span class="v">${g.deck.length||'—'}</span></div>
-      <div class="m"><span class="k">ВАШИ ОЧКИ</span><span class="v" style="color:var(--gold-2)">${a}</span></div>
+      <div class="m"><span class="k">ВАШИ ОЧКИ</span><span class="v" style="color:var(--gold)">${a}</span></div>
       <div class="m"><span class="k">ЦЕЛЬ</span><span class="v">61</span></div>
       <div class="m" style="margin-left:auto"><span class="k">ВЗЯТОК</span><span class="v">${g.tricks}/8</span></div>
     </div>
@@ -360,11 +360,11 @@ function html(){
   ${trackerHTML(g)}
 
   ${S.ui.hint?`<div class="hintbox fi">${esc(S.ui.hint)}</div>`:''}
-  ${S.ui.flash?`<div class="hintbox fi" style="border-color:rgba(224,112,92,.5);background:rgba(224,112,92,.12);color:#f0c9c0">${esc(S.ui.flash)}</div>`:''}
+  ${S.ui.flash?`<div class="hintbox err fi">${esc(S.ui.flash)}</div>`:''}
 
   ${coachPanelHTML(g)}
 
-  <div class="hand ns">
+  <div class="hand ns ${S.ui.justDealt?'deal':''}">
     ${g.hands[0].length?[...g.hands[0]].sort((x,y)=>{
       const xt=isTrump(x),yt=isTrump(y);
       if(xt!==yt)return xt?1:-1;

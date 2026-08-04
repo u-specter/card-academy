@@ -497,7 +497,7 @@ function html(){
 
   <div class="table-zone" style="min-height:200px">
     <div class="tz-meta">
-      <div class="m"><span class="k">МОИ ОЧКИ СДАЧИ</span><span class="v" style="color:var(--gold-2)">${myPts}</span></div>
+      <div class="m"><span class="k">МОИ ОЧКИ СДАЧИ</span><span class="v" style="color:var(--gold)">${myPts}</span></div>
       ${g.bidWinner===0?`<div class="m"><span class="k">НУЖНО</span><span class="v">${g.bidVal}</span></div>`:''}
       <div class="m"><span class="k">ВЗЯТОК</span><span class="v">${g.tricks}/8</span></div>
       ${g.marPts[0]?`<div class="m"><span class="k">ХВАЛА</span><span class="v">${g.marPts[0]}</span></div>`:''}
@@ -514,18 +514,18 @@ function html(){
       <div class="tg-right">${trickBySeat[2]?cardHTML(trickBySeat[2],{small:true,trump:g.trump&&trickBySeat[2].s===g.trump}):''}</div>
       <div class="tg-bottom">${trickBySeat[0]?cardHTML(trickBySeat[0],{small:true,trump:g.trump&&trickBySeat[0].s===g.trump}):''}</div>
       <div class="tg-center" style="font-size:11.5px;color:var(--dim);text-align:center;line-height:1.4">
-        ${g.over?'сдача окончена':inBid?`торговля<br><b style="color:var(--gold-2);font-size:15px">${g.bid.cur}</b><br>${SEATS[g.bid.holder]}`
+        ${g.over?'сдача окончена':inBid?`торговля<br><b style="color:var(--gold);font-size:15px">${g.bid.cur}</b><br>${SEATS[g.bid.holder]}`
           :inDiscard?'выбери 2 карты на сброс':g.phase==='collect'?'взятка…':g.turn===0?'твой ход':''}
       </div>
     </div>`}
   </div>
 
   ${S.ui.hint?`<div class="hintbox fi">${esc(S.ui.hint)}</div>`:''}
-  ${S.ui.flash?`<div class="hintbox fi" style="border-color:rgba(224,112,92,.5);background:rgba(224,112,92,.12);color:#f0c9c0">${esc(S.ui.flash)}</div>`:''}
+  ${S.ui.flash?`<div class="hintbox err fi">${esc(S.ui.flash)}</div>`:''}
 
   ${coachPanelHTML(g)}
 
-  <div class="hand ns">
+  <div class="hand ns ${S.ui.justDealt?'deal':''}">
     ${g.hands[0].length?sortHand(g.hands[0],g.trump).map(c=>{
       const isSel=S.ui.sel.includes(cid(c));
       const myPlay=g.phase==='play'&&g.turn===0&&!botTurn&&!g.over;
