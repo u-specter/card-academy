@@ -39,6 +39,28 @@ app.addEventListener('click',e=>{
         S.ui.modal={type:'paywall',from:GAMES[arg]?GAMES[arg].name:''};
         break;
       }
+      if(arg!=='durakOnline'){
+        S.ui.modal={type:'setup',gid:arg};
+        break;
+      }
+      disposeActive();
+      S.activeGame=arg;resetUI();S.ui.openPrin=null;
+      ENGINES[arg].start();
+      S.ui.justDealt=true;
+      S.screen='game';break;
+    }
+    case 'setupOpt':{
+      const [key,val]=arg.split('|');
+      if(key==='durakPlayers'){
+        S.settings.durakPlayers=Number(val);
+        if(S.settings.durakPlayers!==2)S.settings.perevod=false;
+      }
+      else if(key==='perevod')S.settings.perevod=val==='1';
+      else S.settings[key]=val;
+      saveProfile();
+      break;
+    }
+    case 'setupStart':{
       noteDemoPlay(arg);
       disposeActive();
       S.activeGame=arg;resetUI();S.ui.openPrin=null;
@@ -57,7 +79,7 @@ app.addEventListener('click',e=>{
     case 'goHub':S.screen='hub';break;
     case 'togglePrin':S.ui.openPrin=S.ui.openPrin===arg?null:arg;break;
     case 'toggleCoach':S.ui.coachOpen=!S.ui.coachOpen;break;
-    case 'openSettings':S.ui.modal={type:'settings'};break;
+    case 'openSettings':S.ui.modal={type:'setup',gid:S.activeGame};break;
     case 'confirmExit':S.ui.modal={type:'exit'};break;
     case 'exitGame':disposeActive();S.game=null;S.ui.modal=null;S.screen='hub';break;
     case 'goAcademyFromGame':
@@ -66,8 +88,6 @@ app.addEventListener('click',e=>{
       S.game=null;S.ui.modal=null;S.screen='academy';break;
     case 'restartGame':
       resetUI();ENGINES[S.activeGame].start();S.ui.justDealt=true;S.screen='game';break;
-    case 'setLevel':S.settings.level=arg;saveProfile();break;
-    case 'setPerevod':S.settings.perevod=arg==='1';saveProfile();break;
     case 'setQuiz':S.settings.quizzes=arg==='1';saveProfile();break;
     case 'quizAnswer':{
       const m=S.ui.modal;

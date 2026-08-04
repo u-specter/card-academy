@@ -5,7 +5,7 @@ import {cloud} from './cloud.js';
 const DEFAULTS={
   mastery:Object.fromEntries(ALL_PIDS.map(id=>[id,0])),
   stats:Object.fromEntries(GAME_IDS.map(gid=>[gid,{w:0,l:0,d:0,games:0}])),
-  settings:{level:'normal',perevod:true,quizzes:true},
+  settings:{level:'normal',perevod:true,quizzes:true,durakPlayers:2,kozelLevel:'normal',tysiachaLevel:'normal',buraLevel:'normal'},
 };
 function loadProfile(){
   try{

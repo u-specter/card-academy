@@ -40,7 +40,7 @@ function gameTopHTML(title,sub,score){
       <div class="t2">${sub}</div>
     </div>
     <span class="sc">${score}</span>
-    ${S.activeGame==='durak'?'<button class="bk" data-act="openSettings" style="font-size:15px">⚙</button>':''}
+    ${['durak','kozel','tysiacha','bura'].includes(S.activeGame)?'<button class="bk" data-act="openSettings" style="font-size:15px">⚙</button>':''}
   </div>`;
 }
 

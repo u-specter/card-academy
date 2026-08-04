@@ -32,7 +32,7 @@ function beatPlan(attack,sel,t){
 }
 function start(){
   const prev=S.game;
-  if(prev&&prev._cont&&prev.match&&prev.match.p<prev.match.target&&prev.match.b<prev.match.target){
+  if(prev&&prev.gid==='bura'&&prev._cont&&prev.match&&prev.match.p<prev.match.target&&prev.match.b<prev.match.target){
     newDeal(prev.match,prev.dealer==='p'?'b':'p',prev.dealNo+1);
   }else{
     newDeal({p:0,b:0,target:5},'b',1);
@@ -46,10 +46,12 @@ function newDeal(match,dealer,dealNo){
   const hands={p:[],b:[]};
   for(let i=0;i<3;i++){hands[first].push(deck.pop());hands[dealer].push(deck.pop());}
   S.game={
+    gid:'bura',
     deck,trumpCard,trump,match,dealer,dealNo,
     p:hands.p,b:hands.b,
     pPile:[],bPile:[],
     lead:first,phase:'lead',
+    level:S.settings.buraLevel||'normal',
     attack:[],
     over:null,
     coach:[{k:'info',pid:null,tag:'Сдача '+dealNo,tx:`Козырь ${trump}. Цель — 31 очко во взятках. ${first==='p'?'Твой заход.':'Заходит бот.'} Три козыря на руке — «бура», мгновенная победа.`}],
@@ -175,7 +177,13 @@ function botRespond(){
   }
   const cover=findCover();
   const trickPts=atkPts;
-  const wantTake=cover&&(
+  if(g.level==='novice'&&cover&&Math.random()<0.4){
+    const dumpN=[...g.b].sort(()=>Math.random()-.5).slice(0,n);
+    for(const c of dumpN)rmC(g.b,c);
+    resolveTrick(dumpN,false);
+    return;
+  }
+  const wantTake=cover&&(g.level!=='novice'||Math.random()<0.7)&&(
     trickPts>=4||
     myPts+trickPts+ptsOf(cover)>=31||
     oppPts>=22||
@@ -204,6 +212,11 @@ function combinations(arr,k){
 }
 function botLead(){
   const g=S.game;
+  if(g.level==='novice'){
+    const c=g.b[(Math.random()*g.b.length)|0];
+    playLead('b',[c]);
+    return;
+  }
   const oppPts=ptsOf(g.pPile),myPts=ptsOf(g.bPile);
   const bySuit={};
   g.b.forEach(c=>{(bySuit[c.s]=bySuit[c.s]||[]).push(c);});

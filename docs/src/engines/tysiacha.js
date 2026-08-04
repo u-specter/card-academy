@@ -32,7 +32,7 @@ function evalHand(hand){
 }
 function start(){
   const prev=S.game;
-  if(prev&&prev._cont&&prev.match&&Math.max(...prev.match.scores)<1000){
+  if(prev&&prev.gid==='tysiacha'&&prev._cont&&prev.match&&Math.max(...prev.match.scores)<1000){
     newDeal(prev.match,(prev.dealer+1)%3);
   }else{
     newDeal({scores:[0,0,0],dealNo:0},0);
@@ -46,6 +46,7 @@ function newDeal(match,dealer){
   const prikup=[deck.pop(),deck.pop(),deck.pop()];
   const first=(dealer+1)%3;
   S.game={
+    gid:'tysiacha',
     dealer,match,hands,prikup,
     phase:'bid',
     bid:{cur:100,holder:first,turn:(first+1)%3,passed:[false,false,false]},
@@ -54,6 +55,7 @@ function newDeal(match,dealer){
     trickPts:[0,0,0],marPts:[0,0,0],marriages:[[],[],[]],
     wonTrick:[false,false,false],
     tricks:0,
+    level:S.settings.tysiachaLevel||'normal',
     handEval:evalHand(hands[0]),
     over:null,
     coach:[{k:'info',pid:'t1',tag:'Сдача '+match.dealNo,tx:`Торговля от 100. Твоя рука тянет примерно на ${evalHand(hands[0])}${marriagesIn(hands[0]).length?` (марьяж: ${marriagesIn(hands[0]).map(s=>s+M[s]).join(', ')})`:' — марьяжа нет, выше 120 нельзя'}. Заявляй от руки, не от мечты о прикупе.`}],
@@ -92,7 +94,8 @@ function bidFinish(g){
 function botBidStep(g){
   const seat=g.bid.turn;
   const hand=g.hands[seat];
-  const maxBid=evalHand(hand)+((seat*7+g.match.dealNo*3)%2?5:0);
+  const lvlAdj=g.level==='novice'?-20:g.level==='pro'?5:0;
+  const maxBid=evalHand(hand)+lvlAdj+((seat*7+g.match.dealNo*3)%2?5:0);
   const nxt=g.bid.cur+5;
   const canRaise=nxt<=maxBid&&(marriagesIn(hand).length||nxt<=120);
   if(canRaise){
@@ -294,6 +297,7 @@ function maybeQuiz(g){
 function botPlay(g,seat){
   const hand=g.hands[seat];
   const legal=legalMoves(g,seat);
+  if(g.level==='novice'&&Math.random()<0.5)return legal[(Math.random()*legal.length)|0];
   if(!g.trick.length){
     // заход: хвала?
     if(g.wonTrick[seat]){

@@ -204,110 +204,37 @@ function modalHTML(){
         :`<button class="btn btn-ghost btn-sm" style="width:100%" data-act="quizSkip">Пропустить</button>`}
     </div></div>`;
   }
-  if(m.type==='settings'){
-    const s=S.settings;
+  if(m.type==='setup'){
+    const gid=m.gid;
+    const G=GAMES[gid];
+    const lvlKey=gid==='durak'?'level':gid+'Level';
+    const lvl=S.settings[lvlKey];
+    const inGame=S.screen==='game'&&S.activeGame===gid;
     return `<div class="ovl" data-act="closeModalBg"><div class="sheet pop">
-      <div class="sh-t">Настройки дурака</div>
-      <div class="sh-s">Применятся к следующей партии — текущая доигрывается как начата.</div>
-      <div class="eyebrow" style="margin-bottom:6px">Уровень бота</div>
+      <div class="sh-t">${G.name} — настройка партии</div>
+      <div class="sh-s">${inGame?'Изменения применятся к новой партии.':'Выбери условия и вперёд.'}</div>
+      <div class="eyebrow" style="margin-bottom:6px">Уровень ботов</div>
       <div class="settrow">
         ${[['novice','Новичок'],['normal','Норма'],['pro','Профи']].map(([k,n])=>
-          `<button class="opt ${s.level===k?'on':''}" data-act="setLevel" data-arg="${k}">${n}</button>`).join('')}
+          `<button class="opt ${lvl===k?'on':''}" data-act="setupOpt" data-arg="${lvlKey}|${k}">${n}</button>`).join('')}
+      </div>
+      ${gid==='durak'?`
+      <div class="eyebrow" style="margin-bottom:6px">Игроков за столом</div>
+      <div class="settrow">
+        ${[2,3,4].map(n=>
+          `<button class="opt ${S.settings.durakPlayers===n?'on':''}" data-act="setupOpt" data-arg="durakPlayers|${n}">${n===2?'1 на 1':'ты + '+(n-1)+' бота'}</button>`).join('')}
       </div>
       <div class="eyebrow" style="margin-bottom:6px">Правила</div>
       <div class="settrow">
-        <button class="opt ${s.perevod?'on':''}" data-act="setPerevod" data-arg="1">Переводной</button>
-        <button class="opt ${!s.perevod?'on':''}" data-act="setPerevod" data-arg="0">Подкидной</button>
+        <button class="opt ${S.settings.perevod&&S.settings.durakPlayers===2?'on':''}" data-act="setupOpt" data-arg="perevod|1" ${S.settings.durakPlayers!==2?'disabled':''}>Переводной</button>
+        <button class="opt ${!S.settings.perevod||S.settings.durakPlayers!==2?'on':''}" data-act="setupOpt" data-arg="perevod|0">Подкидной</button>
       </div>
-      <div class="eyebrow" style="margin-bottom:6px">Квизы на счёт карт (все игры)</div>
-      <div class="settrow">
-        <button class="opt ${s.quizzes?'on':''}" data-act="setQuiz" data-arg="1">Включены</button>
-        <button class="opt ${!s.quizzes?'on':''}" data-act="setQuiz" data-arg="0">Выключены</button>
-      </div>
-      <button class="btn btn-red" style="width:100%;margin-top:6px" data-act="restartGame">Новая партия сейчас</button>
-      <button class="btn btn-ghost" style="width:100%;margin-top:8px" data-act="closeModal">Закрыть</button>
-    </div></div>`;
-  }
-  if(m.type==='paywall'){
-    return `<div class="ovl" data-act="closeModalBg"><div class="sheet pop">
-      <div class="eyebrow" style="margin-bottom:6px">Карточная академия</div>
-      <div class="sh-t">⭐ Премиум</div>
-      <div class="sh-s">${m.from?`«${esc(m.from)}» в бесплатной версии — одна партия в день. `:''}Дурак и игра с другом — бесплатны навсегда.</div>
-      ${[
-        ['♣','Козёл, тысяча и бура','без дневных лимитов'],
-        ['✦','ИИ-тренер ×10','30 запросов в день вместо 3 — и заметно умнее модель'],
-        ['🎓','Все квизы и разборы','полная программа академии до звания «Профи»'],
-        ['🚀','Новые игры и функции','первыми, без ожидания'],
-      ].map(([i,t,d])=>`
-      <div style="display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)">
-        <span style="font-size:18px;width:24px;text-align:center">${i}</span>
-        <span style="flex:1"><b style="font-size:14.5px">${t}</b><br><span style="font-size:12.5px;color:var(--mut)">${d}</span></span>
-      </div>`).join('')}
-      <div style="display:flex;gap:8px;margin-top:14px">
-        <div class="panel" style="flex:1;padding:12px;text-align:center">
-          <div class="h-display" style="font-size:18px;color:var(--gold)">$2.99</div>
-          <div style="font-size:11px;color:var(--mut)">в месяц</div>
-        </div>
-        <div class="panel" style="flex:1;padding:12px;text-align:center;border-color:var(--gold)">
-          <div class="h-display" style="font-size:18px;color:var(--gold)">$19.99</div>
-          <div style="font-size:11px;color:var(--mut)">в год · −44%</div>
-        </div>
-      </div>
-      <button class="btn btn-gold" style="width:100%;margin-top:12px" disabled>Оплата появится с релизом в Play Market</button>
-      <div style="font-size:11.5px;color:var(--dim);text-align:center;margin-top:8px;line-height:1.5">
-        Мы готовим оплату через магазин приложений.<br>Пока премиум выдаётся вручную бета-тестерам.
-      </div>
-      <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:10px" data-act="closeModal">Позже</button>
-    </div></div>`;
-  }
-  if(m.type==='ai'){
-    return `<div class="ovl" data-act="closeModalBg"><div class="sheet pop">
-      <div class="sh-t">✦ ИИ-тренер</div>
-      <div class="sh-s">${m.mode==='review'?'Разбор завершённой партии.':'Видит твою партию. Спроси о ходе, руке или ошибке.'}</div>
-      ${m.mode==='ask'?`
-        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">
-          ${AI_QUICK.map(q=>`<button class="chip" data-act="aiSend" data-arg="${esc(q)}" ${m.busy?'disabled':''}>${esc(q)}</button>`).join('')}
-        </div>
-        <div style="display:flex;gap:8px;margin-bottom:10px">
-          <input id="aiQ" maxlength="300" placeholder="свой вопрос…" value="${esc(m.question||'')}"
-            style="flex:1;min-width:0;background:var(--field);border:1.5px solid var(--line-2);border-radius:12px;color:var(--ink);font-size:14px;padding:12px">
-          <button class="btn btn-gold btn-sm" style="min-height:46px" data-act="aiSend" ${m.busy?'disabled':''}>→</button>
-        </div>`:''}
-      ${m.busy?'<div class="think" style="text-align:center;padding:16px 0">тренер думает…</div>':''}
-      ${m.err?`<div style="font-size:13px;color:var(--warn);line-height:1.45;margin-bottom:8px">${esc(m.err)}</div>`:''}
-      ${m.answer?`<div style="font-size:14px;line-height:1.55;color:var(--text-soft);white-space:pre-wrap;background:var(--accent-soft);border:1px solid var(--accent-border);border-radius:12px;padding:12px 14px">${esc(m.answer)}</div>`:''}
-      <button class="btn btn-ghost" style="width:100%;margin-top:12px" data-act="closeModal">Закрыть</button>
-    </div></div>`;
-  }
-  if(m.type==='auth'){
-    const isUp=m.mode==='up';
-    return `<div class="ovl" data-act="closeModalBg"><div class="sheet pop">
-      <div class="sh-t">${isUp?'Регистрация':'Вход'}</div>
-      <div class="sh-s">Прогресс академии привяжется к аккаунту и будет на всех твоих устройствах.</div>
-      <div class="settrow">
-        <button class="opt ${!isUp?'on':''}" data-act="authMode" data-arg="in">Вход</button>
-        <button class="opt ${isUp?'on':''}" data-act="authMode" data-arg="up">Регистрация</button>
-      </div>
-      <input id="authEmail" type="email" inputmode="email" autocomplete="email" placeholder="почта"
-        value="${esc(m.email||'')}"
-        style="width:100%;background:var(--field);border:1.5px solid var(--line-2);border-radius:12px;color:var(--ink);font-size:15px;padding:13px 14px;margin-bottom:8px">
-      <input id="authPass" type="password" autocomplete="${isUp?'new-password':'current-password'}" placeholder="пароль (от 6 символов)"
-        style="width:100%;background:var(--field);border:1.5px solid var(--line-2);border-radius:12px;color:var(--ink);font-size:15px;padding:13px 14px;margin-bottom:10px">
-      ${m.err?`<div style="font-size:13px;color:var(--warn);margin-bottom:10px;line-height:1.4">${esc(m.err)}</div>`:''}
-      ${m.info?`<div style="font-size:13px;color:var(--good);margin-bottom:10px;line-height:1.4">${esc(m.info)}</div>`:''}
-      <button class="btn btn-gold" style="width:100%" data-act="authSubmit" ${m.busy?'disabled':''}>${m.busy?'Секунду…':isUp?'Создать аккаунт':'Войти'}</button>
-      <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px" data-act="closeModal">Позже</button>
-    </div></div>`;
-  }
-  if(m.type==='account'){
-    return `<div class="ovl" data-act="closeModalBg"><div class="sheet pop">
-      <div class="sh-t">Аккаунт</div>
-      <div class="sh-s">${esc(cloud.user?cloud.user.email:'')} · тариф: ${isPremium()?'⭐ Премиум':'бесплатный'}</div>
-      <div style="font-size:13px;color:var(--mut);line-height:1.5;margin-bottom:14px">
-        Прогресс синхронизируется автоматически после каждой партии. При входе на новом устройстве академия сольёт лучшее из локального и облачного прогресса.
-      </div>
-      <button class="btn btn-red" style="width:100%" data-act="authLogout">Выйти из аккаунта</button>
-      <button class="btn btn-ghost" style="width:100%;margin-top:8px" data-act="closeModal">Закрыть</button>
+      ${S.settings.durakPlayers!==2?'<div style="font-size:11.5px;color:var(--dim);margin:-4px 0 10px">Переводной играется только 1 на 1 — при 3–4 игроках всегда подкидной.</div>':''}`:''}
+      ${gid==='kozel'?'<div style="font-size:12px;color:var(--mut);margin-bottom:10px;line-height:1.5">Состав фиксирован правилами: ты с ботом-партнёром против пары ботов (2×2).</div>':''}
+      ${gid==='tysiacha'?'<div style="font-size:12px;color:var(--mut);margin-bottom:10px;line-height:1.5">Классическая тысяча играется втроём: ты против двух ботов.</div>':''}
+      ${gid==='bura'?'<div style="font-size:12px;color:var(--mut);margin-bottom:10px;line-height:1.5">Бура — дуэль один на один.</div>':''}
+      <button class="btn btn-gold" style="width:100%" data-act="setupStart" data-arg="${gid}">${inGame?'Новая партия с этими настройками':'Играть'}</button>
+      <button class="btn btn-ghost" style="width:100%;margin-top:8px" data-act="closeModal">${inGame?'Вернуться в игру':'Отмена'}</button>
     </div></div>`;
   }
   if(m.type==='exit'){

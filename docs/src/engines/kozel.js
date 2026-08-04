@@ -44,7 +44,7 @@ function trickWinner(trick){
 }
 function start(){
   const prev=S.game;
-  if(prev&&prev._cont&&prev.match&&prev.match.penA<12&&prev.match.penB<12){
+  if(prev&&prev.gid==='kozel'&&prev._cont&&prev.match&&prev.match.penA<12&&prev.match.penB<12){
     newRound(prev.match,(prev.dealer+1)%4);
   }else{
     newRound({penA:0,penB:0,roundNo:0},0);
@@ -57,9 +57,11 @@ function newRound(match,dealer){
   for(let i=0;i<4;i++)for(let s=0;s<4;s++)hands[s].push(deck.pop());
   const leader=(dealer+1)%4;
   S.game={
+    gid:'kozel',
     deck,hands,dealer,match,
     pileA:[],pileB:[],
     trick:[],leader,turn:leader,phase:'play',
+    level:S.settings.kozelLevel||'normal',
     playedTrumps:[],
     over:null,
     coach:[{k:'info',pid:null,tag:'Раунд '+match.roundNo,tx:`Козыри постоянные: все ♣, валеты и дамы. Шамок 7♣ — король. Вам с партнёром (напротив) нужно 61 очко. ${leader===0?'Твой заход.':SEATS[leader]+' заходит.'}`}],
@@ -168,6 +170,7 @@ function maybeQuiz(g){
 /* ---- бот ---- */
 function botChoose(g,seat){
   const legal=legalMoves(g,seat);
+  if(g.level==='novice')return legal[(Math.random()*legal.length)|0];
   const best=currentBest(g);
   const isLast=g.trick.length===3;
   const partner=(seat+2)%4;
