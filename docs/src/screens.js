@@ -245,12 +245,12 @@ function modalHTML(){
       </div>`).join('')}
       <div style="display:flex;gap:8px;margin-top:14px">
         <div class="panel" style="flex:1;padding:12px;text-align:center">
-          <div class="h-display" style="font-size:18px;color:var(--gold)">199 ₽</div>
+          <div class="h-display" style="font-size:18px;color:var(--gold)">$2.99</div>
           <div style="font-size:11px;color:var(--mut)">в месяц</div>
         </div>
         <div class="panel" style="flex:1;padding:12px;text-align:center;border-color:var(--gold)">
-          <div class="h-display" style="font-size:18px;color:var(--gold)">1 490 ₽</div>
-          <div style="font-size:11px;color:var(--mut)">в год · −38%</div>
+          <div class="h-display" style="font-size:18px;color:var(--gold)">$19.99</div>
+          <div style="font-size:11px;color:var(--mut)">в год · −44%</div>
         </div>
       </div>
       <button class="btn btn-gold" style="width:100%;margin-top:12px" disabled>Оплата появится с релизом в Play Market</button>

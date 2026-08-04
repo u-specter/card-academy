@@ -386,7 +386,11 @@ function doLay(c){
   rmC(g.p,c);markPlayed(g,'p',c);
   g.table.push({a:c,d:null});
   g.log.unshift(`Ты пошёл ${lb(c)}`);
-  if(g.taking&&slots(g)<=0)endBout(g,true);
+  if(g.taking){
+    if(slots(g)<=0)endBout(g,true);
+  }else{
+    g.phase='cover'; // бот отбивается сразу, без кнопки «Пусть бьёт»
+  }
   afterMove();
 }
 function doCover(c,idx){
@@ -535,8 +539,7 @@ function html(){
   if(!g.over&&!botTurn){
     if(g.attacker==='p'&&g.phase==='lay'){
       if(g.taking){pLabel='Забирай';pClass='btn-red';}
-      else if(open.length){pLabel='Пусть бьёт';}
-      else if(g.table.length){pLabel='Бито';}
+      else if(g.table.length&&!open.length){pLabel='Бито';}
     }else if(g.attacker==='b'&&g.phase==='cover'){pLabel='Взять';pClass='btn-red';}
   }
   return `
