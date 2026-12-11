@@ -42,9 +42,14 @@ function trickWinner(trick){
   for(const t of trick.slice(1))if(cardBeats(best.card,t.card,null))best=t;
   return best.seat;
 }
+/* продолжается ли текущий матч (следующая сдача), а не начинается новый */
+function continuesMatch(){
+  const prev=S.game;
+  return !!(prev&&prev.gid==='kozel'&&prev._cont&&prev.match&&prev.match.penA<12&&prev.match.penB<12);
+}
 function start(){
   const prev=S.game;
-  if(prev&&prev.gid==='kozel'&&prev._cont&&prev.match&&prev.match.penA<12&&prev.match.penB<12){
+  if(continuesMatch()){
     newRound(prev.match,(prev.dealer+1)%4);
   }else{
     newRound({penA:0,penB:0,roundNo:0},0);
@@ -399,6 +404,6 @@ function onAction(act,arg){
   }
   return false;
 }
-return {start,html,onAction,isBotTurn,botStep,botDelay:700};
+return {start,continuesMatch,html,onAction,isBotTurn,botStep,botDelay:700};
 })();
 

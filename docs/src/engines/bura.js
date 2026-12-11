@@ -30,9 +30,14 @@ function beatPlan(attack,sel,t){
   }
   return true;
 }
+/* продолжается ли текущий матч (следующая сдача), а не начинается новый */
+function continuesMatch(){
+  const prev=S.game;
+  return !!(prev&&prev.gid==='bura'&&prev._cont&&prev.match&&prev.match.p<prev.match.target&&prev.match.b<prev.match.target);
+}
 function start(){
   const prev=S.game;
-  if(prev&&prev.gid==='bura'&&prev._cont&&prev.match&&prev.match.p<prev.match.target&&prev.match.b<prev.match.target){
+  if(continuesMatch()){
     newDeal(prev.match,prev.dealer==='p'?'b':'p',prev.dealNo+1);
   }else{
     newDeal({p:0,b:0,target:5},'b',1);
@@ -427,6 +432,6 @@ function onAction(act,arg){
   }
   return false;
 }
-return {start,html,onAction,isBotTurn,botStep,botDelay:620};
+return {start,continuesMatch,html,onAction,isBotTurn,botStep,botDelay:620};
 })();
 

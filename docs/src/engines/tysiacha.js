@@ -30,9 +30,14 @@ function evalHand(hand){
   if(!mar)e=Math.min(e,120);
   return Math.max(100,e);
 }
+/* продолжается ли текущий матч (следующая сдача), а не начинается новый */
+function continuesMatch(){
+  const prev=S.game;
+  return !!(prev&&prev.gid==='tysiacha'&&prev._cont&&prev.match&&Math.max(...prev.match.scores)<1000);
+}
 function start(){
   const prev=S.game;
-  if(prev&&prev.gid==='tysiacha'&&prev._cont&&prev.match&&Math.max(...prev.match.scores)<1000){
+  if(continuesMatch()){
     newDeal(prev.match,(prev.dealer+1)%3);
   }else{
     newDeal({scores:[0,0,0],dealNo:0},0);
@@ -593,6 +598,6 @@ function onAction(act,arg){
   }
   return false;
 }
-return {start,html,modalHTML,onAction,isBotTurn,botStep,botDelay:640};
+return {start,continuesMatch,html,modalHTML,onAction,isBotTurn,botStep,botDelay:640};
 })();
 

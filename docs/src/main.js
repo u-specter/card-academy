@@ -3,7 +3,7 @@ import {render} from './render.js';
 import {cloud} from './cloud.js';
 import {askAI} from './ai.js';
 import {GAMES,findPrin} from './curriculum.js';
-import {gateInfo,noteDemoPlay} from './billing.js';
+import {gateInfo,claimDemo,refreshDemoStatus,resetDemoStatus,isPremium,FREE_GAMES} from './billing.js';
 
 function aiGo(modal,payload){
   modal.busy=true;modal.err=null;render();
@@ -21,6 +21,35 @@ import './engines/durak-online.js';
 const disposeActive=()=>{const e=S.activeGame&&ENGINES[S.activeGame];if(e&&e.dispose)e.dispose();};
 
 const app=document.getElementById('app');
+
+/* ═══ запуск партии: все старты (меню, «ещё партию», настройки) идут через startGame ═══ */
+function launch(gid){
+  disposeActive();
+  S.activeGame=gid;resetUI();S.ui.openPrin=null;
+  ENGINES[gid].start();
+  S.ui.justDealt=true;
+  S.screen='game';
+}
+/* нужна ли проверка демо: платная игра, не премиум и это новый матч, а не следующая сдача */
+function needsDemoClaim(gid){
+  if(FREE_GAMES.has(gid)||isPremium())return false;
+  const eng=ENGINES[gid];
+  return !(eng.continuesMatch&&eng.continuesMatch());
+}
+function startGame(gid,modal){
+  if(!needsDemoClaim(gid)){launch(gid);render();return;}
+  const m=modal||{};
+  if(m.busy)return;
+  m.busy=true;m.err=null;render();
+  claimDemo(gid)
+    .then(r=>{
+      m.busy=false;
+      if(r.ok)launch(gid);
+      else S.ui.modal={type:'paywall',from:GAMES[gid]?GAMES[gid].name:''};
+    })
+    .catch(e=>{m.busy=false;m.err=e.message;})
+    .finally(render);
+}
 
 /* ═══════════════════════════ СОБЫТИЯ ═══════════════════════════ */
 app.addEventListener('click',e=>{
@@ -43,11 +72,7 @@ app.addEventListener('click',e=>{
         S.ui.modal={type:'setup',gid:arg};
         break;
       }
-      disposeActive();
-      S.activeGame=arg;resetUI();S.ui.openPrin=null;
-      ENGINES[arg].start();
-      S.ui.justDealt=true;
-      S.screen='game';break;
+      launch(arg);break;
     }
     case 'setupOpt':{
       const [key,val]=arg.split('|');
@@ -60,14 +85,7 @@ app.addEventListener('click',e=>{
       saveProfile();
       break;
     }
-    case 'setupStart':{
-      noteDemoPlay(arg);
-      disposeActive();
-      S.activeGame=arg;resetUI();S.ui.openPrin=null;
-      ENGINES[arg].start();
-      S.ui.justDealt=true;
-      S.screen='game';break;
-    }
+    case 'setupStart':startGame(arg,S.ui.modal);return;
     case 'paywallOpen':S.ui.modal={type:'paywall',from:null};break;
     case 'openAcademy':S.screen='academy';break;
     case 'tab':S.screen=arg;break;
@@ -86,8 +104,7 @@ app.addEventListener('click',e=>{
       disposeActive();
       S.ui.academyGame=S.activeGame==='durakOnline'?'durak':S.activeGame;
       S.game=null;S.ui.modal=null;S.screen='academy';break;
-    case 'restartGame':
-      resetUI();ENGINES[S.activeGame].start();S.ui.justDealt=true;S.screen='game';break;
+    case 'restartGame':startGame(S.activeGame,S.ui.modal);return;
     case 'setQuiz':S.settings.quizzes=arg==='1';saveProfile();break;
     case 'quizAnswer':{
       const m=S.ui.modal;
@@ -156,6 +173,7 @@ app.addEventListener('click',e=>{
             await cloud.signIn(email,pass);
           }
           const merged=await cloud.pullMerge(profileData());
+          await refreshDemoStatus();
           S.mastery=merged.mastery;S.stats=merged.stats;S.settings=merged.settings;
           saveProfile();
           await cloud.pushNow(profileData());
@@ -167,7 +185,7 @@ app.addEventListener('click',e=>{
       })();
       return;
     }
-    case 'authLogout':cloud.signOut();S.ui.modal=null;break;
+    case 'authLogout':cloud.signOut();resetDemoStatus();S.ui.modal=null;break;
     case 'toggleSetting':S.settings[arg]=!S.settings[arg];saveProfile();break;
     case 'nameEdit':S.ui.modal={type:'name'};break;
     case 'nameSave':{
@@ -215,18 +233,22 @@ app.addEventListener('change',e=>{
 
 render();
 
-/* отладочный хук для e2e-тестов (безопасен: только чтение состояния) */
-window.__academy={S,ENGINES,render};
+/* отладочный хук для e2e-тестов — только локально (на проде через него можно было
+   запустить любую платную игру одной строкой в консоли) */
+if(location.hostname==='localhost'||location.hostname==='127.0.0.1')window.__academy={S,ENGINES,render};
 
 /* облако: индикатор синка + подтяжка прогресса при старте */
-cloud.setOnChange(()=>{if(S.screen==='hub')render();});
+const rerenderMenus=()=>{if(S.screen==='hub'||S.screen==='profile')render();};
+cloud.setOnChange(rerenderMenus);
+cloud.init().catch(()=>{});
 if(cloud.enabled&&cloud.user){
   cloud.pullMerge(profileData())
     .then(merged=>{
       S.mastery=merged.mastery;S.stats=merged.stats;S.settings=merged.settings;
       saveProfile();
-      if(S.screen==='hub')render();
+      return refreshDemoStatus();
     })
+    .then(rerenderMenus)
     .catch(()=>{});
 }
 

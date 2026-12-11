@@ -1,8 +1,6 @@
 /* ИИ-тренер: прокси к OpenAI. Ключ живёт только здесь (env OPENAI_API_KEY).
    Лимиты по тарифу: free — 3/день, premium — 30/день и модель поумнее. */
-
-const SUPABASE_URL = 'https://qchxwswbpgjxhruwbhce.supabase.co';
-const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFjaHh3c3dicGdqeGhydXdiaGNlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUzNDA0MTYsImV4cCI6MjEwMDkxNjQxNn0.DXZ1JTN9t89M_BGDtTKt8qnznj96U0EXaReo5xEy9lc';
+import { resolvePlan, bearer } from './supabase.js';
 
 const MODEL_FREE = 'gpt-4o-mini';
 const MODEL_PREMIUM = 'gpt-4o';
@@ -14,7 +12,6 @@ const DAY = 24 * 60 * 60 * 1000;
 
 let globalCnt = { n: 0, resetAt: Date.now() + DAY };
 const useCnt = new Map();   // ключ: user:<id> | ip:<addr>
-const planCache = new Map(); // token -> {plan, userId, until}
 
 function takeQuota(key, limit) {
   const now = Date.now();
@@ -29,35 +26,6 @@ function takeQuota(key, limit) {
   rec.n++; globalCnt.n++;
   if (useCnt.size > 10000) useCnt.clear();
   return null;
-}
-
-/* кто это и какой у него план (по Supabase-токену) */
-async function resolvePlan(token) {
-  if (!token) return { plan: 'anon', userId: null };
-  const now = Date.now();
-  const hit = planCache.get(token);
-  if (hit && now < hit.until) return hit;
-  try {
-    const uRes = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
-      headers: { apikey: SUPABASE_ANON, Authorization: `Bearer ${token}` },
-    });
-    if (!uRes.ok) return { plan: 'anon', userId: null };
-    const user = await uRes.json();
-    const pRes = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${user.id}&select=plan`, {
-      headers: { apikey: SUPABASE_ANON, Authorization: `Bearer ${token}` },
-    });
-    const rows = pRes.ok ? await pRes.json() : [];
-    const rec = {
-      plan: rows[0] && rows[0].plan === 'premium' ? 'premium' : 'free',
-      userId: user.id,
-      until: now + 10 * 60 * 1000,
-    };
-    planCache.set(token, rec);
-    if (planCache.size > 5000) planCache.clear();
-    return rec;
-  } catch {
-    return { plan: 'anon', userId: null };
-  }
 }
 
 function readBody(req) {
@@ -96,9 +64,7 @@ export async function handleAI(req, res, cors) {
   const key = process.env.OPENAI_API_KEY;
   if (!key) return json(503, { error: 'ИИ-тренер не настроен на сервере.' });
 
-  const auth = req.headers.authorization || '';
-  const token = auth.startsWith('Bearer ') ? auth.slice(7) : null;
-  const who = await resolvePlan(token);
+  const who = await resolvePlan(bearer(req));
 
   const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '?').split(',')[0].trim();
   const quotaKey = who.userId ? `user:${who.userId}` : `ip:${ip}`;

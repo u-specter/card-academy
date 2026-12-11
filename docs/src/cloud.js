@@ -1,6 +1,7 @@
 /* Аккаунты и синхронизация прогресса (Supabase: GoTrue + PostgREST, без SDK).
    Ключи публичные; данные защищены Row Level Security на стороне Supabase. */
 import {SUPABASE_URL, SUPABASE_ANON} from './config.js';
+import {entitlement} from './entitlement.js';
 
 const LS_KEY = 'academyAuthV1';
 const enabled = !!(SUPABASE_URL && SUPABASE_ANON);
@@ -11,6 +12,9 @@ try { session = JSON.parse(localStorage.getItem(LS_KEY)) || null; } catch { sess
 let syncState = 'idle'; // idle | saving | saved | error
 let pushTimer = null;
 let onChange = null;    // колбэк для перерисовки UI
+/* Тариф из ответа Supabase за эту сессию (только в памяти — localStorage не источник правды).
+   null — ещё не знаем (офлайн/не загрузили): тогда смотрим подписанный пропуск. */
+let remotePlan = null;
 
 function saveSession(s) {
   session = s;
@@ -30,7 +34,9 @@ async function authFetch(path, body) {
       body: JSON.stringify(body),
     });
   } catch {
-    throw new Error('Нет связи с сервером аккаунтов — проверь интернет');
+    const err = new Error('Нет связи с сервером аккаунтов — проверь интернет');
+    err.network = true;
+    throw err;
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
@@ -65,7 +71,8 @@ async function ensureFresh() {
     const data = await authFetch('/token?grant_type=refresh_token', { refresh_token: session.refresh_token });
     applyAuthData(data);
     return true;
-  } catch {
+  } catch (e) {
+    if (e.network) throw e; // офлайн — сессию не трогаем, иначе игрок вылетит из аккаунта
     saveSession(null);
     return false;
   }
@@ -122,12 +129,22 @@ export const cloud = {
   },
   signOut() {
     saveSession(null);
-    try { localStorage.removeItem('academyPlan'); } catch {}
+    remotePlan = null;
+    entitlement.clear();
     setSync('idle');
   },
 
+  /* при старте: поднять сохранённый пропуск (подпись проверяется) */
+  async init() {
+    try { localStorage.removeItem('academyPlan'); } catch {} // старый неподписанный кэш тарифа
+    await entitlement.load();
+    if (onChange) onChange();
+  },
+
   get plan() {
-    try { return localStorage.getItem('academyPlan') || 'free'; } catch { return 'free'; }
+    if (!session) return 'free';
+    if (remotePlan) return remotePlan;
+    return entitlement.isPremiumFor(session.user.id) ? 'premium' : 'free';
   },
   get accessToken() { return session ? session.access_token : null; },
 
@@ -135,9 +152,20 @@ export const cloud = {
   async pullMerge(localProfile) {
     const rows = await rest('GET', `/profiles?id=eq.${session.user.id}&select=data,plan`);
     const row = rows && rows[0];
-    try { localStorage.setItem('academyPlan', row && row.plan === 'premium' ? 'premium' : 'free'); } catch {}
+    remotePlan = row && row.plan === 'premium' ? 'premium' : 'free';
+    if (remotePlan === 'premium') {
+      entitlement.refresh(session.access_token).then(() => { if (onChange) onChange(); });
+    } else {
+      entitlement.clear();
+    }
     if (onChange) onChange();
     return mergeProfiles(localProfile, row ? row.data : null);
+  },
+
+  /* вызов SQL-функции Supabase (security definer) */
+  async rpc(name, args = {}) {
+    if (!enabled || !session) throw new Error('Нужен вход в аккаунт');
+    return rest('POST', `/rpc/${name}`, args);
   },
 
   /* отложенная отправка (зовётся из saveProfile) */
