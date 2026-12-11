@@ -90,6 +90,14 @@ async function rest(method, path, body, extraHeaders = {}) {
     },
     body: body ? JSON.stringify(body) : undefined,
   });
+  if (res.status === 401) {
+    /* токен отвергнут Supabase (истёк, отозван или подделан) — сессия и пропуск недействительны */
+    saveSession(null);
+    remotePlan = null;
+    entitlement.clear();
+    if (onChange) onChange();
+    throw new Error('Сессия недействительна — войди заново');
+  }
   if (!res.ok) throw new Error(`Синхронизация: HTTP ${res.status}`);
   const text = await res.text();
   return text ? JSON.parse(text) : null;

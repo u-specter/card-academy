@@ -1,5 +1,5 @@
 /* Карточная академия — service worker: офлайн-режим */
-const CACHE = 'card-academy-v16';
+const CACHE = 'card-academy-v17';
 const ASSETS = [
   './src/config.js',
   './src/net.js',
@@ -48,6 +48,9 @@ self.addEventListener('activate', (e) => {
 /* сеть в приоритете (чтобы обновления доезжали), кэш — как офлайн-запас */
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  /* только свои файлы: ответы Supabase/сервера не кэшируем — иначе офлайн из кэша
+     можно было бы подсунуть поддельный тариф */
+  if (new URL(e.request.url).origin !== self.location.origin) return;
   e.respondWith(
     fetch(e.request)
       .then((res) => {

@@ -60,4 +60,12 @@ cd docs && python3 -m http.server 8644
 # открыть http://localhost:8644
 ```
 
+Тесты (Playwright, Supabase и сервер подменяются моками):
+
+```bash
+cd docs && python3 -m http.server 8644 &      # статика
+cd tests/e2e && npm install && npm test       # премиум, демо, офлайн-пропуск, смоук 4 игр
+```
+Для подписи тестовых пропусков нужен закрытый ключ `~/.config/card-academy/entitlement-key.txt`.
+
 Деплой: push в `main` — Pages отдаёт `/docs` автоматически.
