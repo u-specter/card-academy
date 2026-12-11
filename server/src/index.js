@@ -40,7 +40,7 @@ const server = http.createServer((req, res) => {
   const okOrigin = origin === 'https://u-specter.github.io' || origin.startsWith('http://localhost');
   const cors = {
     'Access-Control-Allow-Origin': okOrigin ? origin : 'https://u-specter.github.io',
-    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   };
   if (req.method === 'OPTIONS') { res.writeHead(204, cors); res.end(); return; }
